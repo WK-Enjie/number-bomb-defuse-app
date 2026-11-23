@@ -1,0 +1,281 @@
+{
+  "topic": "Chemistry: Redox Reactions, Oxidation States & Reagents",
+  "level": "Secondary 3/4 O-Level Chemistry",
+  "questions": [
+    {
+      "question": "Which process represents oxidation in terms of oxygen?",
+      "options": [
+        "Gain of oxygen",
+        "Loss of oxygen",
+        "Gain of electrons",
+        "Loss of electrons"
+      ],
+      "correctIndex": 0,
+      "explanation": "Oxidation is traditionally defined as the gain of oxygen by a substance."
+    },
+    {
+      "question": "Which process represents reduction in terms of hydrogen?",
+      "options": [
+        "Gain of oxygen",
+        "Gain of hydrogen",
+        "Gain of electrons",
+        "Loss of electrons"
+      ],
+      "correctIndex": 1,
+      "explanation": "Reduction can be defined as the gain of hydrogen by a substance."
+    },
+    {
+      "question": "What is the oxidation state of manganese in KMnO₄?",
+      "options": [
+        "+2",
+        "+4",
+        "+7",
+        "+6"
+      ],
+      "correctIndex": 2,
+      "explanation": "K is +1, O is -2 (×4 = -8). To make the compound neutral, Mn must be +7."
+    },
+    {
+      "question": "In which compound does sulfur have an oxidation state of +4?",
+      "options": [
+        "H₂S",
+        "SO₃",
+        "H₂SO₄",
+        "SO₂"
+      ],
+      "correctIndex": 3,
+      "explanation": "In SO₂, oxygen is -2 (×2 = -4). To make the molecule neutral, sulfur must be +4."
+    },
+    {
+      "question": "Which statement correctly describes reduction in terms of electrons?",
+      "options": [
+        "Gain of electrons",
+        "Loss of electrons",
+        "Gain of oxygen",
+        "Loss of hydrogen"
+      ],
+      "correctIndex": 0,
+      "explanation": "Reduction is the gain of electrons (remember OIL RIG: Oxidation Is Loss, Reduction Is Gain)."
+    },
+    {
+      "question": "What is the role of an oxidising agent in a redox reaction?",
+      "options": [
+        "It is oxidised",
+        "It gains electrons",
+        "It loses electrons",
+        "Its oxidation state increases"
+      ],
+      "correctIndex": 1,
+      "explanation": "An oxidising agent causes oxidation in another substance by gaining electrons from it, meaning the agent itself is reduced."
+    },
+    {
+      "question": "Which of the following is a common reducing agent?",
+      "options": [
+        "Potassium manganate(VII)",
+        "Hydrogen peroxide",
+        "Carbon monoxide",
+        "Chlorine water"
+      ],
+      "correctIndex": 2,
+      "explanation": "Carbon monoxide readily gains oxygen to form CO₂, meaning it loses electrons and acts as a reducing agent."
+    },
+    {
+      "question": "What is the colour change when acidified KMnO₄ acts as an oxidising agent?",
+      "options": [
+        "Orange to green",
+        "Colourless to brown",
+        "Blue to brick-red",
+        "Purple to colourless"
+      ],
+      "correctIndex": 3,
+      "explanation": "The purple MnO₄⁻ ion is reduced to the colourless Mn²⁺ ion in acidic conditions."
+    },
+    {
+      "question": "Acidified potassium manganate(VII) is commonly used to test for...",
+      "options": [
+        "Reducing agents",
+        "Saturated hydrocarbons",
+        "Alkaline solutions",
+        "Halide ions"
+      ],
+      "correctIndex": 0,
+      "explanation": "It is a strong oxidising agent that decolourises in the presence of reducing agents like SO₂, Fe²⁺, or alkenes."
+    },
+    {
+      "question": "When potassium iodide (KI) solution is oxidised, what is the observed colour change?",
+      "options": [
+        "Brown to colourless",
+        "Colourless to brown",
+        "Purple to colourless",
+        "Colourless to pink"
+      ],
+      "correctIndex": 1,
+      "explanation": "Colourless iodide ions (I⁻) are oxidised to form brown aqueous iodine (I₂)."
+    },
+    {
+      "question": "Potassium iodide is used as a reducing agent. What is formed when it is oxidised?",
+      "options": [
+        "Iodide ions",
+        "Potassium oxide",
+        "Iodine",
+        "Hydrogen iodide"
+      ],
+      "correctIndex": 2,
+      "explanation": "When KI acts as a reducing agent, it loses electrons, and the I⁻ ions are oxidised to form I₂ (iodine)."
+    },
+    {
+      "question": "What is the oxidation state of chromium in the dichromate ion (Cr₂O₇²⁻)?",
+      "options": [
+        "+3",
+        "+4",
+        "+7",
+        "+6"
+      ],
+      "correctIndex": 3,
+      "explanation": "Oxygen is -2 (×7 = -14). The total charge is -2, so 2Cr - 14 = -2. Therefore, 2Cr = +12, and Cr = +6."
+    },
+    {
+      "question": "In the reaction Zn + Cu²⁺ → Zn²⁺ + Cu, which species is reduced?",
+      "options": [
+        "Cu²⁺",
+        "Zn",
+        "Zn²⁺",
+        "Cu"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cu²⁺ gains two electrons to become Cu. Gain of electrons is reduction."
+    },
+    {
+      "question": "In the reaction 2Fe²⁺ + Cl₂ → 2Fe³⁺ + 2Cl⁻, what is the oxidising agent?",
+      "options": [
+        "Fe²⁺",
+        "Cl₂",
+        "Fe³⁺",
+        "Cl⁻"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cl₂ gains electrons to become Cl⁻, meaning it is reduced and therefore acts as the oxidising agent."
+    },
+    {
+      "question": "In the reaction 2Mg + O₂ → 2MgO, magnesium is...",
+      "options": [
+        "Reduced",
+        "The oxidising agent",
+        "Oxidised",
+        "Unchanged"
+      ],
+      "correctIndex": 2,
+      "explanation": "Magnesium gains oxygen to form magnesium oxide, which is the definition of oxidation."
+    },
+    {
+      "question": "In a reaction where ammonia (NH₃) loses hydrogen to form nitrogen (N₂), ammonia is...",
+      "options": [
+        "Reduced",
+        "The oxidising agent",
+        "A catalyst",
+        "Oxidised"
+      ],
+      "correctIndex": 3,
+      "explanation": "Loss of hydrogen is a classic definition of oxidation."
+    },
+    {
+      "question": "What is the oxidation state of nitrogen in HNO₃?",
+      "options": [
+        "+5",
+        "+3",
+        "+4",
+        "+6"
+      ],
+      "correctIndex": 0,
+      "explanation": "H is +1, O is -2 (×3 = -6). To make the compound neutral, N must be +5."
+    },
+    {
+      "question": "Which half-equation represents oxidation?",
+      "options": [
+        "Fe³⁺ + e⁻ → Fe²⁺",
+        "2Cl⁻ → Cl₂ + 2e⁻",
+        "Cu²⁺ + 2e⁻ → Cu",
+        "O₂ + 4e⁻ → 2O²⁻"
+      ],
+      "correctIndex": 1,
+      "explanation": "Oxidation is the loss of electrons, which appear on the product side of the half-equation."
+    },
+    {
+      "question": "Why is sulfur dioxide (SO₂) considered a reducing agent?",
+      "options": [
+        "It loses oxygen",
+        "It causes oxidation",
+        "It loses electrons",
+        "It turns KMnO₄ purple"
+      ],
+      "correctIndex": 2,
+      "explanation": "SO₂ acts as a reducing agent because it readily loses electrons (increasing sulfur's oxidation state from +4 to +6) to form sulfate ions (SO₄²⁻)."
+    },
+    {
+      "question": "Which gas will decolourise acidified potassium manganate(VII) solution?",
+      "options": [
+        "Oxygen",
+        "Carbon dioxide",
+        "Nitrogen",
+        "Sulfur dioxide"
+      ],
+      "correctIndex": 3,
+      "explanation": "Sulfur dioxide is a reducing agent that reduces the purple MnO₄⁻ to colourless Mn²⁺."
+    },
+    {
+      "question": "Chlorine water is added to potassium iodide solution. What is observed?",
+      "options": [
+        "Colourless to brown",
+        "No change",
+        "Purple to colourless",
+        "Brown to colourless"
+      ],
+      "correctIndex": 0,
+      "explanation": "Chlorine is a stronger oxidising agent than iodine. It oxidises colourless I⁻ ions to brown I₂."
+    },
+    {
+      "question": "In which compound does carbon have an oxidation state of +4?",
+      "options": [
+        "CO",
+        "CO₂",
+        "CH₄",
+        "C"
+      ],
+      "correctIndex": 1,
+      "explanation": "In CO₂, oxygen is -2 (×2 = -4). To make the molecule neutral, carbon must be +4."
+    },
+    {
+      "question": "Which of the following reactions is a redox reaction?",
+      "options": [
+        "HCl + NaOH → NaCl + H₂O",
+        "CaCO₃ → CaO + CO₂",
+        "Zn + H₂SO₄ → ZnSO₄ + H₂",
+        "AgNO₃ + NaCl → AgCl + NaNO₃"
+      ],
+      "correctIndex": 2,
+      "explanation": "Zinc changes from 0 to +2 (oxidised), and hydrogen changes from +1 to 0 (reduced). The others are acid-base, thermal decomposition, or precipitation."
+    },
+    {
+      "question": "In the reaction H₂O₂ + 2I⁻ + 2H⁺ → I₂ + 2H₂O, what is the oxidising agent?",
+      "options": [
+        "I⁻",
+        "H⁺",
+        "I₂",
+        "H₂O₂"
+      ],
+      "correctIndex": 3,
+      "explanation": "H₂O₂ causes the oxidation of I⁻ to I₂ by gaining electrons itself, making H₂O₂ the oxidising agent."
+    },
+    {
+      "question": "When an atom is oxidised, its oxidation state...",
+      "options": [
+        "Decreases",
+        "Increases",
+        "Remains zero",
+        "Becomes negative"
+      ],
+      "correctIndex": 1,
+      "explanation": "Oxidation involves the loss of electrons, which results in an increase in the oxidation state (becoming more positive)."
+    }
+  ]
+}
