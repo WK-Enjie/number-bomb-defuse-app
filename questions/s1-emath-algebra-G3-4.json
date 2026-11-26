@@ -1,0 +1,150 @@
+{
+  "topic": "Algebraic Expressions & Linear Equations: Advanced Word Problems (Set 2)",
+  "level": "Secondary 1/2 E-Maths (Advanced)",
+  "questions": [
+    {
+      "question": "Tom's current age is 3/5 of his father's age. In 8 years' time, Tom will be 2/3 of his father's age. What is Tom's current age?",
+      "options": ["20 years", "24 years", "28 years", "32 years"],
+      "correctIndex": 1,
+      "explanation": "Let father's age be F. Tom = (3/5)F. In 8 years: (3/5)F + 8 = (2/3)(F + 8). Multiply by 15: 9F + 120 = 10F + 80, so F = 40. Tom's current age is (3/5)(40) = 24 years."
+    },
+    {
+      "question": "The ratio of Ali's stamps to Ben's stamps is 7 : 3. If Ali gives 20 stamps to Ben, the new ratio becomes 3 : 2. What is the total number of stamps they have altogether?",
+      "options": ["150", "180", "200", "240"],
+      "correctIndex": 2,
+      "explanation": "Let Ali have 7x and Ben have 3x. After the transfer: (7x - 20) / (3x + 20) = 3 / 2. Cross-multiplying gives 14x - 40 = 9x + 60, so 5x = 100, meaning x = 20. Total stamps = 10x = 200."
+    },
+    {
+      "question": "The length of a rectangle is (2x + 5) cm and its width is (x - 2) cm. If the perimeter of the rectangle is 54 cm, what is its area?",
+      "options": ["100 cm²", "110 cm²", "120 cm²", "126 cm²"],
+      "correctIndex": 3,
+      "explanation": "Perimeter = 2(Length + Width) = 2(2x + 5 + x - 2) = 2(3x + 3) = 54. So 3x + 3 = 27, giving 3x = 24 and x = 8. Length = 21 cm, Width = 6 cm. Area = 21 × 6 = 126 cm²."
+    },
+    {
+      "question": "A car travels a total distance of 210 km. It travels the first part of the journey at 50 km/h and the remaining part at 80 km/h. If the total time taken is 3 hours, what is the distance of the first part?",
+      "options": ["40 km", "50 km", "60 km", "70 km"],
+      "correctIndex": 1,
+      "explanation": "Let the first part be d km. Time equation: d/50 + (210 - d)/80 = 3. Multiply by 400: 8d + 5(210 - d) = 1200. 8d + 1050 - 5d = 1200, so 3d = 150 and d = 50 km."
+    },
+    {
+      "question": "Mary spends 1/5 of her money on a book and 1/4 of the remaining money on a pen. If she has $48 left, how much money did she have at first?",
+      "options": ["$80", "$88", "$96", "$104"],
+      "correctIndex": 0,
+      "explanation": "Fraction left after book = 4/5. Fraction spent on pen = 1/4 of 4/5 = 1/5. Total fraction spent = 1/5 + 1/5 = 2/5. Fraction left = 3/5. Since 3/5 of her money = $48, her total money is $80."
+    },
+    {
+      "question": "A says to B: 'If you give me 15 of your apples, I will have three times as many as you.' B replies: 'If you give me 15 of your apples, I will have twice as many as you.' How many apples do they have in total?",
+      "options": ["54", "63", "81", "72"],
+      "correctIndex": 3,
+      "explanation": "From A's statement: A + 15 = 3(B - 15) => A = 3B - 60. From B's statement: B + 15 = 2(A - 15) => B = 2A - 45. Substituting A: B = 2(3B - 60) - 45 => B = 6B - 165 => 5B = 165, so B = 33. A = 39. Total = 72."
+    },
+    {
+      "question": "The sum of three consecutive odd integers is 105. What is the largest of these three integers?",
+      "options": ["33", "35", "37", "39"],
+      "correctIndex": 2,
+      "explanation": "Let the integers be x, x+2, x+4. Sum = 3x + 6 = 105. 3x = 99, so x = 33. The largest integer is x + 4 = 37."
+    },
+    {
+      "question": "Pipe A can fill a tank in 4 hours, Pipe B can fill it in 6 hours, and Pipe C can empty it in 12 hours. If all three pipes are opened simultaneously, how long will it take to fill the empty tank?",
+      "options": ["2 hours", "3 hours", "4 hours", "5 hours"],
+      "correctIndex": 1,
+      "explanation": "Let t be the time in hours. Equation: t/4 + t/6 - t/12 = 1. Multiply by 12: 3t + 2t - t = 12. 4t = 12, so t = 3 hours."
+    },
+    {
+      "question": "A cinema has 600 seats. Adult tickets cost $12 and child tickets cost $7. If the total revenue from a sold-out show is $5400, how many adult tickets were sold?",
+      "options": ["240", "250", "260", "270"],
+      "correctIndex": 0,
+      "explanation": "Let a be the number of adult tickets. 12a + 7(600 - a) = 5400. 12a + 4200 - 7a = 5400. 5a = 1200, so a = 240."
+    },
+    {
+      "question": "The interior angles of a hexagon are x°, (x + 10)°, (x + 20)°, (x + 30)°, (x + 40)°, and (x + 50)°. What is the size of the largest angle?",
+      "options": ["135°", "140°", "145°", "150°"],
+      "correctIndex": 2,
+      "explanation": "The sum of interior angles of a hexagon is (6-2) × 180° = 720°. Equation: 6x + 150 = 720. 6x = 570, so x = 95. The largest angle is x + 50 = 145°."
+    },
+    {
+      "question": "Two stations are 310 km apart. Train A leaves Station X at 50 km/h. Train B leaves Station Y at 80 km/h, but leaves 1 hour later. How many hours after Train A leaves will they meet?",
+      "options": ["2 hours", "3 hours", "4 hours", "5 hours"],
+      "correctIndex": 1,
+      "explanation": "Let t be the time after Train A leaves. Distance equation: 50t + 80(t - 1) = 310. 130t - 80 = 310. 130t = 390, so t = 3 hours."
+    },
+    {
+      "question": "The average of five numbers x, (x + 2), (x + 4), (x + 6), and (x + 8) is 20. What is the value of x?",
+      "options": ["10", "12", "14", "16"],
+      "correctIndex": 3,
+      "explanation": "Sum of the five numbers = 5x + 20. Average = (5x + 20) / 5 = x + 4. x + 4 = 20, so x = 16."
+    },
+    {
+      "question": "A jar contains 50 coins, consisting of $1 and 20-cent coins. The total value is $26.00. How many $1 coins are there?",
+      "options": ["15", "20", "25", "30"],
+      "correctIndex": 1,
+      "explanation": "Let d be the number of $1 coins. 1(d) + 0.20(50 - d) = 26. d + 10 - 0.20d = 26. 0.80d = 16, so d = 20."
+    },
+    {
+      "question": "The sum of the digits of a two-digit number is 9. If the digits are reversed, the new number is 27 greater than the original number. What is the original number?",
+      "options": ["36", "45", "54", "63"],
+      "correctIndex": 0,
+      "explanation": "Let the tens digit be x and units be y. x + y = 9. Original = 10x + y, Reversed = 10y + x. (10y + x) - (10x + y) = 27 => 9y - 9x = 27 => y - x = 3. Adding the two equations: 2y = 12 => y = 6, x = 3. Original = 36."
+    },
+    {
+      "question": "A merchant bought a watch for $C. If he sells it for $150, he makes a profit of $x. If he sells it for $90, he makes a loss of $2x. What is the cost price C?",
+      "options": ["$110", "$120", "$130", "$140"],
+      "correctIndex": 2,
+      "explanation": "Profit = 150 - C = x. Loss = C - 90 = 2x. Substitute x: C - 90 = 2(150 - C). C - 90 = 300 - 2C. 3C = 390, so C = $130."
+    },
+    {
+      "question": "A rectangular field measures x m by (x + 6) m. A path 2 m wide is built inside the field along all four edges. If the area of the path is 64 m², what is the value of x?",
+      "options": ["4", "5", "6", "7"],
+      "correctIndex": 3,
+      "explanation": "Total area = x(x + 6) = x² + 6x. Inner dimensions are (x - 4) and (x + 2). Inner area = x² - 2x - 8. Path area = (x² + 6x) - (x² - 2x - 8) = 8x + 8. 8x + 8 = 64 => 8x = 56 => x = 7."
+    },
+    {
+      "question": "Solution X is 10% salt and Solution Y is 40% salt. How many litres of Solution X must be mixed with Solution Y to obtain 200 litres of a 25% salt solution?",
+      "options": ["50", "100", "120", "150"],
+      "correctIndex": 1,
+      "explanation": "Let x be the volume of Solution X. 0.10x + 0.40(200 - x) = 0.25(200). 0.10x + 80 - 0.40x = 50. -0.30x = -30, so x = 100 litres."
+    },
+    {
+      "question": "Worker A can complete a job in 10 days, and Worker B can complete it in 15 days. They work together for x days, then A leaves. B takes 5 more days to finish the job. How many days did they work together?",
+      "options": ["2 days", "3 days", "4 days", "5 days"],
+      "correctIndex": 2,
+      "explanation": "Work done together + Work done by B alone = 1. x(1/10 + 1/15) + 5(1/15) = 1. x(5/30) + 1/3 = 1. x/6 = 2/3, so x = 4 days."
+    },
+    {
+      "question": "There are three friends. P is 2 times as old as Q, and R is 5 years older than P. If the sum of their ages 5 years from now will be 65, what is Q's current age?",
+      "options": ["9", "10", "11", "12"],
+      "correctIndex": 0,
+      "explanation": "Let Q = q, P = 2q, R = 2q + 5. Current sum = 5q + 5. In 5 years, each is 5 years older (total +15). 5q + 5 + 15 = 65. 5q + 20 = 65 => 5q = 45 => q = 9."
+    },
+    {
+      "question": "A boat travels 48 km upstream and 48 km downstream. The speed of the boat in still water is 10 km/h, and the speed of the current is 2 km/h. What is the total time taken for the journey?",
+      "options": ["7 hours", "8 hours", "9 hours", "10 hours"],
+      "correctIndex": 3,
+      "explanation": "Upstream speed = 10 - 2 = 8 km/h. Time = 48 / 8 = 6 hours. Downstream speed = 10 + 2 = 12 km/h. Time = 48 / 12 = 4 hours. Total time = 6 + 4 = 10 hours."
+    },
+    {
+      "question": "A jacket costs $x and a pair of shoes costs $30 more than the jacket. A customer buys 2 jackets and 1 pair of shoes and pays $240 after receiving a 20% discount. What is the original price of one jacket?",
+      "options": ["$70", "$80", "$90", "$100"],
+      "correctIndex": 2,
+      "explanation": "Original total before discount = $240 / 0.80 = $300. Equation: 2x + (x + 30) = 300. 3x + 30 = 300. 3x = 270, so x = $90."
+    },
+    {
+      "question": "The n-th term of an arithmetic sequence is given by the expression 7n - 4. Which term in the sequence has a value of 171?",
+      "options": ["22nd term", "25th term", "28th term", "31st term"],
+      "correctIndex": 1,
+      "explanation": "Set the expression equal to 171: 7n - 4 = 171. 7n = 175, so n = 25."
+    },
+    {
+      "question": "A manager distributes files to his team. If he gives 4 files to each person, he has 10 files left. If he gives 6 files to each person, he is short by 4 files. How many files does he have in total?",
+      "options": ["32", "36", "38", "42"],
+      "correctIndex": 2,
+      "explanation": "Let p be the number of people. Total files = 4p + 10 and also 6p - 4. Equating them: 4p + 10 = 6p - 4. 2p = 14, so p = 7. Total files = 4(7) + 10 = 38."
+    },
+    {
+      "question": "The length of a rectangle is 4 times its width. If the length is decreased by 5 cm and the width is increased by 3 cm, the new perimeter becomes 46 cm. What is the area of the original rectangle?",
+      "options": ["100 cm²", "110 cm²", "120 cm²", "130 cm²"],
+      "correctIndex": 0,
+      "explanation": "Let original width = w, length = 4w. New width = w + 3, new length = 4w - 5. New perimeter = 2(w + 3 + 4w - 5) = 46. 2(5w - 2) = 46 => 5w - 2 = 23 => 5w = 25 => w = 5. Original dimensions: 5 and 20. Area = 5 × 20 = 100 cm²."
+    }
+  ]
+}

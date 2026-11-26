@@ -1,0 +1,156 @@
+{
+  "topic": "Linear Equations: Forming and Solving Word Problems",
+  "level": "Secondary 1/2 E-Maths",
+  "questions": [
+    {
+      "question": "The sum of three consecutive integers is 102. Find the largest of these integers.",
+      "options": ["33", "34", "35", "36"],
+      "correctIndex": 2,
+      "explanation": "Let the integers be x, x+1, x+2. Equation: x + (x+1) + (x+2) = 102 => 3x + 3 = 102 => 3x = 99 => x = 33. The largest integer is 33 + 2 = 35."
+    },
+    {
+      "question": "The sum of four consecutive even integers is 116. Find the smallest of these integers.",
+      "options": ["26", "28", "30", "32"],
+      "correctIndex": 0,
+      "explanation": "Let the integers be x, x+2, x+4, x+6. Equation: 4x + 12 = 116 => 4x = 104 => x = 26."
+    },
+    {
+      "question": "A father is currently 4 times as old as his son. In 12 years, he will be twice as old as his son. Find the son's current age.",
+      "options": ["8 years", "10 years", "12 years", "6 years"],
+      "correctIndex": 3,
+      "explanation": "Let son's age be s. Father's age is 4s. Equation: 4s + 12 = 2(s + 12) => 4s + 12 = 2s + 24 => 2s = 12 => s = 6."
+    },
+    {
+      "question": "The ratio of Ali's age to Ben's age is 3:5. In 4 years, the ratio will be 2:3. Find Ali's current age.",
+      "options": ["10 years", "12 years", "15 years", "20 years"],
+      "correctIndex": 1,
+      "explanation": "Let Ali's age be 3x and Ben's be 5x. Equation: (3x + 4) / (5x + 4) = 2 / 3 => 9x + 12 = 10x + 8 => x = 4. Ali's age is 3(4) = 12 years."
+    },
+    {
+      "question": "The length of a rectangle is 3 cm more than twice its width. If the perimeter is 48 cm, find the width.",
+      "options": ["6 cm", "8 cm", "7 cm", "9 cm"],
+      "correctIndex": 2,
+      "explanation": "Let width be w. Length is 2w + 3. Equation: 2(w + 2w + 3) = 48 => 6w + 6 = 48 => 6w = 42 => w = 7 cm."
+    },
+    {
+      "question": "A box contains $2 and $5 notes. There are 40 notes in total, and the total value is $140. How many $5 notes are there?",
+      "options": ["15", "25", "30", "20"],
+      "correctIndex": 3,
+      "explanation": "Let f be the number of $5 notes. Equation: 5f + 2(40 - f) = 140 => 3f + 80 = 140 => 3f = 60 => f = 20."
+    },
+    {
+      "question": "A concert sells adult tickets for $12 and child tickets for $5. If 200 tickets were sold for a total of $1700, how many adult tickets were sold?",
+      "options": ["100", "120", "150", "80"],
+      "correctIndex": 0,
+      "explanation": "Let a be the number of adult tickets. Equation: 12a + 5(200 - a) = 1700 => 7a + 1000 = 1700 => 7a = 700 => a = 100."
+    },
+    {
+      "question": "John travels to work at 60 km/h and returns at 40 km/h. If the total time for the round trip is 5 hours, what is the distance one way?",
+      "options": ["100 km", "120 km", "140 km", "150 km"],
+      "correctIndex": 1,
+      "explanation": "Let distance be d. Equation: d/60 + d/40 = 5. Multiply by 120: 2d + 3d = 600 => 5d = 600 => d = 120 km."
+    },
+    {
+      "question": "Pipe A fills a tank in 6 hours, Pipe B in 12 hours, and Pipe C empties it in 8 hours. If all three are opened, how long to fill the tank?",
+      "options": ["6 hours", "10 hours", "8 hours", "12 hours"],
+      "correctIndex": 2,
+      "explanation": "Let time be t. Equation: t/6 + t/12 - t/8 = 1. Multiply by 24: 4t + 2t - 3t = 24 => 3t = 24 => t = 8 hours."
+    },
+    {
+      "question": "Solution A is 20% salt and Solution B is 50% salt. How many litres of A must be mixed with B to get 150 L of 30% salt?",
+      "options": ["80 L", "120 L", "150 L", "100 L"],
+      "correctIndex": 3,
+      "explanation": "Let volume of A be a. Equation: 0.20a + 0.50(150 - a) = 0.30(150) => 75 - 0.30a = 45 => 0.30a = 30 => a = 100 L."
+    },
+    {
+      "question": "A shopkeeper buys a bag for $C. Selling it for $120 gives a profit of $x. Selling it for $90 gives a loss of $2x. Find C.",
+      "options": ["$110", "$105", "$120", "$100"],
+      "correctIndex": 0,
+      "explanation": "Profit: 120 - C = x. Loss: C - 90 = 2x. Substitute x: C - 90 = 2(120 - C) => 3C = 330 => C = $110."
+    },
+    {
+      "question": "The sum of the digits of a two-digit number is 10. If the digits are reversed, the new number is 36 less than the original. Find the original number.",
+      "options": ["64", "73", "82", "91"],
+      "correctIndex": 1,
+      "explanation": "Let tens be x, units be y. x + y = 10. (10x + y) - (10y + x) = 36 => 9x - 9y = 36 => x - y = 4. Adding equations: 2x = 14 => x = 7, y = 3. Number is 73."
+    },
+    {
+      "question": "A teacher gives 4 pens to each student and has 5 left. If she gives 6 pens to each, she needs 7 more. How many students are there?",
+      "options": ["5", "7", "8", "6"],
+      "correctIndex": 3,
+      "explanation": "Let students be s. Total pens = 4s + 5 and 6s - 7. Equation: 4s + 5 = 6s - 7 => 2s = 12 => s = 6."
+    },
+    {
+      "question": "The angles of a triangle are x°, (2x + 10)°, and (3x - 10)°. Find the size of the largest angle.",
+      "options": ["70°", "90°", "80°", "100°"],
+      "correctIndex": 2,
+      "explanation": "Sum of angles = 180°. Equation: x + 2x + 10 + 3x - 10 = 180 => 6x = 180 => x = 30. Largest angle is 3(30) - 10 = 80°."
+    },
+    {
+      "question": "A fraction has a denominator that is 3 more than its numerator. If 2 is added to both, the new fraction is 3/4. Find the original fraction.",
+      "options": ["7/10", "6/9", "8/11", "5/8"],
+      "correctIndex": 0,
+      "explanation": "Let numerator be n. Denominator is n + 3. Equation: (n + 2) / (n + 5) = 3 / 4 => 4n + 8 = 3n + 15 => n = 7. Original fraction is 7/10."
+    },
+    {
+      "question": "Ali, Ben, and Chris share $240. Ali gets 1/3 of the total, and Ben gets 1/4 of the remainder. How much does Chris get?",
+      "options": ["$100", "$120", "$130", "$110"],
+      "correctIndex": 1,
+      "explanation": "Ali gets 240 / 3 = $80. Remainder = 240 - 80 = $160. Ben gets 160 / 4 = $40. Chris gets 160 - 40 = $120."
+    },
+    {
+      "question": "Two angles are supplementary. The larger angle is 4 times the smaller angle. Find the larger angle.",
+      "options": ["120°", "135°", "150°", "144°"],
+      "correctIndex": 3,
+      "explanation": "Let smaller angle be x. Larger is 4x. Equation: x + 4x = 180 => 5x = 180 => x = 36. Larger angle is 4(36) = 144°."
+    },
+    {
+      "question": "The perimeter of a square is 12 cm more than the perimeter of an equilateral triangle. The side of the square is 2 cm longer than the side of the triangle. Find the side of the triangle.",
+      "options": ["3 cm", "5 cm", "4 cm", "6 cm"],
+      "correctIndex": 2,
+      "explanation": "Let triangle side be t. Square side is t + 2. Equation: 4(t + 2) = 3t + 12 => 4t + 8 = 3t + 12 => t = 4 cm."
+    },
+    {
+      "question": "The average of five numbers is 18. If a sixth number is added, the average becomes 20. What is the sixth number?",
+      "options": ["30", "25", "35", "20"],
+      "correctIndex": 0,
+      "explanation": "Sum of five numbers = 5 × 18 = 90. Sum of six numbers = 6 × 20 = 120. Sixth number = 120 - 90 = 30."
+    },
+    {
+      "question": "A mobile plan charges a fixed $20 per month plus $0.10 per minute of calls. If John's bill was $45, how many minutes did he use?",
+      "options": ["200", "300", "350", "250"],
+      "correctIndex": 3,
+      "explanation": "Let minutes be m. Equation: 20 + 0.10m = 45 => 0.10m = 25 => m = 250."
+    },
+    {
+      "question": "A number is multiplied by 4, and then 7 is subtracted. The result is the same as 3 times the number plus 12. Find the number.",
+      "options": ["15", "19", "21", "17"],
+      "correctIndex": 1,
+      "explanation": "Let the number be x. Equation: 4x - 7 = 3x + 12 => x = 19."
+    },
+    {
+      "question": "In a parking lot, there are cars and motorcycles. There are 50 vehicles and 160 wheels. How many cars are there?",
+      "options": ["20", "25", "30", "35"],
+      "correctIndex": 2,
+      "explanation": "Let cars be c. Motorcycles are 50 - c. Equation: 4c + 2(50 - c) = 160 => 2c + 100 = 160 => 2c = 60 => c = 30."
+    },
+    {
+      "question": "Mary is 15 years older than John. In 5 years, Mary will be twice as old as John. Find John's current age.",
+      "options": ["10 years", "12 years", "15 years", "8 years"],
+      "correctIndex": 0,
+      "explanation": "Let John's age be j. Mary's age is j + 15. Equation: (j + 15) + 5 = 2(j + 5) => j + 20 = 2j + 10 => j = 10."
+    },
+    {
+      "question": "A wire of length 60 cm is bent to form a rectangle. If the length is twice the width, what is the area of the rectangle?",
+      "options": ["150 cm²", "250 cm²", "300 cm²", "200 cm²"],
+      "correctIndex": 3,
+      "explanation": "Let width be w. Length is 2w. Equation: 2(2w + w) = 60 => 6w = 60 => w = 10. Length = 20. Area = 10 × 20 = 200 cm²."
+    },
+    {
+      "question": "The cost of 2 pens and 3 books is $26. The cost of 1 pen and 2 books is $15. Find the cost of one book.",
+      "options": ["$3", "$4", "$5", "$6"],
+      "correctIndex": 1,
+      "explanation": "Let pen be p, book be b. 2p + 3b = 26 and p + 2b = 15. Multiply second by 2: 2p + 4b = 30. Subtract first equation: b = 4."
+    }
+  ]
+}
