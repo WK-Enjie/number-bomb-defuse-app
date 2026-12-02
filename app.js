@@ -311,6 +311,13 @@ function getHeatEmoji(distRatio) {
   return '🥶';
 }
 
+function isHeatMeterEnabled() {
+  if (!el.heatMeterSelect) return true;
+  const val = String(el.heatMeterSelect.value || '').trim().toLowerCase();
+  // Returns false ONLY if explicitly disabled; accepts 'on', 'yes', 'true', '1', etc.
+  return !['off', 'no', 'false', '0', 'disabled'].includes(val);
+}
+
 // --- Relocate Bomb on Failed Defuse ---
 function relocateBomb() {
   const availableIndices = [];
@@ -332,6 +339,20 @@ function relocateBomb() {
     state.decoyIndices.delete(newIdx);
     state.bombIndex = newIdx;
     showToast('🔄 The bomb has relocated to a new hidden tile!', 4000);
+
+    // Refresh proximity emojis on previously revealed safe tiles
+    if (state.heatMeterEnabled) {
+      state.revealedTiles.forEach(idx => {
+        if (idx !== state.bombIndex && !state.decoyIndices.has(idx)) {
+          const tile = el.tileGrid.querySelector(`[data-index="${idx}"]`);
+          if (tile && tile.classList.contains('safe')) {
+            const dist = calculateDistance(idx, state.bombIndex);
+            const maxDist = getMaxPossibleDistance(state.gridSize);
+            tile.innerHTML = getHeatEmoji(dist / maxDist);
+          }
+        }
+      });
+    }
   }
 }
 
@@ -378,7 +399,7 @@ function startGame() {
   // Settings
   state.gridSize = parseInt(el.gridSizeSlider.value, 10);
   state.timeLimit = parseInt(el.timerSelect.value, 10);
-  state.heatMeterEnabled = el.heatMeterSelect.value === 'yes';
+  state.heatMeterEnabled = isHeatMeterEnabled();
   state.decoyCount = parseInt(el.decoySelect.value, 10);
   state.spinnerMode = parseInt(el.spinnerSelect.value, 10);
 
@@ -610,7 +631,7 @@ function handleCorrectAnswer(tileIndex) {
   // 1. Tile is the REAL BOMB
   if (tileIndex === state.bombIndex) {
     tileEl.classList.add('bomb');
-    tileEl.textContent = '💣';
+    tileEl.innerHTML = '💣';
 
     // Check Defuse Spinner twist
     if (state.spinnerMode < 100) {
@@ -625,7 +646,7 @@ function handleCorrectAnswer(tileIndex) {
   // 2. Tile is a DECOY BOMB (+1 bonus point = 2 total)
   if (state.decoyIndices.has(tileIndex)) {
     tileEl.classList.add('decoy');
-    tileEl.textContent = '💥';
+    tileEl.innerHTML = '💥';
     state.players[state.currentPlayerIndex].score += 2;
     showToast('💥 FALSE ALARM! That was a decoy bomb. +1 bonus point!', 4000);
     passTurn();
@@ -640,9 +661,9 @@ function handleCorrectAnswer(tileIndex) {
     const dist = calculateDistance(tileIndex, state.bombIndex);
     const maxDist = getMaxPossibleDistance(state.gridSize);
     const emoji = getHeatEmoji(dist / maxDist);
-    tileEl.textContent = emoji;
+    tileEl.innerHTML = emoji;
   } else {
-    tileEl.textContent = '✓';
+    tileEl.innerHTML = '✓';
   }
 
   passTurn();
@@ -685,7 +706,7 @@ function triggerDefuseSpinner() {
           const oldBombTile = el.tileGrid.querySelector(`[data-index="${state.bombIndex}"]`);
           oldBombTile.classList.remove('bomb');
           oldBombTile.classList.add('safe');
-          oldBombTile.textContent = '✓';
+          oldBombTile.innerHTML = '✓';
 
           relocateBomb();
           passTurn();
