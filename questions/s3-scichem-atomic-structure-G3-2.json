@@ -1,0 +1,162 @@
+{
+  "topic": "Atomic Structure: Subatomic Particles, Electronic Configuration & Isotopes (Set 3)",
+  "level": "Secondary 3/4 Pure Chemistry",
+  "questions": [
+    {
+      "question": "An ion has 3 more protons than electrons. What is its electrical charge?",
+      "options": ["+3", "+2", "+1", "-3"],
+      "correctIndex": 0,
+      "explanation": "Each proton has a +1 charge and each electron has a -1 charge. Having 3 more protons results in a net charge of +3."
+    },
+    {
+      "question": "An ion has 13 protons and 10 electrons. What is the element and its charge?",
+      "options": ["Magnesium, +2", "Aluminium, +3", "Silicon, +4", "Aluminium, -3"],
+      "correctIndex": 1,
+      "explanation": "Proton number 13 identifies the element as Aluminium. With 3 fewer electrons than protons (13 - 10 = 3), the charge is +3."
+    },
+    {
+      "question": "An element has 13 protons. In which group and period of the Periodic Table is it located?",
+      "options": ["Group 2, Period 3", "Group 3, Period 2", "Group 3, Period 3", "Group 13, Period 2"],
+      "correctIndex": 2,
+      "explanation": "Proton number 13 gives the electron configuration 2, 8, 3. Three occupied shells mean Period 3, and 3 valence electrons mean Group 3."
+    },
+    {
+      "question": "If the number of neutrons in an atom increases by 2, what happens to the atom?",
+      "options": ["It becomes a different element", "Its chemical properties change", "Its proton number increases", "It becomes an isotope of the same element"],
+      "correctIndex": 3,
+      "explanation": "Changing the neutron number while keeping the proton number the same creates a different isotope of the exact same element."
+    },
+    {
+      "question": "If the proton number of an atom increases by 1, what is the result?",
+      "options": ["It becomes a different element", "It becomes an isotope", "It becomes an ion", "Its mass number decreases"],
+      "correctIndex": 0,
+      "explanation": "The proton number strictly defines the identity of an element. Changing it by even 1 creates a completely different element."
+    },
+    {
+      "question": "Atom X has 6 protons and 6 neutrons. Atom Y has 6 protons and 8 neutrons. What is their relationship?",
+      "options": ["They are different elements", "They are isotopes", "They are ions", "They are allotropes"],
+      "correctIndex": 1,
+      "explanation": "They have the same proton number (6) but different neutron numbers (6 and 8), which is the exact definition of isotopes."
+    },
+    {
+      "question": "An atom has the electron configuration 2, 8, 6. Which group and period is it in?",
+      "options": ["Group 8, Period 3", "Group 3, Period 6", "Group 6, Period 3", "Group 6, Period 2"],
+      "correctIndex": 2,
+      "explanation": "Three occupied shells indicate Period 3. Six electrons in the outermost shell indicate Group 6."
+    },
+    {
+      "question": "What is the electron configuration of a potassium ion (K⁺)? (Proton number 19)",
+      "options": ["2, 8, 9", "2, 8, 7", "2, 8, 8, 1", "2, 8, 8"],
+      "correctIndex": 3,
+      "explanation": "Neutral potassium is 2, 8, 8, 1. Losing one valence electron to form a +1 ion leaves the stable configuration 2, 8, 8."
+    },
+    {
+      "question": "An atom has 17 protons and 18 neutrons. What is its nucleon number?",
+      "options": ["35", "17", "18", "1"],
+      "correctIndex": 0,
+      "explanation": "Nucleon number (mass number) is the sum of protons and neutrons: 17 + 18 = 35."
+    },
+    {
+      "question": "An ion has 16 protons and 18 electrons. What is its electrical charge?",
+      "options": ["+2", "-2", "+1", "-1"],
+      "correctIndex": 1,
+      "explanation": "With 2 more electrons than protons (18 - 16 = 2), the net electrical charge is -2."
+    },
+    {
+      "question": "An ion with a +2 charge has 12 protons. How many electrons does it have?",
+      "options": ["14", "12", "10", "8"],
+      "correctIndex": 2,
+      "explanation": "A +2 charge means it has lost 2 electrons compared to its neutral state. 12 protons - 2 = 10 electrons."
+    },
+    {
+      "question": "Why do isotopes of the same element have identical chemical properties?",
+      "options": ["They have the same number of neutrons", "They have the same nucleon number", "They have the same physical state", "They have the same number of valence electrons"],
+      "correctIndex": 3,
+      "explanation": "Chemical reactions depend on the arrangement of valence (outer shell) electrons, which remains identical for all isotopes of an element."
+    },
+    {
+      "question": "An element has a proton number of 17. Which group and period is it in?",
+      "options": ["Group 7, Period 3", "Group 3, Period 7", "Group 7, Period 2", "Group 17, Period 2"],
+      "correctIndex": 0,
+      "explanation": "Proton number 17 gives the configuration 2, 8, 7. Three shells mean Period 3, and 7 valence electrons mean Group 7."
+    },
+    {
+      "question": "Carbon-12 and Carbon-14 are isotopes. How many more neutrons does Carbon-14 have?",
+      "options": ["1", "2", "6", "8"],
+      "correctIndex": 1,
+      "explanation": "Carbon-12 has 12 - 6 = 6 neutrons. Carbon-14 has 14 - 6 = 8 neutrons. The difference is 2 neutrons."
+    },
+    {
+      "question": "A neutral atom has a proton number of 8. If it gains 2 electrons, what are its new particle counts?",
+      "options": ["8 protons, 8 electrons", "10 protons, 8 electrons", "8 protons, 10 electrons", "10 protons, 10 electrons"],
+      "correctIndex": 2,
+      "explanation": "The proton number never changes in chemical reactions (remains 8). Gaining 2 electrons changes the count from 8 to 10."
+    },
+    {
+      "question": "An ion X³⁻ has the electron configuration 2, 8. What is the proton number of element X?",
+      "options": ["13", "10", "5", "7"],
+      "correctIndex": 3,
+      "explanation": "The ion has 10 electrons (2 + 8). A 3- charge means it gained 3 electrons. The neutral atom therefore had 10 - 3 = 7 protons."
+    },
+    {
+      "question": "Element Z is in Period 4, Group 1. What is its proton number?",
+      "options": ["19", "11", "20", "37"],
+      "correctIndex": 0,
+      "explanation": "Period 4, Group 1 means the configuration is 2, 8, 8, 1. The total number of electrons (and thus protons) is 19."
+    },
+    {
+      "question": "The mass number of an atom is 23 and its proton number is 11. How many neutrons does it have?",
+      "options": ["11", "12", "23", "34"],
+      "correctIndex": 1,
+      "explanation": "Number of neutrons = Mass number - Proton number = 23 - 11 = 12."
+    },
+    {
+      "question": "Changing the neutron number of an atom does NOT change its...",
+      "options": ["Nucleon number", "Atomic mass", "Proton number", "Physical properties"],
+      "correctIndex": 2,
+      "explanation": "The proton number defines the element's identity and is completely independent of the number of neutrons."
+    },
+    {
+      "question": "Which pair of atoms represents isotopes of the same element?",
+      "options": ["17p, 18n and 18p, 18n", "17p, 18n and 17p, 18e", "17p, 18n and 19p, 20n", "17p, 18n and 17p, 20n"],
+      "correctIndex": 3,
+      "explanation": "Isotopes must have the same proton number (17p) but a different neutron number (18n vs 20n)."
+    },
+    {
+      "question": "What is the electron configuration of an oxide ion (O²⁻)? (Proton number 8)",
+      "options": ["2, 8", "2, 6", "2, 8, 2", "2, 4"],
+      "correctIndex": 0,
+      "explanation": "Neutral oxygen is 2, 6. Gaining 2 electrons to form a 2- ion fills the outer shell, resulting in 2, 8."
+    },
+    {
+      "question": "An ion has a +3 charge. Its neutral atom is in Period 3, Group 3. What is its proton number?",
+      "options": ["3", "13", "10", "15"],
+      "correctIndex": 1,
+      "explanation": "Period 3, Group 3 means the neutral atom has the configuration 2, 8, 3, which totals 13 protons."
+    },
+    {
+      "question": "The sum of protons and neutrons in an atom is called its...",
+      "options": ["Proton number", "Relative atomic mass", "Nucleon number", "Atomic charge"],
+      "correctIndex": 2,
+      "explanation": "The nucleon number (also known as the mass number) is strictly defined as the sum of protons and neutrons."
+    },
+    {
+      "question": "A particle has 11 protons, 12 neutrons, and 10 electrons. What is this particle?",
+      "options": ["A neutral sodium atom", "A magnesium ion", "A neon atom", "A sodium ion"],
+      "correctIndex": 3,
+      "explanation": "11 protons identifies it as sodium. Having 10 electrons (one fewer than protons) gives it a +1 charge, making it a sodium ion."
+    },
+    {
+      "question": "For main group elements, the group number indicates the number of...",
+      "options": ["Valence electrons", "Electron shells", "Protons", "Neutrons"],
+      "correctIndex": 0,
+      "explanation": "The group number directly corresponds to the number of electrons in the outermost (valence) shell."
+    },
+    {
+      "question": "The period number of an element indicates the number of...",
+      "options": ["Valence electrons", "Occupied electron shells", "Protons", "Neutrons"],
+      "correctIndex": 1,
+      "explanation": "The period number tells us how many principal energy levels (electron shells) are occupied by electrons in that atom."
+    }
+  ]
+}
