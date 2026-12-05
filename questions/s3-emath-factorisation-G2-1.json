@@ -1,0 +1,156 @@
+{
+  "topic": "Algebra: Factorisation (Common Factor, Grouping, Quadratics & Difference of Squares)",
+  "level": "Secondary 2/3 E-Maths",
+  "questions": [
+    {
+      "question": "Factorise: 6x^2 - 9x",
+      "options": ["3x(2x - 3)", "3(2x^2 - 3x)", "x(6x - 9)", "3x(2x + 3)"],
+      "correctIndex": 0,
+      "explanation": "The highest common factor is 3x. Dividing both terms by 3x gives 2x - 3. The factorised form is 3x(2x - 3)."
+    },
+    {
+      "question": "Factorise: 14ab^2 + 21a^2b",
+      "options": ["7a(2b^2 + 3ab)", "7ab(2b + 3a)", "7b(2ab + 3a^2)", "7(2ab^2 + 3a^2b)"],
+      "correctIndex": 1,
+      "explanation": "The highest common factor is 7ab. Dividing both terms by 7ab gives 2b + 3a. The factorised form is 7ab(2b + 3a)."
+    },
+    {
+      "question": "Factorise: 15x^3y - 10x^2y^2 + 5xy^3",
+      "options": ["5xy(3x^2 - 2xy + y^2)", "5x(3x^2y - 2xy^2 + y^3)", "5y(3x^3 - 2x^2y + xy^2)", "5(3x^3y - 2x^2y^2 + xy^3)"],
+      "correctIndex": 0,
+      "explanation": "The highest common factor is 5xy. Dividing each term by 5xy gives 3x^2 - 2xy + y^2. The factorised form is 5xy(3x^2 - 2xy + y^2)."
+    },
+    {
+      "question": "Factorise: -12m^2n + 8mn^2 - 4mn",
+      "options": ["4mn(-3m + 2n - 1)", "-4mn(3m + 2n - 1)", "-4mn(3m - 2n + 1)", "4mn(3m - 2n + 1)"],
+      "correctIndex": 2,
+      "explanation": "The highest common factor is -4mn. Dividing each term by -4mn gives 3m - 2n + 1. The factorised form is -4mn(3m - 2n + 1)."
+    },
+    {
+      "question": "Factorise: 8p^3q^2 - 12p^2q^3 + 16p^2q^2",
+      "options": ["4p^2q(2pq - 3q^2 + 4q)", "4pq(2p^2q - 3pq^2 + 4pq)", "2p^2q^2(4p - 6q + 8)", "4p^2q^2(2p - 3q + 4)"],
+      "correctIndex": 3,
+      "explanation": "The highest common factor is 4p^2q^2. Dividing each term by 4p^2q^2 gives 2p - 3q + 4. The factorised form is 4p^2q^2(2p - 3q + 4)."
+    },
+    {
+      "question": "Factorise: x^2 - 49",
+      "options": ["(x - 7)(x - 7)", "(x + 7)(x + 7)", "(x - 7)(x + 7)", "(x - 49)(x + 1)"],
+      "correctIndex": 2,
+      "explanation": "This is a difference of two squares: x^2 - 7^2. It factorises to (x - 7)(x + 7)."
+    },
+    {
+      "question": "Factorise: 25a^2 - 16b^2",
+      "options": ["(5a - 4b)(5a + 4b)", "(5a + 4b)(5a + 4b)", "(5a - 4b)(5a - 4b)", "(25a - 16b)(a + b)"],
+      "correctIndex": 0,
+      "explanation": "This is a difference of two squares: (5a)^2 - (4b)^2. It factorises to (5a - 4b)(5a + 4b)."
+    },
+    {
+      "question": "Factorise: 9 - 4y^2",
+      "options": ["(9 - 4y)(1 + y)", "(3 - 2y)(3 + 2y)", "(3 + 2y)(3 + 2y)", "(3 - 2y)(3 - 2y)"],
+      "correctIndex": 1,
+      "explanation": "This is a difference of two squares: 3^2 - (2y)^2. It factorises to (3 - 2y)(3 + 2y)."
+    },
+    {
+      "question": "Factorise: 49m^2 - 64n^2",
+      "options": ["(7m - 8n)(7m - 8n)", "(49m - 64n)(m + n)", "(7m - 8n)(7m + 8n)", "(7m + 8n)(7m + 8n)"],
+      "correctIndex": 2,
+      "explanation": "This is a difference of two squares: (7m)^2 - (8n)^2. It factorises to (7m - 8n)(7m + 8n)."
+    },
+    {
+      "question": "Factorise: 100x^2 - 1",
+      "options": ["(10x - 1)(10x - 1)", "(10x + 1)(10x + 1)", "(100x - 1)(x + 1)", "(10x - 1)(10x + 1)"],
+      "correctIndex": 3,
+      "explanation": "This is a difference of two squares: (10x)^2 - 1^2. It factorises to (10x - 1)(10x + 1)."
+    },
+    {
+      "question": "Factorise: x^2 + 7x + 12",
+      "options": ["(x + 3)(x + 4)", "(x + 2)(x + 6)", "(x - 3)(x - 4)", "(x + 1)(x + 12)"],
+      "correctIndex": 0,
+      "explanation": "We need two numbers that multiply to 12 and add to 7. These numbers are 3 and 4. The factorised form is (x + 3)(x + 4)."
+    },
+    {
+      "question": "Factorise: y^2 - 9y + 20",
+      "options": ["(y - 2)(y - 10)", "(y - 4)(y - 5)", "(y + 4)(y + 5)", "(y - 1)(y - 20)"],
+      "correctIndex": 1,
+      "explanation": "We need two numbers that multiply to 20 and add to -9. These numbers are -4 and -5. The factorised form is (y - 4)(y - 5)."
+    },
+    {
+      "question": "Factorise: p^2 + 2p - 15",
+      "options": ["(p + 3)(p - 5)", "(p - 1)(p + 15)", "(p - 3)(p + 5)", "(p + 1)(p - 15)"],
+      "correctIndex": 2,
+      "explanation": "We need two numbers that multiply to -15 and add to 2. These numbers are -3 and 5. The factorised form is (p - 3)(p + 5)."
+    },
+    {
+      "question": "Factorise: m^2 - 4m - 21",
+      "options": ["(m - 3)(m + 7)", "(m + 1)(m - 21)", "(m - 1)(m + 21)", "(m + 3)(m - 7)"],
+      "correctIndex": 3,
+      "explanation": "We need two numbers that multiply to -21 and add to -4. These numbers are 3 and -7. The factorised form is (m + 3)(m - 7)."
+    },
+    {
+      "question": "Factorise: x^2 - 5x + 6",
+      "options": ["(x + 1)(x + 6)", "(x - 2)(x - 3)", "(x + 2)(x + 3)", "(x - 1)(x - 6)"],
+      "correctIndex": 1,
+      "explanation": "We need two numbers that multiply to 6 and add to -5. These numbers are -2 and -3. The factorised form is (x - 2)(x - 3)."
+    },
+    {
+      "question": "Factorise: 2x^2 + 11x + 12",
+      "options": ["(2x + 3)(x + 4)", "(2x + 4)(x + 3)", "(2x + 1)(x + 12)", "(2x + 2)(x + 6)"],
+      "correctIndex": 0,
+      "explanation": "We need two numbers that multiply to 2 × 12 = 24 and add to 11. These are 3 and 8. Splitting the middle term: 2x^2 + 3x + 8x + 12 = x(2x + 3) + 4(2x + 3) = (2x + 3)(x + 4)."
+    },
+    {
+      "question": "Factorise: 3y^2 - 14y - 5",
+      "options": ["(3y - 1)(y + 5)", "(3y + 1)(y - 5)", "(3y - 5)(y + 1)", "(3y + 5)(y - 1)"],
+      "correctIndex": 1,
+      "explanation": "We need two numbers that multiply to 3 × -5 = -15 and add to -14. These are 1 and -15. Splitting the middle term: 3y^2 + y - 15y - 5 = y(3y + 1) - 5(3y + 1) = (3y + 1)(y - 5)."
+    },
+    {
+      "question": "Factorise: 4p^2 - 12p + 9",
+      "options": ["(4p - 3)(p - 3)", "(4p - 9)(p - 1)", "(2p - 3)(2p - 3)", "(2p + 3)(2p + 3)"],
+      "correctIndex": 2,
+      "explanation": "We need two numbers that multiply to 4 × 9 = 36 and add to -12. These are -6 and -6. Splitting the middle term: 4p^2 - 6p - 6p + 9 = 2p(2p - 3) - 3(2p - 3) = (2p - 3)(2p - 3)."
+    },
+    {
+      "question": "Factorise: 6x^2 + 7x - 3",
+      "options": ["(2x - 3)(3x + 1)", "(6x + 1)(x - 3)", "(6x - 1)(x + 3)", "(2x + 3)(3x - 1)"],
+      "correctIndex": 3,
+      "explanation": "We need two numbers that multiply to 6 × -3 = -18 and add to 7. These are 9 and -2. Splitting the middle term: 6x^2 + 9x - 2x - 3 = 3x(2x + 3) - 1(2x + 3) = (2x + 3)(3x - 1)."
+    },
+    {
+      "question": "Factorise: 10a^2 - 11a + 3",
+      "options": ["(5a - 3)(2a - 1)", "(10a - 3)(a - 1)", "(5a - 1)(2a - 3)", "(5a + 3)(2a + 1)"],
+      "correctIndex": 0,
+      "explanation": "We need two numbers that multiply to 10 × 3 = 30 and add to -11. These are -5 and -6. Splitting the middle term: 10a^2 - 5a - 6a + 3 = 5a(2a - 1) - 3(2a - 1) = (5a - 3)(2a - 1)."
+    },
+    {
+      "question": "Factorise: ax + ay + bx + by",
+      "options": ["(a + b)(x + y)", "(a + x)(b + y)", "a(x + y) + b", "(a + b)(x - y)"],
+      "correctIndex": 0,
+      "explanation": "Group the terms: a(x + y) + b(x + y). Factor out the common bracket to get (a + b)(x + y)."
+    },
+    {
+      "question": "Factorise: 2px - 2py + 3qx - 3qy",
+      "options": ["(2p - 3q)(x + y)", "(2p + 3q)(x + y)", "(2p - 3q)(x - y)", "(2p + 3q)(x - y)"],
+      "correctIndex": 3,
+      "explanation": "Group the terms: 2p(x - y) + 3q(x - y). Factor out the common bracket to get (2p + 3q)(x - y)."
+    },
+    {
+      "question": "Factorise: am - an + bm - bn",
+      "options": ["(a - b)(m + n)", "(a + b)(m + n)", "(a + b)(m - n)", "(a - b)(m - n)"],
+      "correctIndex": 2,
+      "explanation": "Group the terms: a(m - n) + b(m - n). Factor out the common bracket to get (a + b)(m - n)."
+    },
+    {
+      "question": "Factorise: 3xy - 3xz + 2y^2 - 2yz",
+      "options": ["(3x - 2y)(y + z)", "(3x + 2y)(y + z)", "(3x - 2y)(y - z)", "(3x + 2y)(y - z)"],
+      "correctIndex": 3,
+      "explanation": "Group the terms: 3x(y - z) + 2y(y - z). Factor out the common bracket to get (3x + 2y)(y - z)."
+    },
+    {
+      "question": "Factorise: 2a^2 + 6ab - 5a - 15b",
+      "options": ["(a - 5)(2a + 3b)", "(2a - 5)(a + 3b)", "(a + 5)(2a - 3b)", "(2a + 5)(a - 3b)"],
+      "correctIndex": 1,
+      "explanation": "Group the terms: 2a(a + 3b) - 5(a + 3b). Factor out the common bracket to get (2a - 5)(a + 3b)."
+    }
+  ]
+}
