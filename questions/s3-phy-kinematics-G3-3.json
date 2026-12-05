@@ -1,0 +1,156 @@
+{
+  "topic": "Physics: Kinematics, Free Fall & Air Resistance",
+  "level": "Secondary 3 O-Level Physics",
+  "questions": [
+    {
+      "question": "An object's velocity changes from 5 m/s to -2 m/s. What is its change in velocity?",
+      "options": ["-7 m/s", "-3 m/s", "3 m/s", "7 m/s"],
+      "correctIndex": 0,
+      "explanation": "Change in velocity = final - initial = (-2) - (+5) = -7 m/s."
+    },
+    {
+      "question": "An object's velocity changes from 5 m/s to -2 m/s. What is the change in its speed?",
+      "options": ["Decreases by 3 m/s", "Increases by 3 m/s", "Decreases by 7 m/s", "Increases by 7 m/s"],
+      "correctIndex": 0,
+      "explanation": "Speed is the magnitude of velocity. Initial speed is 5 m/s, final speed is 2 m/s. The speed decreases by 3 m/s."
+    },
+    {
+      "question": "What is the acceleration of a ball at its highest point when thrown vertically upwards (negligible air resistance)?",
+      "options": ["0 m/s²", "10 m/s² upwards", "10 m/s² downwards", "Depends on its mass"],
+      "correctIndex": 2,
+      "explanation": "Gravity acts constantly on the ball throughout its flight. At the highest point, velocity is zero, but acceleration remains 10 m/s² downwards."
+    },
+    {
+      "question": "How does the acceleration of a ball thrown upwards compare to a ball dropped downwards (negligible air resistance)?",
+      "options": ["Thrown ball has greater acceleration", "Dropped ball has greater acceleration", "They are identical", "Thrown ball has zero acceleration at the top"],
+      "correctIndex": 2,
+      "explanation": "In the absence of air resistance, all objects near Earth's surface experience the same constant acceleration due to gravity (10 m/s² downwards)."
+    },
+    {
+      "question": "An object is dropped from rest and falls 45 m. How long does it take to reach the ground? (g = 10 m/s²)",
+      "options": ["3 s", "4.5 s", "6 s", "9 s"],
+      "correctIndex": 0,
+      "explanation": "Using s = ut + 0.5at² with u = 0: 45 = 0.5 × 10 × t² → 45 = 5t² → t² = 9 → t = 3 s."
+    },
+    {
+      "question": "As a skydiver falls and air resistance increases, what happens to their acceleration before reaching terminal velocity?",
+      "options": ["It increases", "It decreases", "It remains constant", "It becomes negative"],
+      "correctIndex": 1,
+      "explanation": "As speed increases, air resistance increases, reducing the net downward force. Since F = ma, a decreasing net force means decreasing acceleration."
+    },
+    {
+      "question": "When a falling object reaches terminal velocity, what is its acceleration?",
+      "options": ["10 m/s²", "5 m/s²", "Depends on mass", "0 m/s²"],
+      "correctIndex": 3,
+      "explanation": "At terminal velocity, air resistance equals weight. The net force is zero, so acceleration is zero and the object falls at a constant speed."
+    },
+    {
+      "question": "A runner completes one full lap of a 400 m circular track. What are the distance and displacement?",
+      "options": ["400 m and 0 m", "0 m and 400 m", "400 m and 400 m", "0 m and 0 m"],
+      "correctIndex": 0,
+      "explanation": "Distance is the total path length (400 m). Displacement is the shortest distance from start to finish, which is 0 m since they returned to the start."
+    },
+    {
+      "question": "Velocity is strictly defined as the rate of change of...",
+      "options": ["Distance", "Displacement", "Time", "Speed"],
+      "correctIndex": 1,
+      "explanation": "Velocity is a vector quantity defined as the rate of change of displacement, whereas speed is the rate of change of distance."
+    },
+    {
+      "question": "A car accelerates uniformly from 4 m/s to 16 m/s in 3 s. What is its acceleration?",
+      "options": ["4 m/s²", "5 m/s²", "6 m/s²", "12 m/s²"],
+      "correctIndex": 0,
+      "explanation": "Acceleration = (final velocity - initial velocity) / time = (16 - 4) / 3 = 12 / 3 = 4 m/s²."
+    },
+    {
+      "question": "An object falls freely from rest for 4 s. What distance does it cover? (g = 10 m/s²)",
+      "options": ["20 m", "40 m", "80 m", "160 m"],
+      "correctIndex": 2,
+      "explanation": "Using s = ut + 0.5at² with u = 0: s = 0.5 × 10 × 4² = 5 × 16 = 80 m."
+    },
+    {
+      "question": "A train starts from rest and accelerates at 2 m/s² for 5 s. What distance does it travel?",
+      "options": ["10 m", "25 m", "50 m", "100 m"],
+      "correctIndex": 1,
+      "explanation": "Using s = ut + 0.5at² with u = 0: s = 0.5 × 2 × 5² = 1 × 25 = 25 m."
+    },
+    {
+      "question": "A ball hits a wall at 8 m/s and rebounds at 6 m/s in the opposite direction. What is the magnitude of its change in velocity?",
+      "options": ["2 m/s", "6 m/s", "8 m/s", "14 m/s"],
+      "correctIndex": 3,
+      "explanation": "Taking the initial direction as positive: change = (-6) - (+8) = -14 m/s. The magnitude is 14 m/s."
+    },
+    {
+      "question": "A bicycle slows down from 12 m/s to rest in 4 s. What is the magnitude of its deceleration?",
+      "options": ["3 m/s²", "4 m/s²", "8 m/s²", "48 m/s²"],
+      "correctIndex": 0,
+      "explanation": "Acceleration = (0 - 12) / 4 = -3 m/s². The magnitude of the deceleration is 3 m/s²."
+    },
+    {
+      "question": "A stone is dropped from a cliff and hits the ground after 3 s. What is its impact speed? (g = 10 m/s²)",
+      "options": ["10 m/s", "30 m/s", "45 m/s", "90 m/s"],
+      "correctIndex": 1,
+      "explanation": "Using v = u + at with u = 0: v = 0 + 10 × 3 = 30 m/s."
+    },
+    {
+      "question": "Why does a feather fall slower than a hammer on Earth, but at the same rate on the Moon?",
+      "options": ["The Moon has weaker gravity", "Air resistance is present on Earth", "The hammer is heavier on Earth", "The feather has more mass on the Moon"],
+      "correctIndex": 1,
+      "explanation": "On Earth, air resistance significantly affects the feather due to its large surface area-to-mass ratio. The Moon has no atmosphere, so both fall with the same acceleration."
+    },
+    {
+      "question": "A person walks 6 m East and then 8 m North. What is the magnitude of their displacement?",
+      "options": ["10 m", "14 m", "2 m", "48 m"],
+      "correctIndex": 0,
+      "explanation": "Using Pythagoras' theorem, displacement = √(6² + 8²) = √(36 + 64) = √100 = 10 m."
+    },
+    {
+      "question": "What does the gradient of a velocity-time graph represent?",
+      "options": ["Displacement", "Distance", "Acceleration", "Speed"],
+      "correctIndex": 2,
+      "explanation": "The gradient (change in velocity / change in time) represents the acceleration of the object."
+    },
+    {
+      "question": "What does the area under a velocity-time graph represent?",
+      "options": ["Acceleration", "Displacement", "Time", "Force"],
+      "correctIndex": 1,
+      "explanation": "The area under a velocity-time graph represents the displacement (or distance) travelled by the object."
+    },
+    {
+      "question": "A ball is thrown vertically upwards at 20 m/s. How long does it take to reach its maximum height? (g = 10 m/s²)",
+      "options": ["1 s", "2 s", "4 s", "10 s"],
+      "correctIndex": 1,
+      "explanation": "At max height, v = 0. Using v = u + at (where a = -10): 0 = 20 - 10t → 10t = 20 → t = 2 s."
+    },
+    {
+      "question": "An object moves in a circle at a constant speed of 10 m/s. After half a revolution, what is its change in speed?",
+      "options": ["0 m/s", "10 m/s", "20 m/s", "Depends on radius"],
+      "correctIndex": 0,
+      "explanation": "Speed is a scalar quantity. Since it moves at a constant speed of 10 m/s, the change in speed is 10 - 10 = 0 m/s."
+    },
+    {
+      "question": "As a falling object's speed increases, air resistance increases. What happens to the net force and acceleration?",
+      "options": ["Both increase", "Both decrease", "Net force increases, acceleration decreases", "Net force decreases, acceleration increases"],
+      "correctIndex": 1,
+      "explanation": "Increasing air resistance opposes weight, reducing the net downward force. By Newton's Second Law (F=ma), a decreasing net force means decreasing acceleration."
+    },
+    {
+      "question": "An object is thrown downwards at 5 m/s. How far does it fall in 2 s? (g = 10 m/s²)",
+      "options": ["10 m", "20 m", "30 m", "40 m"],
+      "correctIndex": 2,
+      "explanation": "Using s = ut + 0.5at²: s = (5 × 2) + (0.5 × 10 × 2²) = 10 + 20 = 30 m."
+    },
+    {
+      "question": "Which of the following pairs contains one scalar and one vector quantity?",
+      "options": ["Speed and distance", "Mass and time", "Displacement and velocity", "Speed and velocity"],
+      "correctIndex": 3,
+      "explanation": "Speed is a scalar (magnitude only), while velocity is a vector (magnitude and direction)."
+    },
+    {
+      "question": "A car travelling East at 15 m/s turns around and travels West at 5 m/s. Taking East as positive, what is the change in velocity?",
+      "options": ["-20 m/s", "-10 m/s", "10 m/s", "20 m/s"],
+      "correctIndex": 0,
+      "explanation": "Change in velocity = final - initial = (-5) - (+15) = -20 m/s."
+    }
+  ]
+}
