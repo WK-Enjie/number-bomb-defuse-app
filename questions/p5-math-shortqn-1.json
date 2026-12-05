@@ -1,0 +1,162 @@
+{
+  "topic": "Mathematics: Unit Conversions, Fractions, Decimals & Word Problems",
+  "level": "Primary 5 Mathematics",
+  "questions": [
+    {
+      "question": "A ribbon is 3.5 m long. What is its length in centimeters?",
+      "options": ["350 cm", "35 cm", "3500 cm", "305 cm"],
+      "correctIndex": 0,
+      "explanation": "1 m = 100 cm. To convert meters to centimeters, multiply by 100. 3.5 × 100 = 350 cm."
+    },
+    {
+      "question": "A piece of rope is 450 cm long. What is its length in meters?",
+      "options": ["45 m", "4.5 m", "0.45 m", "4500 m"],
+      "correctIndex": 1,
+      "explanation": "100 cm = 1 m. To convert centimeters to meters, divide by 100. 450 ÷ 100 = 4.5 m."
+    },
+    {
+      "question": "Tom has a piece of wood 1.25 m long. He cuts off 80 cm. What is the remaining length in centimeters?",
+      "options": ["105 cm", "85 cm", "45 cm", "205 cm"],
+      "correctIndex": 2,
+      "explanation": "First, convert 1.25 m to cm: 1.25 × 100 = 125 cm. Then subtract the cut piece: 125 - 80 = 45 cm."
+    },
+    {
+      "question": "A string is 2 m 5 cm long. What is its length in decimal meters?",
+      "options": ["2.5 m", "2.005 m", "2.50 m", "2.05 m"],
+      "correctIndex": 3,
+      "explanation": "5 cm is equal to 5 ÷ 100 = 0.05 m. Adding this to 2 m gives 2.05 m."
+    },
+    {
+      "question": "A bag of flour weighs 2.4 kg. What is its mass in grams?",
+      "options": ["2400 g", "240 g", "24 g", "2040 g"],
+      "correctIndex": 0,
+      "explanation": "1 kg = 1000 g. To convert kilograms to grams, multiply by 1000. 2.4 × 1000 = 2400 g."
+    },
+    {
+      "question": "A packet of sugar weighs 750 g. What is its mass in kilograms?",
+      "options": ["7.5 kg", "0.75 kg", "75 kg", "0.075 kg"],
+      "correctIndex": 1,
+      "explanation": "1000 g = 1 kg. To convert grams to kilograms, divide by 1000. 750 ÷ 1000 = 0.75 kg."
+    },
+    {
+      "question": "Mary buys 1.5 kg of apples and 300 g of oranges. What is the total mass in grams?",
+      "options": ["4500 g", "1530 g", "1800 g", "1503 g"],
+      "correctIndex": 2,
+      "explanation": "First, convert 1.5 kg to grams: 1.5 × 1000 = 1500 g. Then add the oranges: 1500 + 300 = 1800 g."
+    },
+    {
+      "question": "A watermelon weighs 4050 g. What is its mass in kilograms?",
+      "options": ["40.5 kg", "0.405 kg", "4.5 kg", "4.05 kg"],
+      "correctIndex": 3,
+      "explanation": "To convert grams to kilograms, divide by 1000. 4050 ÷ 1000 = 4.05 kg."
+    },
+    {
+      "question": "A movie lasts 2 hours 15 minutes. How many minutes is this in total?",
+      "options": ["135 minutes", "125 minutes", "215 minutes", "145 minutes"],
+      "correctIndex": 0,
+      "explanation": "1 hour = 60 minutes. 2 hours = 120 minutes. Total time = 120 + 15 = 135 minutes."
+    },
+    {
+      "question": "A train journey takes 135 minutes. How many hours and minutes is this?",
+      "options": ["1 hour 25 minutes", "2 hours 15 minutes", "1 hour 45 minutes", "2 hours 25 minutes"],
+      "correctIndex": 1,
+      "explanation": "135 minutes ÷ 60 = 2 hours with a remainder of 15 minutes. So, it is 2 hours 15 minutes."
+    },
+    {
+      "question": "A show starts at 2:45 PM and lasts 1 hour 40 minutes. What time does it end?",
+      "options": ["4:15 PM", "4:35 PM", "4:25 PM", "4:05 PM"],
+      "correctIndex": 2,
+      "explanation": "Adding 1 hour to 2:45 PM gives 3:45 PM. Adding 40 minutes to 3:45 PM gives 4:25 PM."
+    },
+    {
+      "question": "How many hours and minutes are in 3.5 hours?",
+      "options": ["3 hours 5 minutes", "3 hours 15 minutes", "3 hours 50 minutes", "3 hours 30 minutes"],
+      "correctIndex": 3,
+      "explanation": "3.5 hours is 3 hours and 0.5 hours. 0.5 hours = 0.5 × 60 = 30 minutes. So, 3 hours 30 minutes."
+    },
+    {
+      "question": "What is 3/4 expressed as a decimal?",
+      "options": ["0.75", "0.34", "0.43", "0.25"],
+      "correctIndex": 0,
+      "explanation": "To convert a fraction to a decimal, divide the numerator by the denominator: 3 ÷ 4 = 0.75."
+    },
+    {
+      "question": "What is 0.6 expressed as a fraction in its simplest form?",
+      "options": ["6/10", "3/5", "6/100", "1/6"],
+      "correctIndex": 1,
+      "explanation": "0.6 is 6/10. Divide the numerator and denominator by their highest common factor, 2, to get 3/5."
+    },
+    {
+      "question": "What is 0.125 expressed as a fraction in its simplest form?",
+      "options": ["1/25", "125/100", "1/8", "1/12"],
+      "correctIndex": 2,
+      "explanation": "0.125 is 125/1000. Divide the numerator and denominator by 125 to get 1/8."
+    },
+    {
+      "question": "What is 5/8 expressed as a decimal?",
+      "options": ["0.58", "0.85", "0.65", "0.625"],
+      "correctIndex": 3,
+      "explanation": "Divide the numerator by the denominator: 5 ÷ 8 = 0.625."
+    },
+    {
+      "question": "Express 2 1/3 as an improper fraction.",
+      "options": ["7/3", "5/3", "3/2", "6/3"],
+      "correctIndex": 0,
+      "explanation": "Multiply the whole number by the denominator and add the numerator: (2 × 3) + 1 = 7. The denominator stays 3, giving 7/3."
+    },
+    {
+      "question": "Express 3 3/4 as an improper fraction.",
+      "options": ["12/4", "15/4", "9/4", "10/4"],
+      "correctIndex": 1,
+      "explanation": "Multiply the whole number by the denominator and add the numerator: (3 × 4) + 3 = 15. The denominator stays 4, giving 15/4."
+    },
+    {
+      "question": "Express 15/4 as a mixed number in simplest form.",
+      "options": ["3 1/4", "4 1/4", "3 3/4", "4 3/4"],
+      "correctIndex": 2,
+      "explanation": "Divide 15 by 4. The quotient is 3 (the whole number) and the remainder is 3 (the new numerator). This gives 3 3/4."
+    },
+    {
+      "question": "Express 2 2/5 as an improper fraction.",
+      "options": ["10/5", "7/5", "4/5", "12/5"],
+      "correctIndex": 3,
+      "explanation": "Multiply the whole number by the denominator and add the numerator: (2 × 5) + 2 = 12. The denominator stays 5, giving 12/5."
+    },
+    {
+      "question": "Jane ate 1/4 of a cake today. Tomorrow, she eats 1/5 of the remainder. What fraction of the cake is left?",
+      "options": ["3/5", "1/5", "4/5", "2/5"],
+      "correctIndex": 0,
+      "explanation": "Remainder after today = 1 - 1/4 = 3/4. Tomorrow she eats 1/5 of 3/4 = 3/20. Fraction left = 3/4 - 3/20 = 15/20 - 3/20 = 12/20 = 3/5."
+    },
+    {
+      "question": "Tom spent 1/3 of his money on a book. He then spent 1/4 of the remainder on food. What fraction of his money is left?",
+      "options": ["1/3", "1/2", "2/3", "1/4"],
+      "correctIndex": 1,
+      "explanation": "Remainder after book = 1 - 1/3 = 2/3. He spends 1/4 of 2/3 = 2/12 = 1/6 on food. Fraction left = 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2."
+    },
+    {
+      "question": "A tank is 1/2 full of water. 1/3 of the water in the tank is used. What fraction of the tank is still full of water?",
+      "options": ["1/6", "2/3", "1/3", "1/2"],
+      "correctIndex": 2,
+      "explanation": "The tank is 1/2 full. If 1/3 of that water is used, 2/3 of that water remains. Fraction left = 1/2 × 2/3 = 2/6 = 1/3."
+    },
+    {
+      "question": "Sarah read 1/5 of a book on Monday. On Tuesday, she read 1/4 of the remainder. What fraction of the book is left to read?",
+      "options": ["1/5", "2/5", "4/5", "3/5"],
+      "correctIndex": 3,
+      "explanation": "Remainder after Monday = 1 - 1/5 = 4/5. Tuesday she reads 1/4 of 4/5 = 1/5. Fraction left = 4/5 - 1/5 = 3/5."
+    },
+    {
+      "question": "A baker used 2/5 of a bag of flour. He then used 1/3 of the remainder to make bread. What fraction of the bag of flour is left?",
+      "options": ["2/5", "1/5", "3/5", "4/5"],
+      "correctIndex": 0,
+      "explanation": "Remainder after first use = 1 - 2/5 = 3/5. He uses 1/3 of 3/5 = 1/5. Fraction left = 3/5 - 1/5 = 2/5."
+    },
+    {
+      "question": "David saved 1/4 of his allowance. He spent 1/2 of the remainder on toys. What fraction of his allowance is left?",
+      "options": ["1/4", "3/8", "1/2", "1/8"],
+      "correctIndex": 1,
+      "explanation": "Remainder after saving = 1 - 1/4 = 3/4. He spends 1/2 of 3/4 = 3/8. Fraction left = 3/4 - 3/8 = 6/8 - 3/8 = 3/8."
+    }
+  ]
+}
