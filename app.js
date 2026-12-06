@@ -1,36 +1,3 @@
-### Why Warm and Cool were not showing properly
-
-There were two issues in the old distance math:
-
-1. **The Math Missed Scorching and Freezing Completely:**  
-   The old formula divided distance by a theoretical corner-to-corner maximum ($5.0$) and required a ratio $\le 0.15$ for `🔥🔥🔥`. But even an immediate neighbor has a distance of $1.0$ ($1.0 \div 5.0 = 0.20$), which is $> 0.15$. As a result:
-   - **`🔥🔥🔥` was mathematically impossible to trigger**—even tiles right next to the bomb wouldn't show it.
-   - **`🥶` rarely or never triggered**, because unless the bomb was in a corner, tiles never reached $\ge 0.75$.
-   - Almost the entire board was compressed into `🔥` and `🙂`—so a tile on the opposite side of the board would show as `🙂` (Warm), misleading players into thinking the bomb was nearby!
-
-2. **Hardcoded 5 Columns vs Responsive Screen Layout:**  
-   `GRID_COLUMNS` was fixed at `5`. When played on a tablet, laptop with a split window, or mobile screen (under 600px), CSS wraps the tiles into 4 columns. Tile 4 is visually on row 2, but JavaScript calculated it as row 1—causing horizontal and vertical distances to completely drift from what was visible on screen.
-
----
-
-### How this is fixed
-
-1. **Directly Touching = Scorching (`🔥🔥🔥`):** Any of the 8 tiles surrounding the bomb (horizontal, vertical, diagonal) is distance $\le 1.41$. These tiles will **always show `🔥🔥🔥`**.
-2. **Dynamic Range Scaling:** The game now measures the **actual furthest distance** from the specific bomb location to the edge of the board. The remaining safe tiles scale smoothly:
-   - `🔥🔥🔥` **Scorching**: Directly touching the bomb!
-   - `🔥` **Hot**: Very close (1 tile away from touching).
-   - `🙂` **Warm**: Mid-range distance.
-   - `😎` **Cool**: Far away.
-   - `🥶` **Freezing**: At or near the furthest edge/opposite corner of the board.
-3. **Live Screen Detection:** Distance is now calculated using the **actual rendered columns on screen** (`offsetTop`), so whether your browser renders 5 columns or 4 columns, the distance math will match what players see.
-
----
-
-### Complete Corrected `app.js`
-
-Replace the entire contents of your **`app.js`** file with this:
-
-```javascript
 /* ==========================================================================
    FIND THE BOMB — SCIENCE & MATH EDITION
    app.js
@@ -129,6 +96,14 @@ const state = {
   isSpinning: false
 };
 
+// --- Helper: Safely grab the Grid Size Slider / Input ---
+function getGridSizeInput() {
+  const elem = document.getElementById('grid-size');
+  if (!elem) return null;
+  if (elem.tagName === 'INPUT' || elem.tagName === 'SELECT') return elem;
+  return elem.querySelector('input, select') || elem;
+}
+
 // --- DOM Cache ---
 const el = {
   // Screens
@@ -139,7 +114,7 @@ const el = {
   // Setup inputs
   numPlayers: document.getElementById('num-players'),
   playerNamesContainer: document.getElementById('player-names-container'),
-  gridSizeSlider: document.getElementById('grid-size'),
+  gridSizeSlider: getGridSizeInput(),
   gridSizeValue: document.getElementById('grid-size-value'),
   timerSelect: document.getElementById('timer-select'),
   heatMeterSelect: document.getElementById('heat-meter-select'),
@@ -260,9 +235,27 @@ function handleLoadedQuestionData(data) {
   }
 
   state.questionBank = data.questions;
+  const count = data.questions.length;
+
+  // Dynamically update the slider range & default value to match the loaded file
+  const slider = getGridSizeInput();
+  if (slider) {
+    const maxVal = Math.min(count, 25);
+    const minVal = Math.min(10, count);
+
+    slider.min = String(minVal);
+    slider.max = String(maxVal);
+    slider.value = String(maxVal);
+
+    if (el.gridSizeValue) {
+      el.gridSizeValue.textContent = slider.value;
+    }
+    state.gridSize = maxVal;
+  }
+
   const topicTitle = data.topic ? `"${data.topic}"` : 'Question set';
   const levelTag = data.level ? ` (${data.level})` : '';
-  setLoadStatus(`✅ Loaded ${data.questions.length} questions from ${topicTitle}${levelTag}!`, false);
+  setLoadStatus(`✅ Loaded ${count} questions from ${topicTitle}${levelTag}!`, false);
   el.startGameBtn.disabled = false;
 }
 
@@ -320,8 +313,6 @@ function loadQuestionsFromDisk(file) {
 }
 
 // --- Dynamic Grid Detection & Proximity Heat Meter ---
-
-// Detects the actual number of columns rendered on screen (accounts for CSS media queries)
 function getGridColumnCount() {
   if (!el.tileGrid || !el.tileGrid.children || el.tileGrid.children.length < 2) {
     return GRID_COLUMNS;
@@ -344,13 +335,10 @@ function calculateDistance(idxA, idxB) {
   return Math.hypot(rowA - rowB, colA - colB);
 }
 
-// Proximity algorithm:
-// 1. Any directly adjacent tile (horizontal, vertical, diagonal, dist <= 1.42) = Scorching 🔥🔥🔥
-// 2. Remaining tiles scale across the range from 1.5 to the furthest tile on the board from this bomb
 function getHeatEmojiForTile(tileIdx, bombIdx, totalTiles) {
   const dist = calculateDistance(tileIdx, bombIdx);
 
-  // Directly touching the bomb (all 8 surrounding neighbor tiles)
+  // Directly touching the bomb (all 8 surrounding neighbor tiles) = Scorching
   if (dist <= 1.45) {
     return '🔥🔥🔥';
   }
@@ -367,16 +355,15 @@ function getHeatEmojiForTile(tileIdx, bombIdx, totalTiles) {
     if (d > maxDist) maxDist = d;
   }
 
-  // Fallback for tiny boards where maxDist <= 1.5
   if (maxDist <= 1.5) return '🔥';
 
-  // Normalized ratio for tiles outside the adjacent ring: 0.0 (near) to 1.0 (furthest)
+  // Normalized distance ratio for tiles beyond adjacent:
   const ratio = (dist - 1.45) / (maxDist - 1.45);
 
-  if (ratio <= 0.25) return '🔥';   // Hot (very close, ~1 tile from touching)
-  if (ratio <= 0.55) return '🙂';   // Warm (mid-range distance)
+  if (ratio <= 0.25) return '🔥';   // Hot (1 tile away from touching)
+  if (ratio <= 0.55) return '🙂';   // Warm (mid-range)
   if (ratio <= 0.82) return '😎';   // Cool (far)
-  return '🥶';                      // Freezing (opposite corner / furthest tiles)
+  return '🥶';                      // Freezing (furthest corners/edges)
 }
 
 function isHeatMeterEnabled() {
@@ -467,7 +454,14 @@ function startGame() {
   }));
   state.currentPlayerIndex = 0;
 
-  state.gridSize = parseInt(el.gridSizeSlider.value, 10);
+  // Read grid size from the slider cleanly
+  const slider = getGridSizeInput();
+  if (slider && !isNaN(parseInt(slider.value, 10))) {
+    state.gridSize = parseInt(slider.value, 10);
+  } else {
+    state.gridSize = Math.min(state.questionBank.length || 20, 25);
+  }
+
   state.timeLimit = parseInt(el.timerSelect.value, 10);
   state.heatMeterEnabled = isHeatMeterEnabled();
   state.decoyCount = parseInt(el.decoySelect.value, 10);
@@ -691,256 +685,4 @@ function handleCorrectAnswer(tileIndex) {
   // 1. Tile is the REAL BOMB
   if (tileIndex === state.bombIndex) {
     tileEl.classList.add('bomb');
-    tileEl.innerHTML = '💣';
-
-    if (state.spinnerMode < 100) {
-      triggerDefuseSpinner();
-    } else {
-      declareWinner(state.players[state.currentPlayerIndex]);
-    }
-    return;
-  }
-
-  // 2. Tile is a DECOY BOMB (+1 bonus point = 2 total)
-  if (state.decoyIndices.has(tileIndex)) {
-    tileEl.classList.add('decoy');
-    tileEl.innerHTML = '💥';
-    state.players[state.currentPlayerIndex].score += 2;
-    showToast('💥 FALSE ALARM! That was a decoy bomb. +1 bonus point!', 4000);
-    passTurn();
-    return;
-  }
-
-  // 3. Tile is a SAFE TILE (+1 point)
-  tileEl.classList.add('safe');
-  state.players[state.currentPlayerIndex].score += 1;
-
-  if (state.heatMeterEnabled) {
-    tileEl.innerHTML = getHeatEmojiForTile(tileIndex, state.bombIndex, state.gridSize);
-  } else {
-    tileEl.innerHTML = '✓';
-  }
-
-  passTurn();
-}
-
-// --- Spinner Twist Modal ---
-function triggerDefuseSpinner() {
-  state.isSpinning = false;
-  el.spinnerWheel.classList.remove('spinning');
-  el.spinnerWheel.style.transform = 'rotate(0deg)';
-  el.spinBtn.disabled = false;
-  el.spinBtn.classList.remove('hidden');
-  el.spinnerResultArea.classList.add('hidden');
-  el.spinnerContinueBtn.classList.add('hidden');
-
-  openOverlay(el.spinnerModal);
-
-  el.spinBtn.onclick = () => {
-    if (state.isSpinning) return;
-    state.isSpinning = true;
-    el.spinBtn.disabled = true;
-
-    spinWheel(state.spinnerMode, isWin => {
-      el.spinnerResultArea.classList.remove('hidden');
-      el.spinnerContinueBtn.classList.remove('hidden');
-
-      if (isWin) {
-        el.spinnerResultText.innerHTML = '🎉 DEFUSED! You win the game!';
-        el.spinnerResultText.className = 'spinner-result-text success';
-        el.spinnerContinueBtn.onclick = () => {
-          closeOverlay(el.spinnerModal);
-          declareWinner(state.players[state.currentPlayerIndex]);
-        };
-      } else {
-        el.spinnerResultText.innerHTML = '💥 BOOM! Defuse failed! The bomb has relocated!';
-        el.spinnerResultText.className = 'spinner-result-text failure';
-        el.spinnerContinueBtn.onclick = () => {
-          closeOverlay(el.spinnerModal);
-
-          const oldBombIndex = state.bombIndex;
-          const oldBombTile = el.tileGrid.querySelector(`[data-index="${oldBombIndex}"]`);
-          oldBombTile.classList.remove('bomb');
-          oldBombTile.classList.add('safe');
-
-          relocateBomb();
-
-          // Refresh the old bomb tile to show distance to the new bomb
-          if (state.heatMeterEnabled) {
-            oldBombTile.innerHTML = getHeatEmojiForTile(oldBombIndex, state.bombIndex, state.gridSize);
-          } else {
-            oldBombTile.innerHTML = '✓';
-          }
-
-          passTurn();
-        };
-      }
-    });
-  };
-}
-
-// --- Turn Rotation ---
-function passTurn() {
-  state.currentPlayerIndex = (state.currentPlayerIndex + 1) % state.players.length;
-  updateTurnDisplay();
-  startTurnTimer();
-}
-
-// --- End Game & Winner Celebration ---
-function declareWinner(winner) {
-  stopTurnTimer();
-  showScreen(el.endScreen);
-  el.winnerText.innerHTML = `🏆 ${formatScienceText(winner.name)} Defused the Bomb & Wins!`;
-
-  let existingScores = document.getElementById('final-scores-dynamic');
-  if (existingScores) existingScores.remove();
-
-  const scoreList = document.createElement('div');
-  scoreList.id = 'final-scores-dynamic';
-  scoreList.className = 'final-scores';
-
-  const sorted = [...state.players].sort((a, b) => b.score - a.score);
-  sorted.forEach(p => {
-    const row = document.createElement('div');
-    row.className = 'final-score-row';
-    row.innerHTML = `<span>${formatScienceText(p.name)}</span><span>${p.score} pts</span>`;
-    scoreList.appendChild(row);
-  });
-  el.winnerText.insertAdjacentElement('afterend', scoreList);
-
-  triggerConfetti();
-}
-
-function triggerConfetti() {
-  el.confettiContainer.innerHTML = '';
-  const colors = ['#e74c3c', '#2ecc71', '#3498db', '#f1c40f', '#9b59b6'];
-  for (let i = 0; i < 80; i++) {
-    const piece = document.createElement('div');
-    piece.className = 'confetti-piece';
-    piece.style.left = `${Math.random() * 100}%`;
-    piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-    piece.style.animationDelay = `${Math.random() * 2}s`;
-    piece.style.animationDuration = `${2 + Math.random() * 2}s`;
-    el.confettiContainer.appendChild(piece);
-  }
-}
-
-// --- Restart / Reset Handlers ---
-function restartCurrentGame() {
-  stopTurnTimer();
-  state.players.forEach(p => (p.score = 0));
-  state.currentPlayerIndex = 0;
-  state.revealedTiles.clear();
-  state.availableQuestions = [...state.questionBank];
-
-  state.heatMeterEnabled = isHeatMeterEnabled();
-
-  const indices = Array.from({ length: state.gridSize }, (_, i) => i);
-  for (let i = indices.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [indices[i], indices[j]] = [indices[j], indices[i]];
-  }
-  state.bombIndex = indices[0];
-  state.decoyIndices = new Set(indices.slice(1, 1 + state.decoyCount));
-
-  if (state.heatMeterEnabled && el.heatLegend) {
-    el.heatLegend.classList.remove('hidden');
-  } else if (el.heatLegend) {
-    el.heatLegend.classList.add('hidden');
-  }
-
-  renderGrid();
-  updateTurnDisplay();
-  showScreen(el.gameScreen);
-  startTurnTimer();
-}
-
-function returnToSetup() {
-  stopTurnTimer();
-  showScreen(el.setupScreen);
-}
-
-// --- Wire Up Event Listeners ---
-function init() {
-  if (el.heatMeterSelect) {
-    for (let i = 0; i < el.heatMeterSelect.options.length; i++) {
-      const opt = el.heatMeterSelect.options[i];
-      const val = opt.value.toLowerCase();
-      const txt = opt.textContent.toLowerCase();
-      if (
-        val === 'on' || val === 'yes' || val === 'enabled' || val === 'true' || val === 'emoji' || val === 'heat' ||
-        txt.includes('on') || txt.includes('enable') || txt.includes('emoji') || txt.includes('scorching')
-      ) {
-        el.heatMeterSelect.selectedIndex = i;
-        break;
-      }
-    }
-  }
-
-  el.numPlayers.addEventListener('change', renderPlayerNameInputs);
-  renderPlayerNameInputs();
-
-  el.gridSizeSlider.addEventListener('input', e => {
-    el.gridSizeValue.textContent = e.target.value;
-  });
-
-  const toggleSourceView = () => {
-    if (el.sourceRadioUrl.checked) {
-      el.urlInputGroup.classList.remove('hidden');
-      el.uploadInputGroup.classList.add('hidden');
-    } else {
-      el.urlInputGroup.classList.add('hidden');
-      el.uploadInputGroup.classList.remove('hidden');
-    }
-  };
-  el.sourceRadioUrl.addEventListener('change', toggleSourceView);
-  el.sourceRadioUpload.addEventListener('change', toggleSourceView);
-
-  el.loadPresetBtn.addEventListener('click', () => {
-    el.jsonFilename.value = SAMPLE_QUESTION_FILENAME;
-    loadQuestionsFromGithub(SAMPLE_QUESTION_FILENAME);
-  });
-
-  el.loadQuestionsBtn.addEventListener('click', () => {
-    if (el.sourceRadioUrl.checked) {
-      loadQuestionsFromGithub(el.jsonFilename.value);
-    } else {
-      if (el.jsonUpload.files && el.jsonUpload.files[0]) {
-        loadQuestionsFromDisk(el.jsonUpload.files[0]);
-      } else {
-        setLoadStatus('❌ Please choose a .json file from your device.', true);
-      }
-    }
-  });
-
-  el.jsonFilename.addEventListener('keydown', e => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      loadQuestionsFromGithub(el.jsonFilename.value);
-    }
-  });
-
-  el.jsonUpload.addEventListener('change', () => {
-    if (el.jsonUpload.files && el.jsonUpload.files[0]) {
-      loadQuestionsFromDisk(el.jsonUpload.files[0]);
-    }
-  });
-
-  el.startGameBtn.addEventListener('click', startGame);
-
-  el.submitAnswerBtn.addEventListener('click', submitAnswer);
-
-  el.restartBtn.addEventListener('click', () => {
-    if (confirm('Restart current game with the same settings?')) {
-      restartCurrentGame();
-    }
-  });
-
-  el.playAgainBtn.addEventListener('click', restartCurrentGame);
-  el.newSettingsBtn.addEventListener('click', returnToSetup);
-
-  loadQuestionsFromGithub(SAMPLE_QUESTION_FILENAME);
-}
-
-document.addEventListener('DOMContentLoaded', init);
-```
+    tileEl.innerHTML 
