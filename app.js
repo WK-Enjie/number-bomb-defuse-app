@@ -1,3 +1,36 @@
+### Why Warm and Cool were not showing properly
+
+There were two issues in the old distance math:
+
+1. **The Math Missed Scorching and Freezing Completely:**  
+   The old formula divided distance by a theoretical corner-to-corner maximum ($5.0$) and required a ratio $\le 0.15$ for `🔥🔥🔥`. But even an immediate neighbor has a distance of $1.0$ ($1.0 \div 5.0 = 0.20$), which is $> 0.15$. As a result:
+   - **`🔥🔥🔥` was mathematically impossible to trigger**—even tiles right next to the bomb wouldn't show it.
+   - **`🥶` rarely or never triggered**, because unless the bomb was in a corner, tiles never reached $\ge 0.75$.
+   - Almost the entire board was compressed into `🔥` and `🙂`—so a tile on the opposite side of the board would show as `🙂` (Warm), misleading players into thinking the bomb was nearby!
+
+2. **Hardcoded 5 Columns vs Responsive Screen Layout:**  
+   `GRID_COLUMNS` was fixed at `5`. When played on a tablet, laptop with a split window, or mobile screen (under 600px), CSS wraps the tiles into 4 columns. Tile 4 is visually on row 2, but JavaScript calculated it as row 1—causing horizontal and vertical distances to completely drift from what was visible on screen.
+
+---
+
+### How this is fixed
+
+1. **Directly Touching = Scorching (`🔥🔥🔥`):** Any of the 8 tiles surrounding the bomb (horizontal, vertical, diagonal) is distance $\le 1.41$. These tiles will **always show `🔥🔥🔥`**.
+2. **Dynamic Range Scaling:** The game now measures the **actual furthest distance** from the specific bomb location to the edge of the board. The remaining safe tiles scale smoothly:
+   - `🔥🔥🔥` **Scorching**: Directly touching the bomb!
+   - `🔥` **Hot**: Very close (1 tile away from touching).
+   - `🙂` **Warm**: Mid-range distance.
+   - `😎` **Cool**: Far away.
+   - `🥶` **Freezing**: At or near the furthest edge/opposite corner of the board.
+3. **Live Screen Detection:** Distance is now calculated using the **actual rendered columns on screen** (`offsetTop`), so whether your browser renders 5 columns or 4 columns, the distance math will match what players see.
+
+---
+
+### Complete Corrected `app.js`
+
+Replace the entire contents of your **`app.js`** file with this:
+
+```javascript
 /* ==========================================================================
    FIND THE BOMB — SCIENCE & MATH EDITION
    app.js
@@ -217,7 +250,6 @@ function handleLoadedQuestionData(data) {
     return;
   }
 
-  // Validate individual questions
   for (let i = 0; i < data.questions.length; i++) {
     const q = data.questions[i];
     if (!q.question || !Array.isArray(q.options) || q.options.length < 2 || typeof q.correctIndex !== 'number') {
@@ -287,26 +319,64 @@ function loadQuestionsFromDisk(file) {
   reader.readAsText(file);
 }
 
-// --- Distance & Heat Meter Logic ---
+// --- Dynamic Grid Detection & Proximity Heat Meter ---
+
+// Detects the actual number of columns rendered on screen (accounts for CSS media queries)
+function getGridColumnCount() {
+  if (!el.tileGrid || !el.tileGrid.children || el.tileGrid.children.length < 2) {
+    return GRID_COLUMNS;
+  }
+  const firstTop = el.tileGrid.children[0].offsetTop;
+  for (let i = 1; i < el.tileGrid.children.length; i++) {
+    if (el.tileGrid.children[i].offsetTop > firstTop + 5) {
+      return i;
+    }
+  }
+  return GRID_COLUMNS;
+}
+
 function calculateDistance(idxA, idxB) {
-  const rowA = Math.floor(idxA / GRID_COLUMNS);
-  const colA = idxA % GRID_COLUMNS;
-  const rowB = Math.floor(idxB / GRID_COLUMNS);
-  const colB = idxB % GRID_COLUMNS;
+  const cols = getGridColumnCount();
+  const rowA = Math.floor(idxA / cols);
+  const colA = idxA % cols;
+  const rowB = Math.floor(idxB / cols);
+  const colB = idxB % cols;
   return Math.hypot(rowA - rowB, colA - colB);
 }
 
-function getMaxPossibleDistance(gridSize) {
-  const totalRows = Math.ceil(gridSize / GRID_COLUMNS);
-  return Math.hypot(totalRows - 1, GRID_COLUMNS - 1);
-}
+// Proximity algorithm:
+// 1. Any directly adjacent tile (horizontal, vertical, diagonal, dist <= 1.42) = Scorching 🔥🔥🔥
+// 2. Remaining tiles scale across the range from 1.5 to the furthest tile on the board from this bomb
+function getHeatEmojiForTile(tileIdx, bombIdx, totalTiles) {
+  const dist = calculateDistance(tileIdx, bombIdx);
 
-function getHeatEmoji(distRatio) {
-  if (distRatio <= 0.15) return '🔥🔥🔥';
-  if (distRatio <= 0.35) return '🔥';
-  if (distRatio <= 0.55) return '🙂';
-  if (distRatio <= 0.75) return '😎';
-  return '🥶';
+  // Directly touching the bomb (all 8 surrounding neighbor tiles)
+  if (dist <= 1.45) {
+    return '🔥🔥🔥';
+  }
+
+  // Find the true maximum distance from this specific bomb to any tile on the board
+  const cols = getGridColumnCount();
+  const bombRow = Math.floor(bombIdx / cols);
+  const bombCol = bombIdx % cols;
+  let maxDist = 0;
+  for (let i = 0; i < totalTiles; i++) {
+    const r = Math.floor(i / cols);
+    const c = i % cols;
+    const d = Math.hypot(r - bombRow, c - bombCol);
+    if (d > maxDist) maxDist = d;
+  }
+
+  // Fallback for tiny boards where maxDist <= 1.5
+  if (maxDist <= 1.5) return '🔥';
+
+  // Normalized ratio for tiles outside the adjacent ring: 0.0 (near) to 1.0 (furthest)
+  const ratio = (dist - 1.45) / (maxDist - 1.45);
+
+  if (ratio <= 0.25) return '🔥';   // Hot (very close, ~1 tile from touching)
+  if (ratio <= 0.55) return '🙂';   // Warm (mid-range distance)
+  if (ratio <= 0.82) return '😎';   // Cool (far)
+  return '🥶';                      // Freezing (opposite corner / furthest tiles)
 }
 
 function isHeatMeterEnabled() {
@@ -320,7 +390,6 @@ function isHeatMeterEnabled() {
   const val = String(opt.value || '').trim().toLowerCase();
   const txt = String(opt.textContent || '').trim().toLowerCase();
 
-  // Explicitly disabled ONLY if value or label is 'off', 'no', 'false', or 'disabled'
   if (['off', 'no', 'false', '0', 'disabled', 'none'].includes(val)) {
     if (!txt.includes('on') && !txt.includes('enable')) {
       return false;
@@ -338,7 +407,6 @@ function relocateBomb() {
     }
   }
 
-  // Fallback: convert an unrevealed decoy if no pure safe tiles exist
   if (availableIndices.length === 0) {
     state.decoyIndices.forEach(idx => {
       if (!state.revealedTiles.has(idx)) availableIndices.push(idx);
@@ -351,15 +419,13 @@ function relocateBomb() {
     state.bombIndex = newIdx;
     showToast('🔄 The bomb has relocated to a new hidden tile!', 4000);
 
-    // Refresh proximity emojis on previously revealed safe tiles
+    // Refresh proximity emojis on previously revealed safe tiles relative to new bomb location
     if (state.heatMeterEnabled) {
       state.revealedTiles.forEach(idx => {
         if (idx !== state.bombIndex && !state.decoyIndices.has(idx)) {
           const tile = el.tileGrid.querySelector(`[data-index="${idx}"]`);
           if (tile && tile.classList.contains('safe')) {
-            const dist = calculateDistance(idx, state.bombIndex);
-            const maxDist = getMaxPossibleDistance(state.gridSize);
-            tile.innerHTML = getHeatEmoji(dist / maxDist);
+            tile.innerHTML = getHeatEmojiForTile(idx, state.bombIndex, state.gridSize);
           }
         }
       });
@@ -394,7 +460,6 @@ function spinWheel(winChancePercent, onComplete) {
 
 // --- Game Initialization ---
 function startGame() {
-  // Read players
   const nameInputs = document.querySelectorAll('.player-name-input');
   state.players = Array.from(nameInputs).map((input, idx) => ({
     name: input.value.trim() || `Player ${idx + 1}`,
@@ -402,18 +467,15 @@ function startGame() {
   }));
   state.currentPlayerIndex = 0;
 
-  // Settings
   state.gridSize = parseInt(el.gridSizeSlider.value, 10);
   state.timeLimit = parseInt(el.timerSelect.value, 10);
   state.heatMeterEnabled = isHeatMeterEnabled();
   state.decoyCount = parseInt(el.decoySelect.value, 10);
   state.spinnerMode = parseInt(el.spinnerSelect.value, 10);
 
-  // Reset board
   state.revealedTiles = new Set();
   state.availableQuestions = [...state.questionBank];
 
-  // Assign bomb & decoys
   const indices = Array.from({ length: state.gridSize }, (_, i) => i);
   for (let i = indices.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -423,14 +485,12 @@ function startGame() {
   state.bombIndex = indices[0];
   state.decoyIndices = new Set(indices.slice(1, 1 + state.decoyCount));
 
-  // Toggle heat meter legend
   if (state.heatMeterEnabled && el.heatLegend) {
     el.heatLegend.classList.remove('hidden');
   } else if (el.heatLegend) {
     el.heatLegend.classList.add('hidden');
   }
 
-  // Render game screen
   renderGrid();
   renderScoreboard();
   updateTurnDisplay();
@@ -656,10 +716,7 @@ function handleCorrectAnswer(tileIndex) {
   state.players[state.currentPlayerIndex].score += 1;
 
   if (state.heatMeterEnabled) {
-    const dist = calculateDistance(tileIndex, state.bombIndex);
-    const maxDist = getMaxPossibleDistance(state.gridSize);
-    const emoji = getHeatEmoji(dist / maxDist);
-    tileEl.innerHTML = emoji;
+    tileEl.innerHTML = getHeatEmojiForTile(tileIndex, state.bombIndex, state.gridSize);
   } else {
     tileEl.innerHTML = '✓';
   }
@@ -701,7 +758,8 @@ function triggerDefuseSpinner() {
         el.spinnerContinueBtn.onclick = () => {
           closeOverlay(el.spinnerModal);
 
-          const oldBombTile = el.tileGrid.querySelector(`[data-index="${state.bombIndex}"]`);
+          const oldBombIndex = state.bombIndex;
+          const oldBombTile = el.tileGrid.querySelector(`[data-index="${oldBombIndex}"]`);
           oldBombTile.classList.remove('bomb');
           oldBombTile.classList.add('safe');
 
@@ -709,9 +767,7 @@ function triggerDefuseSpinner() {
 
           // Refresh the old bomb tile to show distance to the new bomb
           if (state.heatMeterEnabled) {
-            const dist = calculateDistance(state.bombIndex, state.bombIndex);
-            const maxDist = getMaxPossibleDistance(state.gridSize);
-            oldBombTile.innerHTML = getHeatEmoji(dist / maxDist);
+            oldBombTile.innerHTML = getHeatEmojiForTile(oldBombIndex, state.bombIndex, state.gridSize);
           } else {
             oldBombTile.innerHTML = '✓';
           }
@@ -777,10 +833,8 @@ function restartCurrentGame() {
   state.revealedTiles.clear();
   state.availableQuestions = [...state.questionBank];
 
-  // Re-sync heat meter setting
   state.heatMeterEnabled = isHeatMeterEnabled();
 
-  // Re-shuffle bomb & decoys
   const indices = Array.from({ length: state.gridSize }, (_, i) => i);
   for (let i = indices.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -808,7 +862,6 @@ function returnToSetup() {
 
 // --- Wire Up Event Listeners ---
 function init() {
-  // 1. Ensure Heat Meter dropdown defaults to 'On' / 'Enabled'
   if (el.heatMeterSelect) {
     for (let i = 0; i < el.heatMeterSelect.options.length; i++) {
       const opt = el.heatMeterSelect.options[i];
@@ -824,16 +877,13 @@ function init() {
     }
   }
 
-  // Player count change
   el.numPlayers.addEventListener('change', renderPlayerNameInputs);
   renderPlayerNameInputs();
 
-  // Grid size slider display update
   el.gridSizeSlider.addEventListener('input', e => {
     el.gridSizeValue.textContent = e.target.value;
   });
 
-  // Source radio toggle
   const toggleSourceView = () => {
     if (el.sourceRadioUrl.checked) {
       el.urlInputGroup.classList.remove('hidden');
@@ -846,13 +896,11 @@ function init() {
   el.sourceRadioUrl.addEventListener('change', toggleSourceView);
   el.sourceRadioUpload.addEventListener('change', toggleSourceView);
 
-  // Load preset sample button
   el.loadPresetBtn.addEventListener('click', () => {
     el.jsonFilename.value = SAMPLE_QUESTION_FILENAME;
     loadQuestionsFromGithub(SAMPLE_QUESTION_FILENAME);
   });
 
-  // Load questions button (supports Enter key in input)
   el.loadQuestionsBtn.addEventListener('click', () => {
     if (el.sourceRadioUrl.checked) {
       loadQuestionsFromGithub(el.jsonFilename.value);
@@ -878,13 +926,10 @@ function init() {
     }
   });
 
-  // Start game button
   el.startGameBtn.addEventListener('click', startGame);
 
-  // Submit answer
   el.submitAnswerBtn.addEventListener('click', submitAnswer);
 
-  // Restart / Setup buttons
   el.restartBtn.addEventListener('click', () => {
     if (confirm('Restart current game with the same settings?')) {
       restartCurrentGame();
@@ -894,9 +939,8 @@ function init() {
   el.playAgainBtn.addEventListener('click', restartCurrentGame);
   el.newSettingsBtn.addEventListener('click', returnToSetup);
 
-  // Load default sample question set automatically on page load
   loadQuestionsFromGithub(SAMPLE_QUESTION_FILENAME);
 }
 
-// Run when DOM is ready
 document.addEventListener('DOMContentLoaded', init);
+```
