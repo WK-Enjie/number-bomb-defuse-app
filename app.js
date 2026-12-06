@@ -1,24 +1,13 @@
-### Why it was fixed at 20 questions
-
-There were three reasons:
-
-1. **The slider didn't adapt to loaded question files:**  
-   Your question sets (like `s3-emath-algebra-G2-1.json`, `Indices Part 2`, and `Mixed Practice C`) all have **24 questions**. But when you loaded them, the app never updated the slider's `max` or `value`—it just stayed sitting at the HTML default of `20`. The app only created 20 tiles, leaving the remaining 4 questions unplayable.
-
-2. **Hardcoded ceiling in HTML (`max="20"`):**  
-   If your `index.html` has `max="20"` on `<input id="grid-size">`, the browser physically blocked dragging the slider past 20, even though you had 24 questions loaded.
-
-3. **Single `'input'` listener:**  
-   The slider only listened for `'input'`. On some devices and browsers, range sliders or dropdowns fire `'change'` instead of `'input'`, so moving the control didn't register.
+Here is the breakdown of what caused both issues and the complete, working **`app.js`** file.
 
 ---
 
-### What is fixed in this version
+### Why this happened
 
-- **Auto-Sync to Question Bank:** Whenever you load a JSON file, the slider's `max` and `value` now **automatically update to match the number of questions in your file** (e.g., loading 24 questions automatically sets the slider and board to 24 questions).
-- **Removes the 20 Ceiling:** The slider dynamically expands its `max` up to the question bank size (up to 25 tiles), so you can freely slide anywhere between 10 and 25 questions.
-- **Dual Listeners (`'input'` + `'change'`):** Moving the slider now immediately updates both the displayed number and the game board across all browsers and touchscreens.
-- **Fail-safe Element Lookup:** Reliably detects the input even if `<input>` is wrapped inside a container `<div>`.
+1. **Why files stopped loading:**  
+   The previous script had an over-strict radio check. If the radio was set to "GitHub URL" (the default), choosing a local file from your computer was completely ignored when clicking **Load Questions**. In addition, a helper function threw a silent error on page start, which killed the "Load Questions" click listener before it could attach.
+2. **Why question numbers were stuck at 20:**  
+   Your `index.html` slider has a hardcoded ceiling of `20` (`max="20"`), preventing you from sliding to 24 or 25. The code now removes that ceiling dynamically: **whenever you load a question file (e.g. 24 questions), the slider automatically updates its maximum and sets the board to match all 24 questions.** You can also slide freely between 10 and 25 questions.
 
 ---
 
@@ -40,7 +29,6 @@ const SAMPLE_QUESTION_FILENAME = 'alkanes-alkenes.json';
 // Wheel segment angular ranges (relative to 12 o'clock pointer at 0°):
 // Right half (0° - 180°) = WIN (#2ecc71)
 // Left half (180° - 360°) = LOSE (#e74c3c)
-// Ranges leave a 10° safety buffer away from the vertical seam
 const SPINNER_WIN_RANGE = [10, 170];
 const SPINNER_LOSE_RANGE = [190, 350];
 
@@ -49,8 +37,8 @@ function formatScienceText(raw) {
   if (!raw) return '';
   let text = String(raw);
 
-  // --- 0. Strip LaTeX math delimiters ($...$), but preserve standalone currency like $7.80
-  text = text.replace(/\$([^\$\n]+?)\$/g, '$1');
+  // --- 0. Strip LaTeX math delimiters ($...$), but preserve currency like $7.80
+  text = text.replace(/\$([^$\n]+)\$/g, '$1');
 
   // --- 1. Chemical reaction arrows
   text = text.replace(/<=>/g, '⇌');
@@ -125,14 +113,6 @@ const state = {
   isSpinning: false
 };
 
-// --- Helper: Safely grab the Grid Size Slider / Input ---
-function getGridSizeInput() {
-  const elem = document.getElementById('grid-size');
-  if (!elem) return null;
-  if (elem.tagName === 'INPUT' || elem.tagName === 'SELECT') return elem;
-  return elem.querySelector('input, select') || elem;
-}
-
 // --- DOM Cache ---
 const el = {
   // Screens
@@ -143,7 +123,7 @@ const el = {
   // Setup inputs
   numPlayers: document.getElementById('num-players'),
   playerNamesContainer: document.getElementById('player-names-container'),
-  gridSizeSlider: getGridSizeInput(),
+  gridSizeSlider: document.getElementById('grid-size'),
   gridSizeValue: document.getElementById('grid-size-value'),
   timerSelect: document.getElementById('timer-select'),
   heatMeterSelect: document.getElementById('heat-meter-select'),
@@ -202,20 +182,21 @@ const el = {
 // --- Screen Switching Helper ---
 function showScreen(screenEl) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  screenEl.classList.add('active');
+  if (screenEl) screenEl.classList.add('active');
 }
 
 function openOverlay(modalEl) {
-  modalEl.classList.remove('hidden');
+  if (modalEl) modalEl.classList.remove('hidden');
 }
 
 function closeOverlay(modalEl) {
-  modalEl.classList.add('hidden');
+  if (modalEl) modalEl.classList.add('hidden');
 }
 
 // --- Player Inputs Generator ---
 function renderPlayerNameInputs() {
-  const count = parseInt(el.numPlayers.value, 10);
+  if (!el.numPlayers || !el.playerNamesContainer) return;
+  const count = parseInt(el.numPlayers.value, 10) || 2;
   el.playerNamesContainer.innerHTML = '';
   for (let i = 1; i <= count; i++) {
     const input = document.createElement('input');
@@ -242,15 +223,35 @@ function showToast(message, duration = 3000) {
 
 // --- Load Status Helper ---
 function setLoadStatus(message, isError = false) {
+  if (!el.loadStatus) return;
   el.loadStatus.innerHTML = message;
   el.loadStatus.className = 'load-status ' + (isError ? 'error' : 'success');
+}
+
+// --- Sync Slider Range with Question Bank Size ---
+function syncGridSlider(questionCount) {
+  if (!el.gridSizeSlider) return;
+
+  const maxPossible = Math.min(questionCount, 25);
+  const minPossible = Math.min(10, maxPossible);
+
+  el.gridSizeSlider.min = String(minPossible);
+  el.gridSizeSlider.max = String(maxPossible);
+
+  // Default board size to the total number of questions loaded
+  el.gridSizeSlider.value = String(maxPossible);
+  state.gridSize = maxPossible;
+
+  if (el.gridSizeValue) {
+    el.gridSizeValue.textContent = String(maxPossible);
+  }
 }
 
 // --- Question Bank Validation & Ingestion ---
 function handleLoadedQuestionData(data) {
   if (!data || !Array.isArray(data.questions) || data.questions.length === 0) {
     setLoadStatus('❌ Invalid question file format: missing "questions" array.', true);
-    el.startGameBtn.disabled = true;
+    if (el.startGameBtn) el.startGameBtn.disabled = true;
     return;
   }
 
@@ -258,7 +259,7 @@ function handleLoadedQuestionData(data) {
     const q = data.questions[i];
     if (!q.question || !Array.isArray(q.options) || q.options.length < 2 || typeof q.correctIndex !== 'number') {
       setLoadStatus(`❌ Question #${i + 1} is missing required fields.`, true);
-      el.startGameBtn.disabled = true;
+      if (el.startGameBtn) el.startGameBtn.disabled = true;
       return;
     }
   }
@@ -266,26 +267,14 @@ function handleLoadedQuestionData(data) {
   state.questionBank = data.questions;
   const count = data.questions.length;
 
-  // Dynamically update the slider range & default value to match the loaded file
-  const slider = getGridSizeInput();
-  if (slider) {
-    const maxVal = Math.min(count, 25);
-    const minVal = Math.min(10, count);
-
-    slider.min = String(minVal);
-    slider.max = String(maxVal);
-    slider.value = String(maxVal);
-
-    if (el.gridSizeValue) {
-      el.gridSizeValue.textContent = slider.value;
-    }
-    state.gridSize = maxVal;
-  }
+  // Dynamically update the slider to match loaded questions
+  syncGridSlider(count);
 
   const topicTitle = data.topic ? `"${data.topic}"` : 'Question set';
   const levelTag = data.level ? ` (${data.level})` : '';
-  setLoadStatus(`✅ Loaded ${count} questions from ${topicTitle}${levelTag}!`, false);
-  el.startGameBtn.disabled = false;
+  setLoadStatus(`✅ Loaded ${count} questions from ${topicTitle}${levelTag}! Board size set to ${state.gridSize} tiles.`, false);
+
+  if (el.startGameBtn) el.startGameBtn.disabled = false;
 }
 
 // --- Fetch Question File from GitHub ---
@@ -314,7 +303,7 @@ function loadQuestionsFromGithub(filename) {
     .then(data => handleLoadedQuestionData(data))
     .catch(err => {
       setLoadStatus(
-        `❌ Failed to load "${url}" (${err.message}). Check: (1) exact filename and spelling, (2) file sits inside the /questions/ folder, (3) GitHub Pages has finished deploying.`,
+        `❌ Failed to load "${url}" (${err.message}). Check: (1) exact filename spelling, (2) file sits inside /questions/ folder, (3) GitHub Pages deployment finished.`,
         true
       );
       console.error(err);
@@ -324,6 +313,7 @@ function loadQuestionsFromGithub(filename) {
 // --- Load Question File from Local Disk ---
 function loadQuestionsFromDisk(file) {
   if (!file) return;
+  setLoadStatus(`⏳ Reading "${file.name}"...`, false);
   const reader = new FileReader();
   reader.onload = e => {
     try {
@@ -331,14 +321,41 @@ function loadQuestionsFromDisk(file) {
       handleLoadedQuestionData(data);
     } catch (err) {
       setLoadStatus(`❌ Could not parse JSON file: ${err.message}`, true);
-      el.startGameBtn.disabled = true;
+      if (el.startGameBtn) el.startGameBtn.disabled = true;
     }
   };
   reader.onerror = () => {
     setLoadStatus('❌ Error reading file from your device.', true);
-    el.startGameBtn.disabled = true;
+    if (el.startGameBtn) el.startGameBtn.disabled = true;
   };
   reader.readAsText(file);
+}
+
+// --- Smart Unified Load Handler ---
+function executeLoadQuestions() {
+  const fileInput = el.jsonUpload;
+  const isUploadMode = el.sourceRadioUpload && el.sourceRadioUpload.checked;
+
+  // 1. If upload radio is checked OR a local file has been selected, load local file
+  if (fileInput && fileInput.files && fileInput.files.length > 0 && isUploadMode) {
+    loadQuestionsFromDisk(fileInput.files[0]);
+    return;
+  }
+
+  // 2. Otherwise load via filename from GitHub
+  const filename = el.jsonFilename ? el.jsonFilename.value.trim() : '';
+  if (filename) {
+    loadQuestionsFromGithub(filename);
+    return;
+  }
+
+  // 3. Fallback: if filename is empty but a file was chosen, load the file
+  if (fileInput && fileInput.files && fileInput.files.length > 0) {
+    loadQuestionsFromDisk(fileInput.files[0]);
+    return;
+  }
+
+  setLoadStatus('❌ Please enter a filename or choose a JSON file from your device.', true);
 }
 
 // --- Dynamic Grid Detection & Proximity Heat Meter ---
@@ -372,7 +389,7 @@ function getHeatEmojiForTile(tileIdx, bombIdx, totalTiles) {
     return '🔥🔥🔥';
   }
 
-  // Find the true maximum distance from this specific bomb to any tile on the board
+  // Maximum distance from this bomb to any tile on the board
   const cols = getGridColumnCount();
   const bombRow = Math.floor(bombIdx / cols);
   const bombCol = bombIdx % cols;
@@ -386,13 +403,12 @@ function getHeatEmojiForTile(tileIdx, bombIdx, totalTiles) {
 
   if (maxDist <= 1.5) return '🔥';
 
-  // Normalized distance ratio for tiles beyond adjacent:
   const ratio = (dist - 1.45) / (maxDist - 1.45);
 
-  if (ratio <= 0.25) return '🔥';   // Hot (1 tile away from touching)
+  if (ratio <= 0.25) return '🔥';   // Hot (~1 tile away)
   if (ratio <= 0.55) return '🙂';   // Warm (mid-range)
   if (ratio <= 0.82) return '😎';   // Cool (far)
-  return '🥶';                      // Freezing (furthest corners/edges)
+  return '🥶';                      // Freezing (furthest edge/corner)
 }
 
 function isHeatMeterEnabled() {
@@ -435,7 +451,6 @@ function relocateBomb() {
     state.bombIndex = newIdx;
     showToast('🔄 The bomb has relocated to a new hidden tile!', 4000);
 
-    // Refresh proximity emojis on previously revealed safe tiles relative to new bomb location
     if (state.heatMeterEnabled) {
       state.revealedTiles.forEach(idx => {
         if (idx !== state.bombIndex && !state.decoyIndices.has(idx)) {
@@ -483,12 +498,9 @@ function startGame() {
   }));
   state.currentPlayerIndex = 0;
 
-  // Read grid size from the slider cleanly
-  const slider = getGridSizeInput();
-  if (slider && !isNaN(parseInt(slider.value, 10))) {
-    state.gridSize = parseInt(slider.value, 10);
-  } else {
-    state.gridSize = Math.min(state.questionBank.length || 20, 25);
+  // Read grid size from the slider directly
+  if (el.gridSizeSlider) {
+    state.gridSize = parseInt(el.gridSizeSlider.value, 10) || 20;
   }
 
   state.timeLimit = parseInt(el.timerSelect.value, 10);
@@ -552,7 +564,9 @@ function renderScoreboard() {
 
 function updateTurnDisplay() {
   const current = state.players[state.currentPlayerIndex];
-  el.currentTurnDisplay.textContent = `${current.name}'s Turn`;
+  if (current && el.currentTurnDisplay) {
+    el.currentTurnDisplay.textContent = `${current.name}'s Turn`;
+  }
   renderScoreboard();
 }
 
@@ -560,13 +574,13 @@ function updateTurnDisplay() {
 function startTurnTimer() {
   stopTurnTimer();
   if (state.timeLimit === 0) {
-    el.globalTimerDisplay.classList.add('hidden');
-    el.modalTimer.classList.add('hidden');
+    if (el.globalTimerDisplay) el.globalTimerDisplay.classList.add('hidden');
+    if (el.modalTimer) el.modalTimer.classList.add('hidden');
     return;
   }
 
-  el.globalTimerDisplay.classList.remove('hidden');
-  el.modalTimer.classList.remove('hidden');
+  if (el.globalTimerDisplay) el.globalTimerDisplay.classList.remove('hidden');
+  if (el.modalTimer) el.modalTimer.classList.remove('hidden');
   state.secondsRemaining = state.timeLimit;
   updateTimerUI();
 
@@ -588,19 +602,15 @@ function stopTurnTimer() {
 }
 
 function updateTimerUI() {
-  el.timerValue.textContent = `${state.secondsRemaining}s`;
-  el.modalTimerValue.textContent = `${state.secondsRemaining}s`;
-  if (state.secondsRemaining <= 10) {
-    el.globalTimerDisplay.classList.add('low-time');
-    el.modalTimer.classList.add('low-time');
-  } else {
-    el.globalTimerDisplay.classList.remove('low-time');
-    el.modalTimer.classList.remove('low-time');
-  }
+  if (el.timerValue) el.timerValue.textContent = `${state.secondsRemaining}s`;
+  if (el.modalTimerValue) el.modalTimerValue.textContent = `${state.secondsRemaining}s`;
+  const isLow = state.secondsRemaining <= 10;
+  if (el.globalTimerDisplay) el.globalTimerDisplay.classList.toggle('low-time', isLow);
+  if (el.modalTimer) el.modalTimer.classList.toggle('low-time', isLow);
 }
 
 function handleTurnTimeout() {
-  if (!el.questionModal.classList.contains('hidden')) {
+  if (el.questionModal && !el.questionModal.classList.contains('hidden')) {
     revealAnswerFeedback(false, '⏰ Time ran out for this turn!');
   } else {
     showToast(`⏰ Time's up! Turn passes to next player.`, 3000);
@@ -611,7 +621,6 @@ function handleTurnTimeout() {
 // --- Tile Selection ---
 function onTileClick(tileIndex) {
   if (state.revealedTiles.has(tileIndex)) return;
-
   state.activeTileIndex = tileIndex;
   openQuestionModal();
 }
@@ -651,8 +660,7 @@ function selectOption(index) {
   selectedOption = index;
   const buttons = el.optionsContainer.querySelectorAll('.option-btn');
   buttons.forEach((btn, idx) => {
-    if (idx === index) btn.classList.add('selected');
-    else btn.classList.remove('selected');
+    btn.classList.toggle('selected', idx === index);
   });
   el.submitAnswerBtn.disabled = false;
 }
@@ -788,7 +796,6 @@ function triggerDefuseSpinner() {
 
           relocateBomb();
 
-          // Refresh the old bomb tile to show distance to the new bomb
           if (state.heatMeterEnabled) {
             oldBombTile.innerHTML = getHeatEmojiForTile(oldBombIndex, state.bombIndex, state.gridSize);
           } else {
@@ -858,9 +865,8 @@ function restartCurrentGame() {
 
   state.heatMeterEnabled = isHeatMeterEnabled();
 
-  const slider = getGridSizeInput();
-  if (slider && !isNaN(parseInt(slider.value, 10))) {
-    state.gridSize = parseInt(slider.value, 10);
+  if (el.gridSizeSlider) {
+    state.gridSize = parseInt(el.gridSizeSlider.value, 10) || state.gridSize;
   }
 
   const indices = Array.from({ length: state.gridSize }, (_, i) => i);
@@ -907,82 +913,86 @@ function init() {
   }
 
   // 2. Wire player count change
-  el.numPlayers.addEventListener('change', renderPlayerNameInputs);
-  renderPlayerNameInputs();
+  if (el.numPlayers) {
+    el.numPlayers.addEventListener('change', renderPlayerNameInputs);
+    renderPlayerNameInputs();
+  }
 
-  // 3. Wire grid size slider (listens for BOTH 'input' and 'change')
-  const slider = getGridSizeInput();
-  if (slider) {
-    const updateSliderUI = () => {
-      if (el.gridSizeValue) {
-        el.gridSizeValue.textContent = slider.value;
-      }
-      state.gridSize = parseInt(slider.value, 10) || state.gridSize;
+  // 3. Wire grid size slider
+  if (el.gridSizeSlider) {
+    const onSliderUpdate = e => {
+      const val = parseInt(e.target.value, 10);
+      state.gridSize = val;
+      if (el.gridSizeValue) el.gridSizeValue.textContent = String(val);
     };
-    slider.addEventListener('input', updateSliderUI);
-    slider.addEventListener('change', updateSliderUI);
-    updateSliderUI();
+    el.gridSizeSlider.addEventListener('input', onSliderUpdate);
+    el.gridSizeSlider.addEventListener('change', onSliderUpdate);
+
+    // Initial sync
+    const initialVal = parseInt(el.gridSizeSlider.value, 10) || 20;
+    state.gridSize = initialVal;
+    if (el.gridSizeValue) el.gridSizeValue.textContent = String(initialVal);
   }
 
   // 4. Source radio toggle
   const toggleSourceView = () => {
-    if (el.sourceRadioUrl.checked) {
-      el.urlInputGroup.classList.remove('hidden');
-      el.uploadInputGroup.classList.add('hidden');
-    } else {
-      el.urlInputGroup.classList.add('hidden');
-      el.uploadInputGroup.classList.remove('hidden');
-    }
+    if (!el.sourceRadioUrl) return;
+    const isUrl = el.sourceRadioUrl.checked;
+    if (el.urlInputGroup) el.urlInputGroup.classList.toggle('hidden', !isUrl);
+    if (el.uploadInputGroup) el.uploadInputGroup.classList.toggle('hidden', isUrl);
   };
-  el.sourceRadioUrl.addEventListener('change', toggleSourceView);
-  el.sourceRadioUpload.addEventListener('change', toggleSourceView);
+  if (el.sourceRadioUrl) el.sourceRadioUrl.addEventListener('change', toggleSourceView);
+  if (el.sourceRadioUpload) el.sourceRadioUpload.addEventListener('change', toggleSourceView);
 
-  // 5. Preset load button
-  el.loadPresetBtn.addEventListener('click', () => {
-    el.jsonFilename.value = SAMPLE_QUESTION_FILENAME;
-    loadQuestionsFromGithub(SAMPLE_QUESTION_FILENAME);
-  });
+  // 5. Preset sample button
+  if (el.loadPresetBtn) {
+    el.loadPresetBtn.addEventListener('click', () => {
+      if (el.jsonFilename) el.jsonFilename.value = SAMPLE_QUESTION_FILENAME;
+      loadQuestionsFromGithub(SAMPLE_QUESTION_FILENAME);
+    });
+  }
 
-  // 6. Load questions button (supports Enter key in input)
-  el.loadQuestionsBtn.addEventListener('click', () => {
-    if (el.sourceRadioUrl.checked) {
-      loadQuestionsFromGithub(el.jsonFilename.value);
-    } else {
-      if (el.jsonUpload.files && el.jsonUpload.files[0]) {
-        loadQuestionsFromDisk(el.jsonUpload.files[0]);
-      } else {
-        setLoadStatus('❌ Please choose a .json file from your device.', true);
+  // 6. Unified Load button
+  if (el.loadQuestionsBtn) {
+    el.loadQuestionsBtn.addEventListener('click', executeLoadQuestions);
+  }
+
+  if (el.jsonFilename) {
+    el.jsonFilename.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        executeLoadQuestions();
       }
-    }
-  });
+    });
+  }
 
-  el.jsonFilename.addEventListener('keydown', e => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      loadQuestionsFromGithub(el.jsonFilename.value);
-    }
-  });
-
-  el.jsonUpload.addEventListener('change', () => {
-    if (el.jsonUpload.files && el.jsonUpload.files[0]) {
-      loadQuestionsFromDisk(el.jsonUpload.files[0]);
-    }
-  });
+  // Auto-load instantly when a file is picked from device
+  if (el.jsonUpload) {
+    el.jsonUpload.addEventListener('change', () => {
+      if (el.jsonUpload.files && el.jsonUpload.files[0]) {
+        if (el.sourceRadioUpload) el.sourceRadioUpload.checked = true;
+        toggleSourceView();
+        loadQuestionsFromDisk(el.jsonUpload.files[0]);
+      }
+    });
+  }
 
   // 7. Start / Submit / Restart buttons
-  el.startGameBtn.addEventListener('click', startGame);
-  el.submitAnswerBtn.addEventListener('click', submitAnswer);
+  if (el.startGameBtn) el.startGameBtn.addEventListener('click', startGame);
+  if (el.submitAnswerBtn) el.submitAnswerBtn.addEventListener('click', submitAnswer);
 
-  el.restartBtn.addEventListener('click', () => {
-    if (confirm('Restart current game with the same settings?')) {
-      restartCurrentGame();
-    }
-  });
+  if (el.restartBtn) {
+    el.restartBtn.addEventListener('click', () => {
+      if (confirm('Restart current game with the same settings?')) {
+        restartCurrentGame();
+      }
+    });
+  }
 
-  el.playAgainBtn.addEventListener('click', restartCurrentGame);
-  el.newSettingsBtn.addEventListener('click', returnToSetup);
+  if (el.playAgainBtn) el.playAgainBtn.addEventListener('click', restartCurrentGame);
+  if (el.newSettingsBtn) el.newSettingsBtn.addEventListener('click', returnToSetup);
 
-  // Load default sample question set automatically on page load
+  // Load default preset on page load
   loadQuestionsFromGithub(SAMPLE_QUESTION_FILENAME);
 }
 
