@@ -1,3 +1,32 @@
+### Why it was fixed at 20 questions
+
+There were three reasons:
+
+1. **The slider didn't adapt to loaded question files:**  
+   Your question sets (like `s3-emath-algebra-G2-1.json`, `Indices Part 2`, and `Mixed Practice C`) all have **24 questions**. But when you loaded them, the app never updated the slider's `max` or `value`—it just stayed sitting at the HTML default of `20`. The app only created 20 tiles, leaving the remaining 4 questions unplayable.
+
+2. **Hardcoded ceiling in HTML (`max="20"`):**  
+   If your `index.html` has `max="20"` on `<input id="grid-size">`, the browser physically blocked dragging the slider past 20, even though you had 24 questions loaded.
+
+3. **Single `'input'` listener:**  
+   The slider only listened for `'input'`. On some devices and browsers, range sliders or dropdowns fire `'change'` instead of `'input'`, so moving the control didn't register.
+
+---
+
+### What is fixed in this version
+
+- **Auto-Sync to Question Bank:** Whenever you load a JSON file, the slider's `max` and `value` now **automatically update to match the number of questions in your file** (e.g., loading 24 questions automatically sets the slider and board to 24 questions).
+- **Removes the 20 Ceiling:** The slider dynamically expands its `max` up to the question bank size (up to 25 tiles), so you can freely slide anywhere between 10 and 25 questions.
+- **Dual Listeners (`'input'` + `'change'`):** Moving the slider now immediately updates both the displayed number and the game board across all browsers and touchscreens.
+- **Fail-safe Element Lookup:** Reliably detects the input even if `<input>` is wrapped inside a container `<div>`.
+
+---
+
+### Complete Corrected `app.js`
+
+Replace the entire contents of your **`app.js`** file with this:
+
+```javascript
 /* ==========================================================================
    FIND THE BOMB — SCIENCE & MATH EDITION
    app.js
@@ -685,4 +714,276 @@ function handleCorrectAnswer(tileIndex) {
   // 1. Tile is the REAL BOMB
   if (tileIndex === state.bombIndex) {
     tileEl.classList.add('bomb');
-    tileEl.innerHTML 
+    tileEl.innerHTML = '💣';
+
+    if (state.spinnerMode < 100) {
+      triggerDefuseSpinner();
+    } else {
+      declareWinner(state.players[state.currentPlayerIndex]);
+    }
+    return;
+  }
+
+  // 2. Tile is a DECOY BOMB (+1 bonus point = 2 total)
+  if (state.decoyIndices.has(tileIndex)) {
+    tileEl.classList.add('decoy');
+    tileEl.innerHTML = '💥';
+    state.players[state.currentPlayerIndex].score += 2;
+    showToast('💥 FALSE ALARM! That was a decoy bomb. +1 bonus point!', 4000);
+    passTurn();
+    return;
+  }
+
+  // 3. Tile is a SAFE TILE (+1 point)
+  tileEl.classList.add('safe');
+  state.players[state.currentPlayerIndex].score += 1;
+
+  if (state.heatMeterEnabled) {
+    tileEl.innerHTML = getHeatEmojiForTile(tileIndex, state.bombIndex, state.gridSize);
+  } else {
+    tileEl.innerHTML = '✓';
+  }
+
+  passTurn();
+}
+
+// --- Spinner Twist Modal ---
+function triggerDefuseSpinner() {
+  state.isSpinning = false;
+  el.spinnerWheel.classList.remove('spinning');
+  el.spinnerWheel.style.transform = 'rotate(0deg)';
+  el.spinBtn.disabled = false;
+  el.spinBtn.classList.remove('hidden');
+  el.spinnerResultArea.classList.add('hidden');
+  el.spinnerContinueBtn.classList.add('hidden');
+
+  openOverlay(el.spinnerModal);
+
+  el.spinBtn.onclick = () => {
+    if (state.isSpinning) return;
+    state.isSpinning = true;
+    el.spinBtn.disabled = true;
+
+    spinWheel(state.spinnerMode, isWin => {
+      el.spinnerResultArea.classList.remove('hidden');
+      el.spinnerContinueBtn.classList.remove('hidden');
+
+      if (isWin) {
+        el.spinnerResultText.innerHTML = '🎉 DEFUSED! You win the game!';
+        el.spinnerResultText.className = 'spinner-result-text success';
+        el.spinnerContinueBtn.onclick = () => {
+          closeOverlay(el.spinnerModal);
+          declareWinner(state.players[state.currentPlayerIndex]);
+        };
+      } else {
+        el.spinnerResultText.innerHTML = '💥 BOOM! Defuse failed! The bomb has relocated!';
+        el.spinnerResultText.className = 'spinner-result-text failure';
+        el.spinnerContinueBtn.onclick = () => {
+          closeOverlay(el.spinnerModal);
+
+          const oldBombIndex = state.bombIndex;
+          const oldBombTile = el.tileGrid.querySelector(`[data-index="${oldBombIndex}"]`);
+          oldBombTile.classList.remove('bomb');
+          oldBombTile.classList.add('safe');
+
+          relocateBomb();
+
+          // Refresh the old bomb tile to show distance to the new bomb
+          if (state.heatMeterEnabled) {
+            oldBombTile.innerHTML = getHeatEmojiForTile(oldBombIndex, state.bombIndex, state.gridSize);
+          } else {
+            oldBombTile.innerHTML = '✓';
+          }
+
+          passTurn();
+        };
+      }
+    });
+  };
+}
+
+// --- Turn Rotation ---
+function passTurn() {
+  state.currentPlayerIndex = (state.currentPlayerIndex + 1) % state.players.length;
+  updateTurnDisplay();
+  startTurnTimer();
+}
+
+// --- End Game & Winner Celebration ---
+function declareWinner(winner) {
+  stopTurnTimer();
+  showScreen(el.endScreen);
+  el.winnerText.innerHTML = `🏆 ${formatScienceText(winner.name)} Defused the Bomb & Wins!`;
+
+  let existingScores = document.getElementById('final-scores-dynamic');
+  if (existingScores) existingScores.remove();
+
+  const scoreList = document.createElement('div');
+  scoreList.id = 'final-scores-dynamic';
+  scoreList.className = 'final-scores';
+
+  const sorted = [...state.players].sort((a, b) => b.score - a.score);
+  sorted.forEach(p => {
+    const row = document.createElement('div');
+    row.className = 'final-score-row';
+    row.innerHTML = `<span>${formatScienceText(p.name)}</span><span>${p.score} pts</span>`;
+    scoreList.appendChild(row);
+  });
+  el.winnerText.insertAdjacentElement('afterend', scoreList);
+
+  triggerConfetti();
+}
+
+function triggerConfetti() {
+  el.confettiContainer.innerHTML = '';
+  const colors = ['#e74c3c', '#2ecc71', '#3498db', '#f1c40f', '#9b59b6'];
+  for (let i = 0; i < 80; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = `${Math.random() * 100}%`;
+    piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDelay = `${Math.random() * 2}s`;
+    piece.style.animationDuration = `${2 + Math.random() * 2}s`;
+    el.confettiContainer.appendChild(piece);
+  }
+}
+
+// --- Restart / Reset Handlers ---
+function restartCurrentGame() {
+  stopTurnTimer();
+  state.players.forEach(p => (p.score = 0));
+  state.currentPlayerIndex = 0;
+  state.revealedTiles.clear();
+  state.availableQuestions = [...state.questionBank];
+
+  state.heatMeterEnabled = isHeatMeterEnabled();
+
+  const slider = getGridSizeInput();
+  if (slider && !isNaN(parseInt(slider.value, 10))) {
+    state.gridSize = parseInt(slider.value, 10);
+  }
+
+  const indices = Array.from({ length: state.gridSize }, (_, i) => i);
+  for (let i = indices.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [indices[i], indices[j]] = [indices[j], indices[i]];
+  }
+  state.bombIndex = indices[0];
+  state.decoyIndices = new Set(indices.slice(1, 1 + state.decoyCount));
+
+  if (state.heatMeterEnabled && el.heatLegend) {
+    el.heatLegend.classList.remove('hidden');
+  } else if (el.heatLegend) {
+    el.heatLegend.classList.add('hidden');
+  }
+
+  renderGrid();
+  updateTurnDisplay();
+  showScreen(el.gameScreen);
+  startTurnTimer();
+}
+
+function returnToSetup() {
+  stopTurnTimer();
+  showScreen(el.setupScreen);
+}
+
+// --- Wire Up Event Listeners ---
+function init() {
+  // 1. Ensure Heat Meter dropdown defaults to 'On' / 'Enabled'
+  if (el.heatMeterSelect) {
+    for (let i = 0; i < el.heatMeterSelect.options.length; i++) {
+      const opt = el.heatMeterSelect.options[i];
+      const val = opt.value.toLowerCase();
+      const txt = opt.textContent.toLowerCase();
+      if (
+        val === 'on' || val === 'yes' || val === 'enabled' || val === 'true' || val === 'emoji' || val === 'heat' ||
+        txt.includes('on') || txt.includes('enable') || txt.includes('emoji') || txt.includes('scorching')
+      ) {
+        el.heatMeterSelect.selectedIndex = i;
+        break;
+      }
+    }
+  }
+
+  // 2. Wire player count change
+  el.numPlayers.addEventListener('change', renderPlayerNameInputs);
+  renderPlayerNameInputs();
+
+  // 3. Wire grid size slider (listens for BOTH 'input' and 'change')
+  const slider = getGridSizeInput();
+  if (slider) {
+    const updateSliderUI = () => {
+      if (el.gridSizeValue) {
+        el.gridSizeValue.textContent = slider.value;
+      }
+      state.gridSize = parseInt(slider.value, 10) || state.gridSize;
+    };
+    slider.addEventListener('input', updateSliderUI);
+    slider.addEventListener('change', updateSliderUI);
+    updateSliderUI();
+  }
+
+  // 4. Source radio toggle
+  const toggleSourceView = () => {
+    if (el.sourceRadioUrl.checked) {
+      el.urlInputGroup.classList.remove('hidden');
+      el.uploadInputGroup.classList.add('hidden');
+    } else {
+      el.urlInputGroup.classList.add('hidden');
+      el.uploadInputGroup.classList.remove('hidden');
+    }
+  };
+  el.sourceRadioUrl.addEventListener('change', toggleSourceView);
+  el.sourceRadioUpload.addEventListener('change', toggleSourceView);
+
+  // 5. Preset load button
+  el.loadPresetBtn.addEventListener('click', () => {
+    el.jsonFilename.value = SAMPLE_QUESTION_FILENAME;
+    loadQuestionsFromGithub(SAMPLE_QUESTION_FILENAME);
+  });
+
+  // 6. Load questions button (supports Enter key in input)
+  el.loadQuestionsBtn.addEventListener('click', () => {
+    if (el.sourceRadioUrl.checked) {
+      loadQuestionsFromGithub(el.jsonFilename.value);
+    } else {
+      if (el.jsonUpload.files && el.jsonUpload.files[0]) {
+        loadQuestionsFromDisk(el.jsonUpload.files[0]);
+      } else {
+        setLoadStatus('❌ Please choose a .json file from your device.', true);
+      }
+    }
+  });
+
+  el.jsonFilename.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      loadQuestionsFromGithub(el.jsonFilename.value);
+    }
+  });
+
+  el.jsonUpload.addEventListener('change', () => {
+    if (el.jsonUpload.files && el.jsonUpload.files[0]) {
+      loadQuestionsFromDisk(el.jsonUpload.files[0]);
+    }
+  });
+
+  // 7. Start / Submit / Restart buttons
+  el.startGameBtn.addEventListener('click', startGame);
+  el.submitAnswerBtn.addEventListener('click', submitAnswer);
+
+  el.restartBtn.addEventListener('click', () => {
+    if (confirm('Restart current game with the same settings?')) {
+      restartCurrentGame();
+    }
+  });
+
+  el.playAgainBtn.addEventListener('click', restartCurrentGame);
+  el.newSettingsBtn.addEventListener('click', returnToSetup);
+
+  // Load default sample question set automatically on page load
+  loadQuestionsFromGithub(SAMPLE_QUESTION_FILENAME);
+}
+
+document.addEventListener('DOMContentLoaded', init);
