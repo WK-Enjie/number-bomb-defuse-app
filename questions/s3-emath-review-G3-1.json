@@ -1,0 +1,156 @@
+{
+  "topic": "E-Maths: Map Scale, Ratio, Proportion, Polygons & Probability",
+  "level": "Secondary 3 E-Maths (G3)",
+  "questions": [
+    {
+      "question": "A map has a scale of 1 : 40 000. A rectangular estate has an area of 15 cm² on the map. What is the actual area of the estate in square meters (m²)?",
+      "options": ["60 000 m²", "240 000 m²", "2 400 000 m²", "6 000 000 m²"],
+      "correctIndex": 2,
+      "explanation": "1 cm represents 400 m. The area scale is 1 cm² : (400 m)² = 1 cm² : 160 000 m². Actual area = 15 × 160 000 = 2 400 000 m²."
+    },
+    {
+      "question": "The scale of a map is 1 cm to 2.5 km. The actual area of a forest reserve is 30 km². What is the area of the forest reserve on the map, in cm²?",
+      "options": ["4.8 cm²", "12 cm²", "48 cm²", "120 cm²"],
+      "correctIndex": 0,
+      "explanation": "1 cm represents 2.5 km. The area scale is 1 cm² : (2.5 km)² = 1 cm² : 6.25 km². Map area = 30 / 6.25 = 4.8 cm²."
+    },
+    {
+      "question": "On a map of scale 1 : 50 000, a rectangular field has a perimeter of 24 cm. The ratio of its length to its width on the map is 2 : 1. Find the actual area of the field in km².",
+      "options": ["4 km²", "16 km²", "32 km²", "8 km²"],
+      "correctIndex": 3,
+      "explanation": "Map dimensions: L = 8 cm, W = 4 cm. Actual L = 8 × 0.5 km = 4 km. Actual W = 4 × 0.5 km = 2 km. Actual area = 4 × 2 = 8 km²."
+    },
+    {
+      "question": "On a map of scale 1 : 20 000, a square plot of land has an area of 25 cm². A new rectangular plot of actual area 1.2 km² is drawn on the same map. What is the area of the new plot on the map?",
+      "options": ["15 cm²", "20 cm²", "30 cm²", "45 cm²"],
+      "correctIndex": 2,
+      "explanation": "1 cm represents 200 m. Area scale: 1 cm² : 40 000 m² = 1 cm² : 0.04 km². Map area of new plot = 1.2 / 0.04 = 30 cm². (Note: The first sentence is irrelevant information)."
+    },
+    {
+      "question": "The scale of a map is 1 cm to 500 m. A triangular park has a base of 6 cm and a height of 4 cm on the map. What is the actual area of the park in hectares? (1 hectare = 10 000 m²)",
+      "options": ["120 hectares", "300 hectares", "600 hectares", "1200 hectares"],
+      "correctIndex": 1,
+      "explanation": "Map area = 0.5 × 6 × 4 = 12 cm². 1 cm = 500 m, so 1 cm² = 250 000 m². Actual area = 12 × 250 000 = 3 000 000 m². In hectares: 3 000 000 / 10 000 = 300 hectares."
+    },
+    {
+      "question": "The ratio of Ali's age to Ben's age is 5 : 8. In 6 years' time, the ratio of their ages will be 7 : 10. Find Ali's current age.",
+      "options": ["15 years", "24 years", "30 years", "40 years"],
+      "correctIndex": 0,
+      "explanation": "The difference in their ages is constant. Original difference = 8 - 5 = 3 units. Future difference = 10 - 7 = 3 units. The 6 years added corresponds to an increase of 2 units for Ali (7u - 5u = 2u). 1 unit = 3 years. Ali's current age = 5 units = 15 years."
+    },
+    {
+      "question": "A tank contains a mixture of water and syrup in the ratio 4 : 7. After 10 liters of water and 10 liters of syrup are added, the ratio becomes 5 : 8. Find the original total volume of the mixture.",
+      "options": ["55 liters", "88 liters", "110 liters", "165 liters"],
+      "correctIndex": 3,
+      "explanation": "The difference is unchanged. Original difference = 7 - 4 = 3 units. New difference = 8 - 5 = 3 units. The 10 liters added corresponds to an increase of 1 unit (5u - 4u = 1u). Original total volume = 4u + 7u = 11 units = 11 × 10 = 110 liters."
+    },
+    {
+      "question": "The ratio of red marbles to blue marbles in a box is 3 : 5. After some red marbles and an equal number of blue marbles are removed, the ratio becomes 1 : 2. If 12 red marbles were removed, how many blue marbles were there originally?",
+      "options": ["60", "48", "72", "84"],
+      "correctIndex": 0,
+      "explanation": "Original ratio 3 : 5 (difference 2). New ratio 1 : 2, which is equivalent to 2 : 4 (difference 2). The red marbles decreased from 3u to 2u, a decrease of 1 unit. 1 unit = 12 marbles. Original blue marbles = 5 units = 60."
+    },
+    {
+      "question": "The ratio of boys to girls in a hall is 5 : 9. After 8 boys and 8 girls leave the hall, the ratio becomes 3 : 7. Find the original number of girls.",
+      "options": ["24", "36", "48", "54"],
+      "correctIndex": 1,
+      "explanation": "The difference is unchanged. Original difference = 9 - 5 = 4 units. New difference = 7 - 3 = 4 units. The 8 people leaving corresponds to a decrease of 2 units (5u - 3u = 2u). 1 unit = 4. Original girls = 9 units = 36."
+    },
+    {
+      "question": "Ali and Ben have some money. The ratio of Ali's money to Ben's money is 7 : 11. After Ali spends $40 and Ben spends $40, the ratio becomes 3 : 5. How much money did Ben have at first?",
+      "options": ["$280", "$360", "$400", "$440"],
+      "correctIndex": 3,
+      "explanation": "The difference is unchanged. Original difference = 11 - 7 = 4 units. New difference = 5 - 3 = 2 units, which is equivalent to 4 units (6 : 10). The $40 spent corresponds to a decrease of 1 unit (7u - 6u = 1u). Ben's original money = 11 units = $440."
+    },
+    {
+      "question": "$y$ is directly proportional to the square root of $x$ and inversely proportional to $z^2$. When $x = 16$ and $z = 2$, $y = 6$. Find $y$ when $x = 81$ and $z = 3$.",
+      "options": ["6", "12", "18", "24"],
+      "correctIndex": 0,
+      "explanation": "$y = k \\frac{\\sqrt{x}}{z^2}$. Substitute to find $k$: $6 = k \\frac{4}{4} \\Rightarrow k = 6$. When $x = 81, z = 3$, $y = 6 \\frac{9}{9} = 6$."
+    },
+    {
+      "question": "The time ($T$) taken to fill a tank is directly proportional to the volume of the tank ($V$) and inversely proportional to the square of the number of pumps ($n$). If 3 pumps take 4 hours to fill a 600-liter tank, how long will 5 pumps take to fill a 1000-liter tank?",
+      "options": ["1.5 hours", "2.4 hours", "3.2 hours", "4.0 hours"],
+      "correctIndex": 1,
+      "explanation": "$T = k \\frac{V}{n^2}$. $4 = k \\frac{600}{9} \\Rightarrow k = 0.06$. For 5 pumps and 1000 L, $T = 0.06 \\frac{1000}{25} = 0.06 \\times 40 = 2.4$ hours."
+    },
+    {
+      "question": "The electrical resistance ($R$) of a wire is directly proportional to its length ($L$) and inversely proportional to the square of its diameter ($d$). If a wire of length 5 m and diameter 2 mm has a resistance of 10 ohms, find the resistance of a wire of length 8 m and diameter 4 mm.",
+      "options": ["2 ohms", "5 ohms", "4 ohms", "8 ohms"],
+      "correctIndex": 2,
+      "explanation": "$R = k \\frac{L}{d^2}$. $10 = k \\frac{5}{4} \\Rightarrow k = 8$. For $L = 8, d = 4$, $R = 8 \\frac{8}{16} = 4$ ohms."
+    },
+    {
+      "question": "$P$ is directly proportional to $x$ and inversely proportional to $y$. If $x$ is increased by 20% and $y$ is decreased by 20%, what is the percentage change in $P$?",
+      "options": ["20% increase", "40% increase", "50% increase", "100% increase"],
+      "correctIndex": 2,
+      "explanation": "$P = k \\frac{x}{y}$. New $P' = k \\frac{1.2x}{0.8y} = 1.5 P$. This represents a 50% increase."
+    },
+    {
+      "question": "The kinetic energy ($E$) of an object is directly proportional to its mass ($m$) and the square of its velocity ($v$). If the mass is halved and the velocity is tripled, by what factor does the kinetic energy increase?",
+      "options": ["1.5", "3.0", "4.5", "6.0"],
+      "correctIndex": 2,
+      "explanation": "$E = k m v^2$. New $E' = k (0.5m) (3v)^2 = k (0.5m) (9v^2) = 4.5 k m v^2$. The kinetic energy increases by a factor of 4.5."
+    },
+    {
+      "question": "The interior angle of a regular polygon is $(5x + 10)^\\circ$ and its exterior angle is $(2x - 5)^\\circ$. Find the number of sides of the polygon.",
+      "options": ["8", "10", "12", "15"],
+      "correctIndex": 0,
+      "explanation": "Interior + Exterior = 180°. $(5x + 10) + (2x - 5) = 180 \\Rightarrow 7x + 5 = 180 \\Rightarrow x = 25$. Exterior angle = $2(25) - 5 = 45^\\circ$. Number of sides = $360 / 45 = 8$."
+    },
+    {
+      "question": "The angles of a pentagon are $x^\\circ$, $(x+15)^\\circ$, $(x+30)^\\circ$, $(x+45)^\\circ$, and $(x+60)^\\circ$. Find the value of $x$.",
+      "options": ["60", "78", "84", "96"],
+      "correctIndex": 1,
+      "explanation": "Sum of interior angles of a pentagon = 540°. $5x + 150 = 540 \\Rightarrow 5x = 390 \\Rightarrow x = 78$."
+    },
+    {
+      "question": "Polygon A is a regular polygon with $n$ sides. Polygon B is a regular polygon with $(n+2)$ sides. The interior angle of Polygon B is $15^\\circ$ greater than the interior angle of Polygon A. Find $n$.",
+      "options": ["4", "5", "7", "6"],
+      "correctIndex": 3,
+      "explanation": "Exterior angle of B is $15^\\circ$ less than A. $\\frac{360}{n} - \\frac{360}{n+2} = 15$. Divide by 15: $\\frac{24}{n} - \\frac{24}{n+2} = 1$. Solving gives $n^2 + 2n - 48 = 0 \\Rightarrow (n+8)(n-6) = 0 \\Rightarrow n = 6$."
+    },
+    {
+      "question": "The ratio of the interior angle of a regular polygon to its exterior angle is 7 : 2. Find the number of sides of the polygon.",
+      "options": ["6", "8", "9", "12"],
+      "correctIndex": 2,
+      "explanation": "Interior + Exterior = 180°. The ratio parts sum to 9. 1 part = 180° / 9 = 20°. Exterior angle = 2 parts = 40°. Number of sides = 360° / 40° = 9."
+    },
+    {
+      "question": "A regular polygon and a square share a common vertex. The sum of their interior angles at this vertex, along with a third angle of $135^\\circ$, forms a full circle ($360^\\circ$). Find the number of sides of the regular polygon.",
+      "options": ["6", "8", "10", "12"],
+      "correctIndex": 1,
+      "explanation": "Interior angle of square = 90°. Interior angle of polygon = 360° - 90° - 135° = 135°. Exterior angle = 180° - 135° = 45°. Number of sides = 360° / 45° = 8."
+    },
+    {
+      "question": "A bag contains 5 red balls, 3 blue balls, and some green balls. The probability of picking a red ball at random is 1/3. Find the probability of picking a green ball.",
+      "options": ["7/15", "1/3", "3/15", "5/15"],
+      "correctIndex": 0,
+      "explanation": "Total balls = 5 / (1/3) = 15. Green balls = 15 - 5 - 3 = 7. Probability of picking a green ball = 7/15."
+    },
+    {
+      "question": "A box contains 20 cards numbered from 1 to 20. A card is drawn at random. What is the probability that the number on the card is a prime number or a multiple of 5?",
+      "options": ["3/5", "1/2", "11/20", "13/20"],
+      "correctIndex": 2,
+      "explanation": "Primes: 2, 3, 5, 7, 11, 13, 17, 19 (8 cards). Multiples of 5: 5, 10, 15, 20 (4 cards). Overlap (prime AND multiple of 5): 5 (1 card). Total favorable = 8 + 4 - 1 = 11. Probability = 11/20."
+    },
+    {
+      "question": "The letters of the word 'MATHEMATICS' are written on identical cards and placed in a box. A card is drawn at random. What is the probability that the letter is a vowel?",
+      "options": ["3/11", "4/11", "5/11", "6/11"],
+      "correctIndex": 1,
+      "explanation": "The word 'MATHEMATICS' has 11 letters in total. The vowels are A, E, A, I (4 vowels). The probability is 4/11."
+    },
+    {
+      "question": "A fair die is rolled. What is the probability of getting a number that is both even and a factor of 6?",
+      "options": ["1/6", "1/2", "5/6", "1/3"],
+      "correctIndex": 3,
+      "explanation": "Even numbers on a die: 2, 4, 6. Factors of 6: 1, 2, 3, 6. The numbers that are both even and factors of 6 are 2 and 6 (2 outcomes). Probability = 2/6 = 1/3."
+    },
+    {
+      "question": "A class has 12 boys and 18 girls. 1/3 of the boys and 1/6 of the girls wear glasses. If a student is chosen at random, what is the probability that the student does NOT wear glasses?",
+      "options": ["7/30", "1/2", "23/30", "4/5"],
+      "correctIndex": 2,
+      "explanation": "Boys with glasses = 12 × (1/3) = 4. Girls with glasses = 18 × (1/6) = 3. Total with glasses = 7. Total students = 30. Students without glasses = 30 - 7 = 23. Probability = 23/30."
+    }
+  ]
+}
