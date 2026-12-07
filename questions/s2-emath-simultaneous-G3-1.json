@@ -1,0 +1,156 @@
+{
+  "topic": "Simultaneous Linear Equations: Solving, Word Problems & Graphical Concepts",
+  "level": "Secondary 2/3 E-Maths",
+  "questions": [
+    {
+      "question": "Solve the simultaneous equations: x + y = 10 and x - y = 4. What is the value of x?",
+      "options": ["6", "7", "8", "9"],
+      "correctIndex": 1,
+      "explanation": "Add the two equations to eliminate y: 2x = 14. Divide by 2: x = 7."
+    },
+    {
+      "question": "Solve the simultaneous equations: 2x + y = 11 and x - y = 1. What is the value of y?",
+      "options": ["3", "4", "5", "6"],
+      "correctIndex": 0,
+      "explanation": "Add the equations: 3x = 12, so x = 4. Substitute x into the second equation: 4 - y = 1, so y = 3."
+    },
+    {
+      "question": "Solve the simultaneous equations: 3x + 2y = 12 and x + 2y = 8. What is the value of x?",
+      "options": ["1", "2", "3", "4"],
+      "correctIndex": 1,
+      "explanation": "Subtract the second equation from the first to eliminate y: 2x = 4. Divide by 2: x = 2."
+    },
+    {
+      "question": "Solve the simultaneous equations: 4x - y = 11 and 2x + y = 7. What is the value of y?",
+      "options": ["2", "3", "4", "1"],
+      "correctIndex": 3,
+      "explanation": "Add the equations: 6x = 18, so x = 3. Substitute x into the second equation: 2(3) + y = 7, so y = 1."
+    },
+    {
+      "question": "Solve the simultaneous equations: 5x + 2y = 19 and 3x - 2y = 5. What is the value of x + y?",
+      "options": ["5", "6", "7", "8"],
+      "correctIndex": 0,
+      "explanation": "Add the equations: 8x = 24, so x = 3. Substitute x into the first: 15 + 2y = 19, so 2y = 4, y = 2. x + y = 3 + 2 = 5."
+    },
+    {
+      "question": "Solve the simultaneous equations: y = 2x + 1 and 3x + y = 11. What is the value of x?",
+      "options": ["1", "2", "3", "4"],
+      "correctIndex": 1,
+      "explanation": "Substitute y into the second equation: 3x + (2x + 1) = 11. 5x + 1 = 11, so 5x = 10, x = 2."
+    },
+    {
+      "question": "Solve the simultaneous equations: 2x + 3y = 7 and y = x - 1. What is the value of y?",
+      "options": ["0", "1", "2", "3"],
+      "correctIndex": 1,
+      "explanation": "Substitute y into the first equation: 2x + 3(x - 1) = 7. 5x - 3 = 7, so 5x = 10, x = 2. y = 2 - 1 = 1."
+    },
+    {
+      "question": "Solve the simultaneous equations: 0.5x + y = 6 and x - y = 3. What is the value of x?",
+      "options": ["3", "4", "5", "6"],
+      "correctIndex": 3,
+      "explanation": "Add the equations: 1.5x = 9. Divide by 1.5: x = 6."
+    },
+    {
+      "question": "The sum of two numbers is 25 and their difference is 7. What is the larger number?",
+      "options": ["9", "14", "16", "18"],
+      "correctIndex": 2,
+      "explanation": "Let the numbers be x and y (x > y). x + y = 25 and x - y = 7. Adding them gives 2x = 32, so x = 16."
+    },
+    {
+      "question": "3 pens and 2 notebooks cost $16. 1 pen and 4 notebooks cost $12. What is the cost of one notebook?",
+      "options": ["$2", "$3", "$4", "$5"],
+      "correctIndex": 0,
+      "explanation": "Let pen be p, notebook be n. 3p + 2n = 16 and p + 4n = 12. From the second, p = 12 - 4n. Substitute: 3(12 - 4n) + 2n = 16. 36 - 12n + 2n = 16. 10n = 20, so n = $2."
+    },
+    {
+      "question": "A class has 30 students. There are 6 more girls than boys. How many boys are in the class?",
+      "options": ["12", "14", "16", "18"],
+      "correctIndex": 0,
+      "explanation": "Let boys be b, girls be g. b + g = 30 and g - b = 6. Adding them gives 2g = 36, so g = 18. b = 30 - 18 = 12."
+    },
+    {
+      "question": "2 adult tickets and 3 child tickets cost $46. 1 adult and 5 child tickets cost $44. What is the cost of a child ticket?",
+      "options": ["$4", "$5", "$6", "$8"],
+      "correctIndex": 2,
+      "explanation": "Let adult be a, child be c. 2a + 3c = 46 and a + 5c = 44. From the second, a = 44 - 5c. Substitute: 2(44 - 5c) + 3c = 46. 88 - 10c + 3c = 46. 7c = 42, so c = $6."
+    },
+    {
+      "question": "The sum of two numbers is 35. Two times the larger number is equal to five times the smaller number. What is the larger number?",
+      "options": ["25", "20", "15", "10"],
+      "correctIndex": 0,
+      "explanation": "Let larger be x, smaller be y. x + y = 35 and 2x = 5y. From the first, x = 35 - y. Substitute: 2(35 - y) = 5y. 70 = 7y, so y = 10. x = 25."
+    },
+    {
+      "question": "A rectangle has a perimeter of 34 cm. Its length is 3 cm more than its width. What is the length?",
+      "options": ["8 cm", "10 cm", "12 cm", "14 cm"],
+      "correctIndex": 1,
+      "explanation": "Let length be l, width be w. 2l + 2w = 34 (so l + w = 17) and l = w + 3. Substitute: (w + 3) + w = 17. 2w = 14, so w = 7. l = 10 cm."
+    },
+    {
+      "question": "Ali and Ben have a total of $120. If Ali gives $20 to Ben, they will have the same amount. How much did Ali have at first?",
+      "options": ["$60", "$70", "$80", "$100"],
+      "correctIndex": 2,
+      "explanation": "Let Ali have a, Ben have b. a + b = 120 and a - 20 = b + 20 (so a - b = 40). Adding them gives 2a = 160, so a = $80."
+    },
+    {
+      "question": "In a car park, there are cars and motorcycles. There are 20 vehicles and 66 wheels. How many cars are there?",
+      "options": ["11", "13", "15", "17"],
+      "correctIndex": 1,
+      "explanation": "Let cars be c, motorcycles be m. c + m = 20 and 4c + 2m = 66. From the first, m = 20 - c. Substitute: 4c + 2(20 - c) = 66. 2c + 40 = 66. 2c = 26, so c = 13."
+    },
+    {
+      "question": "A fraction becomes 1/2 when 1 is added to the numerator and 2 is added to the denominator. It becomes 1/3 when 2 is subtracted from the numerator and 1 is added to the denominator. Find the numerator.",
+      "options": ["5", "6", "7", "8"],
+      "correctIndex": 2,
+      "explanation": "Let fraction be x/y. (x+1)/(y+2) = 1/2 => 2x+2 = y+2 => y = 2x. (x-2)/(y+1) = 1/3 => 3x-6 = y+1. Substitute y: 3x-6 = 2x+1. x = 7."
+    },
+    {
+      "question": "Which of the following lines is parallel to the line y = 3x - 5?",
+      "options": ["y = -3x + 2", "y = (1/3)x - 5", "y = 3x^2 - 5", "y = 3x + 2"],
+      "correctIndex": 3,
+      "explanation": "Parallel lines have the exact same gradient. The gradient of y = 3x - 5 is 3, so the parallel line must also have a gradient of 3 (y = 3x + 2)."
+    },
+    {
+      "question": "Two lines are parallel. What must be true about their gradients?",
+      "options": ["They have the same gradient", "They are negative reciprocals", "Their gradients multiply to 1", "One gradient is zero"],
+      "correctIndex": 0,
+      "explanation": "By definition, parallel lines never intersect and maintain a constant distance apart, which means their rates of change (gradients) must be identical."
+    },
+    {
+      "question": "Two lines are perpendicular. What is the relationship between their gradients, m1 and m2?",
+      "options": ["m1 = m2", "m1 = -m2", "m1 × m2 = 1", "m1 × m2 = -1"],
+      "correctIndex": 3,
+      "explanation": "For two lines to be perpendicular, their gradients must be negative reciprocals of each other, meaning their product m1 × m2 = -1."
+    },
+    {
+      "question": "The lines y = 2x + 3 and y = 2x - 5 intersect at how many points?",
+      "options": ["0", "1", "2", "Infinite"],
+      "correctIndex": 0,
+      "explanation": "Both lines have the same gradient (m = 2) but different y-intercepts. They are parallel and will never intersect, meaning there are 0 points of intersection."
+    },
+    {
+      "question": "The lines y = 3x + 1 and y = -2x + 4 intersect at how many points?",
+      "options": ["1", "2", "3", "Infinite"],
+      "correctIndex": 0,
+      "explanation": "The lines have different gradients (3 and -2). Any two non-parallel straight lines on a Cartesian plane will intersect at exactly 1 unique point."
+    },
+    {
+      "question": "The lines 2x + 3y = 6 and 4x + 6y = 12 represent what kind of system of equations?",
+      "options": ["One unique solution", "No solution", "Infinitely many solutions", "Two solutions"],
+      "correctIndex": 2,
+      "explanation": "If you multiply the first equation by 2, you get the second equation exactly. They represent the exact same line, meaning every point on the line is a solution (infinitely many)."
+    },
+    {
+      "question": "A system of linear equations has no solution. What does this mean graphically?",
+      "options": ["Intersect at one point", "Identical lines", "Parallel lines", "Perpendicular lines"],
+      "correctIndex": 2,
+      "explanation": "If a system has no solution, the lines never cross. Graphically, this means the lines are parallel (same gradient, different intercepts)."
+    },
+    {
+      "question": "The lines y = mx + 2 and y = 4x - 3 are parallel. What is the value of m?",
+      "options": ["2", "3", "4", "-4"],
+      "correctIndex": 2,
+      "explanation": "For the lines to be parallel, their gradients must be equal. The gradient of the first line is m, and the second is 4. Therefore, m = 4."
+    }
+  ]
+}
