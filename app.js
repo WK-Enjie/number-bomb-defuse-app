@@ -1,6 +1,6 @@
 /* ============================================================
    Find the Bomb — Science & Math Edition (app.js)
-   Robust JSON loader supporting 'correctIndex', 'answer', and all ID formats
+   Bulletproof JSON Loader with Safe Path Resolution & Diagnostics
    ============================================================ */
 
 (() => {
@@ -16,7 +16,7 @@
   let currentPlayerIndex = 0;
   let timerInterval = null;
   let timeLeft = 0;
-  let timerSetting = 60; // 60, 120, 0
+  let timerSetting = 60;
   
   let gridSize = 20;
   let bombIndex = -1;
@@ -26,65 +26,65 @@
   let currentQuestion = null;
   let gameActive = false;
 
-  // --- DOM Elements Cache with Multi-ID Fallback ---
+  // --- DOM Elements Cache with Multi-Selector Fallback ---
   const el = {};
 
-  function getEl(...selectors) {
-    for (const sel of selectors) {
-      const found = document.getElementById(sel) || document.querySelector(sel);
-      if (found) return found;
+  function findElement(...ids) {
+    for (const id of ids) {
+      const item = document.getElementById(id) || document.querySelector(id);
+      if (item) return item;
     }
     return null;
   }
 
   function initElements() {
-    el.fileInput = getEl("question-filename", "file-input", "bank-filename");
-    el.loadFileBtn = getEl("load-bank-btn", "load-file-btn", "load-btn");
-    el.loadStatus = getEl("bank-load-status", "load-status", "status-msg");
+    el.fileInput = findElement("question-filename", "file-input");
+    el.loadFileBtn = findElement("load-bank-btn", "load-file-btn");
+    el.loadStatus = findElement("bank-load-status", "load-status");
     
-    el.topicDisplay = getEl("topic-display", "current-topic");
-    el.levelDisplay = getEl("level-display", "current-level");
-    el.questionCountDisplay = getEl("question-count-display", "question-count");
+    el.topicDisplay = findElement("topic-display");
+    el.levelDisplay = findElement("level-display");
+    el.questionCountDisplay = findElement("question-count-display");
     
-    el.gridSize = getEl("grid-size", "board-size");
-    el.gridSizeVal = getEl("grid-size-val", "grid-size-value", "grid-size-display");
+    el.gridSize = findElement("grid-size");
+    el.gridSizeVal = findElement("grid-size-val");
     
-    el.playerCount = getEl("player-count", "team-count");
-    el.playerNamesContainer = getEl("player-names-container", "player-inputs", "team-inputs");
+    el.playerCount = findElement("player-count");
+    el.playerNamesContainer = findElement("player-names-container");
     
-    el.turnTimer = getEl("turn-timer", "timer-select");
-    el.heatMeterToggle = getEl("heat-meter-toggle", "heat-meter", "heat-meter-select");
-    el.decoyCount = getEl("decoy-count", "decoys-select");
-    el.defuseRate = getEl("defuse-rate", "defuse-spinner", "spinner-rate");
-    el.startGameBtn = getEl("start-game-btn", "start-btn");
+    el.turnTimer = findElement("turn-timer");
+    el.heatMeterToggle = findElement("heat-meter-toggle");
+    el.decoyCount = findElement("decoy-count");
+    el.defuseRate = findElement("defuse-rate");
+    el.startGameBtn = findElement("start-game-btn");
     
-    el.setupPanel = getEl("setup-panel");
-    el.gamePanel = getEl("game-panel");
+    el.setupPanel = findElement("setup-panel");
+    el.gamePanel = findElement("game-panel");
     
-    el.scoreboard = getEl("scoreboard");
-    el.turnIndicator = getEl("turn-indicator");
-    el.timerDisplay = getEl("timer-display");
-    el.heatDisplay = getEl("heat-display");
-    el.boardGrid = getEl("board-grid", "grid-container");
+    el.scoreboard = findElement("scoreboard");
+    el.turnIndicator = findElement("turn-indicator");
+    el.timerDisplay = findElement("timer-display");
+    el.heatDisplay = findElement("heat-display");
+    el.boardGrid = findElement("board-grid");
     
-    el.questionModal = getEl("question-modal");
-    el.modalTitle = getEl("modal-title");
-    el.modalQuestionText = getEl("modal-question-text", "modal-question");
-    el.modalOptions = getEl("modal-options");
-    el.modalFeedback = getEl("modal-feedback");
-    el.modalExplanation = getEl("modal-explanation");
-    el.modalCloseBtn = getEl("modal-close-btn");
+    el.questionModal = findElement("question-modal");
+    el.modalTitle = findElement("modal-title");
+    el.modalQuestionText = findElement("modal-question-text");
+    el.modalOptions = findElement("modal-options");
+    el.modalFeedback = findElement("modal-feedback");
+    el.modalExplanation = findElement("modal-explanation");
+    el.modalCloseBtn = findElement("modal-close-btn");
     
-    el.spinnerModal = getEl("spinner-modal");
-    el.spinnerWheel = getEl("spinner-wheel");
-    el.spinnerResult = getEl("spinner-result");
-    el.spinnerActionBtn = getEl("spinner-action-btn");
+    el.spinnerModal = findElement("spinner-modal");
+    el.spinnerWheel = findElement("spinner-wheel");
+    el.spinnerResult = findElement("spinner-result");
+    el.spinnerActionBtn = findElement("spinner-action-btn");
     
-    el.gameoverModal = getEl("gameover-modal");
-    el.gameoverTitle = getEl("gameover-title");
-    el.gameoverMessage = getEl("gameover-message");
-    el.gameoverScores = getEl("gameover-scores");
-    el.restartGameBtn = getEl("restart-game-btn");
+    el.gameoverModal = findElement("gameover-modal");
+    el.gameoverTitle = findElement("gameover-title");
+    el.gameoverMessage = findElement("gameover-message");
+    el.gameoverScores = findElement("gameover-scores");
+    el.restartGameBtn = findElement("restart-game-btn");
   }
 
   // --- Math & Science Text Formatter ---
@@ -101,20 +101,20 @@
     if (raw == null) return "";
     let text = String(raw);
 
-    // 1. Preserve currency values (e.g. $12.50, $8.90, $100)
+    // 1. Preserve currency values ($12.50, $8.90, $100)
     const currencies = [];
     text = text.replace(/\$\d+(?:\.\d{2})?(?!\w)/g, match => {
       currencies.push(match);
       return `###CURRENCY_${currencies.length - 1}###`;
     });
 
-    // 2. Strip LaTeX single dollar delimiters
+    // 2. Strip single LaTeX dollar signs ($3x+2=8$ -> 3x+2=8)
     text = text.replace(/\$([^$\n]+)\$/g, "$1");
 
     // 3. Escape HTML
     text = escapeHtml(text);
 
-    // 4. Chemical arrows
+    // 4. Chemical / Reaction arrows
     text = text.replace(/&lt;=&gt;/g, "⇌");
     text = text.replace(/-&gt;/g, "→");
 
@@ -123,7 +123,7 @@
       `<span class="mixed-number">${w}<span class="fraction"><span class="num">${n}</span><span class="den">${d}</span></span></span>`
     );
 
-    // 6. LaTeX fractions: \frac{a}{b} or frac{a}{b}
+    // 6. LaTeX style fractions: \frac{a}{b} or frac{a}{b}
     text = text.replace(/\\?frac\{([^{}]+)\}\{([^{}]+)\}/g, (_, n, d) =>
       `<span class="fraction"><span class="num">${n}</span><span class="den">${d}</span></span>`
     );
@@ -139,7 +139,7 @@
     text = text.replace(/\^(-?\d+)/g, "<sup>$1</sup>");
     text = text.replace(/\^([a-zA-Z])/g, "<sup>$1</sup>");
 
-    // 9. Subscripts
+    // 9. Subscripts (chemical formulas like H_2O)
     text = text.replace(/_\{([^{}]+)\}/g, "<sub>$1</sub>");
     text = text.replace(/_([a-zA-Z0-9])/g, "<sub>$1</sub>");
 
@@ -149,7 +149,7 @@
     return text;
   }
 
-  // --- Filename Normalizer ---
+  // --- Safe Filename and Base URL Resolution ---
   function normalizeFilename(input) {
     let name = input.trim().replace(/^\.\/+/, "").replace(/^questions\//i, "");
     if (!name) throw new Error("Please enter a question filename.");
@@ -160,7 +160,23 @@
     return name;
   }
 
-  // --- Flexible Answer Resolver (correctIndex, answer, letter, exact text) ---
+  function resolveQuestionsUrl(filename) {
+    // If running on file:// protocol, warn the user
+    if (window.location.protocol === "file:") {
+      throw new Error("Browsers block fetching JSON on file:// protocol. Please open this app on your GitHub Pages URL or a local server.");
+    }
+
+    let base = window.location.href.split("?")[0].split("#")[0];
+    if (/\.html?$/i.test(base)) {
+      base = base.substring(0, base.lastIndexOf("/") + 1);
+    } else if (!base.endsWith("/")) {
+      base += "/";
+    }
+
+    return new URL("questions/" + encodeURIComponent(filename), base).href;
+  }
+
+  // --- Answer Index Resolver (Supports correctIndex, answer, letter, exact text) ---
   function resolveAnswerIndex(q, options, qIdx) {
     const raw = q.correctIndex !== undefined ? q.correctIndex
               : q.answer !== undefined ? q.answer
@@ -191,12 +207,12 @@
         if (letterIdx >= 0 && letterIdx < options.length) return letterIdx;
       }
 
-      // Exact text match
+      // Exact text match with options
       const matchIdx = options.findIndex(opt => String(opt).trim() === trimmed);
       if (matchIdx !== -1) return matchIdx;
     }
 
-    throw new Error(`Question ${qIdx + 1} has an invalid answer: "${raw}". Use 0-based index or option letter.`);
+    throw new Error(`Question ${qIdx + 1} has an invalid answer: "${raw}". Expected 0-based index or option letter.`);
   }
 
   // --- Question Bank Validator ---
@@ -239,32 +255,35 @@
     };
   }
 
-  // --- Question Loader ---
-  async function loadQuestionBank() {
-    if (!el.fileInput) return;
-    const rawInput = el.fileInput.value.trim();
+  // --- Load Question Bank ---
+  async function loadQuestionBank(overrideFilename = null) {
+    const rawInput = typeof overrideFilename === "string" ? overrideFilename : (el.fileInput ? el.fileInput.value.trim() : "");
     if (!rawInput) {
       showStatus("Please enter a question filename.", "error");
       return;
     }
 
-    let filename;
+    let filename, targetUrl;
     try {
       filename = normalizeFilename(rawInput);
+      targetUrl = resolveQuestionsUrl(filename);
     } catch (err) {
       showStatus(err.message, "error");
       return;
     }
 
-    showStatus(`Loading questions/${filename}...`, "info");
+    if (el.fileInput) el.fileInput.value = filename.replace(/\.json$/i, "");
+    showStatus(`Fetching <a href="${targetUrl}" target="_blank" rel="noopener">${targetUrl}</a>...`, "info", true);
     if (el.loadFileBtn) el.loadFileBtn.disabled = true;
 
     try {
-      const targetUrl = new URL("questions/" + encodeURIComponent(filename), document.baseURI);
       const response = await fetch(targetUrl, { cache: "no-store" });
 
       if (!response.ok) {
-        throw new Error(`HTTP ${response.status} (${response.statusText}). Check if questions/${filename} exists in your repository.`);
+        if (response.status === 404) {
+          throw new Error(`File not found (404). If you just pushed to GitHub, wait 1 minute for GitHub Pages to deploy, or verify that questions/${filename} exists in your repository.`);
+        }
+        throw new Error(`HTTP ${response.status} (${response.statusText})`);
       }
 
       const json = await response.json();
@@ -278,7 +297,7 @@
       if (el.levelDisplay) el.levelDisplay.textContent = currentLevel;
       if (el.questionCountDisplay) el.questionCountDisplay.textContent = `${loadedQuestions.length} Questions Loaded`;
 
-      // Adjust Slider max up to 25
+      // Update Slider bounds
       const maxCeiling = Math.min(25, loadedQuestions.length);
       if (el.gridSize) {
         el.gridSize.max = maxCeiling;
@@ -289,22 +308,33 @@
         el.gridSize.disabled = false;
       }
 
-      if (el.startGameBtn) el.startGameBtn.disabled = false;
+      // ENABLE START BUTTON
+      if (el.startGameBtn) {
+        el.startGameBtn.disabled = false;
+        el.startGameBtn.classList.add("btn-pulse");
+      }
 
       showStatus(`✓ Successfully loaded "${parsed.topic}" (${loadedQuestions.length} questions). Ready to play!`, "success");
     } catch (err) {
       loadedQuestions = [];
-      if (el.startGameBtn) el.startGameBtn.disabled = true;
+      if (el.startGameBtn) {
+        el.startGameBtn.disabled = true;
+        el.startGameBtn.classList.remove("btn-pulse");
+      }
       if (el.gridSize) el.gridSize.disabled = true;
-      showStatus(`Could not load questions/${filename}: ${err.message}`, "error");
+      showStatus(`Failed to load ${filename}: ${err.message}`, "error");
     } finally {
       if (el.loadFileBtn) el.loadFileBtn.disabled = false;
     }
   }
 
-  function showStatus(msg, type) {
+  function showStatus(msg, type, isHtml = false) {
     if (!el.loadStatus) return;
-    el.loadStatus.textContent = msg;
+    if (isHtml) {
+      el.loadStatus.innerHTML = msg;
+    } else {
+      el.loadStatus.textContent = msg;
+    }
     el.loadStatus.className = `status-msg ${type}`;
   }
 
@@ -324,7 +354,7 @@
     }
   }
 
-  // --- Game Startup ---
+  // --- Game Initialization ---
   function startGame() {
     if (!loadedQuestions || loadedQuestions.length < 16) {
       alert("Please load a question bank with at least 16 questions first.");
@@ -351,7 +381,7 @@
     const indices = Array.from({ length: gridSize }, (_, i) => i).sort(() => Math.random() - 0.5);
     bombIndex = indices[0];
 
-    const requestedDecoys = parseInt(el.decoyCount ? el.decoyCount.value : 0, 10);
+    const requestedDecoys = parseInt(el.decoyCount ? el.decoyCount.value : 1, 10);
     const decoyCount = Math.min(requestedDecoys, gridSize - 2);
     decoyIndices = indices.slice(1, 1 + decoyCount);
 
@@ -499,7 +529,7 @@
     });
   }
 
-  // --- Question Modal & Answers ---
+  // --- Tile Challenge Modal ---
   function handleTileClick(index) {
     if (!gameActive || revealedTiles[index]) return;
     clearInterval(timerInterval);
@@ -698,7 +728,7 @@
 
   // --- Event Listeners ---
   function attachEvents() {
-    if (el.loadFileBtn) el.loadFileBtn.addEventListener("click", loadQuestionBank);
+    if (el.loadFileBtn) el.loadFileBtn.addEventListener("click", () => loadQuestionBank());
     if (el.fileInput) {
       el.fileInput.addEventListener("keydown", e => {
         if (e.key === "Enter") {
@@ -707,6 +737,17 @@
         }
       });
     }
+
+    // Quick-select preset buttons
+    document.querySelectorAll(".quick-bank-btn").forEach(btn => {
+      btn.addEventListener("click", e => {
+        const file = e.target.getAttribute("data-file");
+        if (file) {
+          if (el.fileInput) el.fileInput.value = file;
+          loadQuestionBank(file);
+        }
+      });
+    });
 
     if (el.gridSize) {
       el.gridSize.addEventListener("input", () => {

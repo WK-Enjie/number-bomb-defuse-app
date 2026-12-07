@@ -1,218 +1,156 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Find the Bomb — Science &amp; Math Edition</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find the Bomb — Science & Math Edition</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="app-container">
+    <header class="app-header">
+      <h1>💣 Find the Bomb — Science & Math Edition</h1>
+      <p class="subtitle">Answer questions, avoid the decoys, and defuse the bomb!</p>
+    </header>
 
-    <!-- SETUP -->
-    <section id="setup-screen" class="card">
-      <header class="header-banner">
-        <h1>💣 Find the Bomb!</h1>
-        <p>Science &amp; Math Classroom Challenge</p>
-      </header>
-
-      <fieldset>
-        <legend>📚 Question Bank</legend>
-
-        <label for="json-filename">GitHub question filename or path</label>
-        <div class="input-row">
-          <input
-            id="json-filename"
-            type="text"
-            value="s1-emath-algebra-G3-1.json"
-            placeholder="e.g. s1-emath-algebra-G3-1.json"
-          >
-          <button id="load-questions-btn" type="button" class="secondary">
-            Load Questions
-          </button>
+    <!-- SETUP PANEL -->
+    <main id="setup-panel" class="panel setup-panel">
+      <section class="card loader-card">
+        <h2>📂 1. Load Question Bank</h2>
+        <p class="card-desc">Type a filename from your repository's <code>questions/</code> folder or click a quick preset:</p>
+        
+        <div class="quick-presets">
+          <button type="button" class="btn btn-outline quick-bank-btn" data-file="s1-emath-algebra-G3-5">s1-emath-algebra-G3-5</button>
+          <button type="button" class="btn btn-outline quick-bank-btn" data-file="s1-emath-algebra-G3-1">s1-emath-algebra-G3-1</button>
+          <button type="button" class="btn btn-outline quick-bank-btn" data-file="alkanes-alkenes">alkanes-alkenes</button>
         </div>
 
-        <p class="hint">
-          Files are loaded from the repository’s <code>questions/</code> folder.
-          You may enter the filename with or without <code>.json</code>, or
-          include <code>questions/</code>.
-        </p>
+        <div class="input-group">
+          <input type="text" id="question-filename" placeholder="e.g. s1-emath-algebra-G3-5" value="s1-emath-algebra-G3-5" />
+          <button type="button" id="load-bank-btn" class="btn btn-primary">Load Question Bank</button>
+        </div>
+        <div id="bank-load-status" class="status-msg">Click "Load Question Bank" above to load questions.</div>
 
-        <div id="load-status" class="status info" role="status" aria-live="polite">
-          Enter a filename and click Load Questions.
+        <div class="bank-metadata">
+          <div><strong>Topic:</strong> <span id="topic-display">—</span></div>
+          <div><strong>Level:</strong> <span id="level-display">—</span></div>
+          <div><strong>Status:</strong> <span id="question-count-display">0 Questions Loaded</span></div>
+        </div>
+      </section>
+
+      <section class="card config-card">
+        <h2>⚙️ 2. Game Settings</h2>
+        
+        <div class="setting-row">
+          <label for="grid-size">Board Tiles (16 to 25): <strong id="grid-size-val">20</strong></label>
+          <input type="range" id="grid-size" min="16" max="20" value="20" disabled />
         </div>
 
-        <noscript>
-          <div class="status error">Please enable JavaScript to play.</div>
-        </noscript>
-      </fieldset>
-
-      <fieldset>
-        <legend>👥 Players &amp; Teams</legend>
-
-        <label for="num-players">Number of players / teams</label>
-        <select id="num-players">
-          <option value="2">2</option>
-          <option value="3">3</option>
-          <option value="4" selected>4</option>
-          <option value="5">5</option>
-          <option value="6">6</option>
-        </select>
-
-        <div id="player-names-container" class="player-inputs"></div>
-      </fieldset>
-
-      <fieldset>
-        <legend>⚙️ Board &amp; Turn Rules</legend>
-
-        <div class="slider-heading">
-          <label for="grid-size">Board tiles / questions</label>
-          <span id="grid-size-value" class="badge">Load questions first</span>
+        <div class="setting-row">
+          <label for="player-count">Number of Players / Teams:</label>
+          <select id="player-count">
+            <option value="2" selected>2 Teams</option>
+            <option value="3">3 Teams</option>
+            <option value="4">4 Teams</option>
+            <option value="5">5 Teams</option>
+            <option value="6">6 Teams</option>
+          </select>
         </div>
 
-        <input
-          id="grid-size"
-          type="range"
-          min="16"
-          max="25"
-          value="20"
-          step="1"
-          disabled
-        >
+        <div id="player-names-container" class="player-names-container"></div>
 
-        <label for="timer-select">Turn timer</label>
-        <select id="timer-select">
-          <option value="60" selected>60 seconds</option>
-          <option value="120">120 seconds</option>
-          <option value="0">No time limit</option>
-        </select>
-      </fieldset>
+        <div class="setting-grid">
+          <div class="setting-col">
+            <label for="turn-timer">Turn Timer:</label>
+            <select id="turn-timer">
+              <option value="60" selected>60 Seconds</option>
+              <option value="120">120 Seconds</option>
+              <option value="0">No Timer (Untimed)</option>
+            </select>
+          </div>
 
-      <fieldset>
-        <legend>🔥 Classroom Twists</legend>
-
-        <div class="twists">
-          <div>
-            <label for="heat-meter-select">Scorching Heat Meter</label>
-            <select id="heat-meter-select">
-              <option value="on" selected>Enabled</option>
+          <div class="setting-col">
+            <label for="heat-meter-toggle">Proximity Heat Meter:</label>
+            <select id="heat-meter-toggle">
+              <option value="on" selected>Enabled (Shows Proximity)</option>
               <option value="off">Disabled</option>
             </select>
-            <p class="hint">🔥🔥🔥 🔥 🙂 😎 🥶</p>
           </div>
 
-          <div>
-            <label for="decoy-select">Decoy bombs</label>
-            <select id="decoy-select">
-              <option value="0">0 decoys</option>
-              <option value="1" selected>1 decoy</option>
-              <option value="2">2 decoys</option>
+          <div class="setting-col">
+            <label for="decoy-count">Decoy Bombs (⚡):</label>
+            <select id="decoy-count">
+              <option value="0">0 Decoys</option>
+              <option value="1" selected>1 Decoy (+2 pts)</option>
+              <option value="2">2 Decoys (+2 pts)</option>
             </select>
-            <p class="hint">A decoy earns 2 points: 1 point plus 1 bonus.</p>
           </div>
 
-          <div>
-            <label for="spinner-select">Defuse spinner</label>
-            <select id="spinner-select">
-              <option value="100" selected>100% — spinner off</option>
-              <option value="75">75% defuse chance</option>
-              <option value="50">50% defuse chance</option>
+          <div class="setting-col">
+            <label for="defuse-rate">Defuse Spinner Twist:</label>
+            <select id="defuse-rate">
+              <option value="100" selected>100% Guaranteed Defuse</option>
+              <option value="75">75% Defuse Chance</option>
+              <option value="50">50% Defuse Chance</option>
             </select>
           </div>
         </div>
-      </fieldset>
 
-      <button id="start-game-btn" type="button" class="primary large" disabled>
-        🚀 Start Game
-      </button>
-    </section>
+        <button type="button" id="start-game-btn" class="btn btn-success btn-large" disabled>Start Game</button>
+      </section>
+    </main>
 
-    <!-- GAME -->
-    <section id="game-screen" class="hidden">
-      <header class="card game-header">
-        <div>
-          Current turn:
-          <strong id="current-player-display"></strong>
+    <!-- GAMEPLAY PANEL -->
+    <main id="game-panel" class="panel game-panel hidden">
+      <section class="game-hud">
+        <div id="scoreboard" class="scoreboard"></div>
+        <div class="turn-bar">
+          <div id="turn-indicator" class="turn-indicator">Current Turn: Team 1</div>
+          <div id="timer-display" class="timer-display">Time Left: 60s</div>
         </div>
+        <div id="heat-display" class="heat-display"><strong>Proximity Heat:</strong> <span>Pick a tile to scan...</span></div>
+      </section>
 
-        <div id="turn-timer" class="timer">⏳ —</div>
+      <section class="board-container">
+        <div id="board-grid" class="board-grid"></div>
+      </section>
+    </main>
 
-        <button id="restart-game-btn" type="button" class="secondary">
-          Quit / Setup
-        </button>
-      </header>
-
-      <div id="scoreboard" class="scoreboard card"></div>
-      <main id="tile-grid" class="tile-grid" aria-label="Game board"></main>
-    </section>
-
-    <!-- QUESTION -->
-    <div
-      id="question-modal"
-      class="modal-backdrop hidden"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="modal-tile-label"
-    >
-      <div class="modal-card">
-        <div class="modal-heading">
-          <strong id="modal-tile-label"></strong>
-          <strong id="modal-timer-text"></strong>
-        </div>
-
-        <div class="timer-track">
-          <div id="modal-timer-bar" class="timer-bar"></div>
-        </div>
-
-        <div id="modal-question-text" class="question-text"></div>
-        <div id="modal-options" class="options"></div>
-        <div id="modal-feedback" class="feedback hidden" aria-live="polite"></div>
+    <!-- QUESTION MODAL -->
+    <div id="question-modal" class="modal-backdrop hidden">
+      <div class="modal-content">
+        <h3 id="modal-title">Tile Challenge</h3>
+        <div id="modal-question-text" class="modal-question"></div>
+        <div id="modal-options" class="modal-options"></div>
+        <div id="modal-feedback" class="modal-feedback hidden"></div>
+        <div id="modal-explanation" class="modal-explanation hidden"></div>
+        <button type="button" id="modal-close-btn" class="btn btn-primary hidden">Continue</button>
       </div>
     </div>
 
-    <!-- SPINNER -->
-    <div
-      id="spinner-modal"
-      class="modal-backdrop hidden"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="spinner-title"
-    >
-      <div class="modal-card centered">
-        <h2 id="spinner-title">💣 Real Bomb Found!</h2>
-        <p>Spin to attempt a defuse.</p>
-        <p id="spinner-chance" class="hint"></p>
-
-        <div class="wheel-container">
-          <div class="wheel-pointer">▼</div>
+    <!-- SPINNER MODAL -->
+    <div id="spinner-modal" class="modal-backdrop hidden">
+      <div class="modal-content spinner-content">
+        <h3>⚡ Defusal Spinner!</h3>
+        <div class="spinner-container">
           <div id="spinner-wheel" class="spinner-wheel"></div>
         </div>
-
-        <p class="hint">Green = defused · Red = relocation</p>
-        <div id="spinner-feedback" class="feedback hidden" aria-live="polite"></div>
-
-        <button id="spin-btn" type="button" class="primary large">
-          🎯 Spin
-        </button>
+        <div id="spinner-result" class="spinner-result">Spinning...</div>
+        <button type="button" id="spinner-action-btn" class="btn btn-primary hidden">Continue</button>
       </div>
     </div>
 
-    <!-- SUMMARY -->
-    <section id="summary-screen" class="card centered hidden">
-      <h1 id="summary-title"></h1>
-      <p id="summary-subtitle"></p>
-
-      <div id="summary-winner" class="winner-box"></div>
-
-      <h2>Final Standings</h2>
-      <div id="final-scoreboard" class="final-scoreboard"></div>
-
-      <button id="play-again-btn" type="button" class="primary large">
-        🔄 Play Another Game
-      </button>
-    </section>
-
+    <!-- GAME OVER MODAL -->
+    <div id="gameover-modal" class="modal-backdrop hidden">
+      <div class="modal-content gameover-content">
+        <h2 id="gameover-title">🏆 Game Over!</h2>
+        <p id="gameover-message" class="gameover-message"></p>
+        <ul id="gameover-scores" class="gameover-scores"></ul>
+        <button type="button" id="restart-game-btn" class="btn btn-success btn-large">Play Again</button>
+      </div>
+    </div>
   </div>
+
+  <script src="app.js"></script>
 </body>
 </html>
