@@ -1,7 +1,3 @@
-/* ==========================================================================
-   FIND THE BOMB — SCIENCE & MATH EDITION (CLASSROOM LIGHT THEME)
-   ========================================================================== */
-
 :root {
   --bg-page: #f1f5f9;
   --bg-card: #ffffff;
@@ -21,8 +17,8 @@
   --info-bg: #e0f2fe;
 
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
   --radius: 12px;
 }
 
@@ -30,7 +26,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
 body {
@@ -44,13 +40,12 @@ body {
 
 .app-wrapper {
   width: 100%;
-  max-width: 1020px;
+  max-width: 980px;
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-/* HEADER */
 .app-header {
   background: var(--bg-card);
   padding: 16px 24px;
@@ -65,9 +60,8 @@ body {
 }
 
 .header-titles h1 {
-  font-size: 1.55rem;
+  font-size: 1.5rem;
   font-weight: 800;
-  color: var(--text-main);
 }
 
 .tagline {
@@ -94,7 +88,6 @@ body {
 .badge-count { background: var(--success-bg); color: var(--success); }
 .badge-timer { background: var(--danger-bg); color: var(--danger); font-size: 0.85rem; }
 
-/* MAIN CARD */
 .main-card {
   background: var(--bg-card);
   padding: 24px;
@@ -103,11 +96,10 @@ body {
   box-shadow: var(--shadow-md);
 }
 
-.screen.hidden, .hidden {
+.hidden {
   display: none !important;
 }
 
-/* SETUP SCREEN */
 .setup-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -129,7 +121,6 @@ body {
 .setup-col h2 {
   font-size: 1.2rem;
   font-weight: 800;
-  color: var(--text-main);
   border-bottom: 2px solid var(--border);
   padding-bottom: 8px;
 }
@@ -137,9 +128,9 @@ body {
 .section-desc {
   font-size: 0.875rem;
   color: var(--text-muted);
+  line-height: 1.4;
 }
 
-/* FORM CONTROLS */
 .form-group {
   display: flex;
   flex-direction: column;
@@ -149,18 +140,16 @@ body {
 .form-group label {
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--text-main);
 }
 
 .form-control {
   width: 100%;
-  padding: 10px 14px;
+  padding: 10px 12px;
   font-size: 0.925rem;
   border: 1.5px solid var(--border);
   border-radius: 8px;
   background: #ffffff;
   color: var(--text-main);
-  transition: border-color 0.15s ease;
 }
 
 .form-control:focus {
@@ -168,47 +157,20 @@ body {
   border-color: var(--primary);
 }
 
+.file-input {
+  padding: 8px;
+  background: #f8fafc;
+  cursor: pointer;
+}
+
 .input-btn-group {
   display: flex;
   gap: 8px;
 }
 
-.dropzone-label {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  border: 2px dashed var(--border);
-  border-radius: 8px;
-  background: #f8fafc;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.dropzone-label:hover {
-  background: var(--info-bg);
-  border-color: var(--info);
-}
-
-.dropzone-icon {
-  font-size: 1.5rem;
-  margin-bottom: 4px;
-}
-
-.dropzone-text {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
-.dropzone-label input[type="file"] {
-  display: none;
-}
-
 .team-inputs-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   gap: 8px;
 }
 
@@ -223,13 +185,11 @@ body {
 .status-success { background: var(--success-bg); color: #15803d; border: 1px solid #bbf7d0; font-weight: 600; }
 .status-error { background: var(--danger-bg); color: #b91c1c; border: 1px solid #fecaca; font-weight: 600; }
 
-/* SLIDER */
 .slider {
   width: 100%;
   height: 8px;
   border-radius: 4px;
   background: var(--border);
-  outline: none;
 }
 
 .slider-labels {
@@ -244,7 +204,6 @@ body {
   font-weight: 800;
 }
 
-/* BUTTONS */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -256,20 +215,18 @@ body {
   cursor: pointer;
   border: none;
   transition: all 0.15s ease;
-  user-select: none;
 }
 
 .btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
-  transform: none !important;
 }
 
 .btn-primary { background: var(--primary); color: #ffffff; }
 .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
 
-.btn-secondary { background: #475569; color: #ffffff; }
-.btn-secondary:hover:not(:disabled) { background: #334155; }
+.btn-secondary { background: #334155; color: #ffffff; }
+.btn-secondary:hover:not(:disabled) { background: #1e293b; }
 
 .btn-success { background: var(--success); color: #ffffff; }
 .btn-success:hover:not(:disabled) { background: #15803d; }
@@ -280,10 +237,9 @@ body {
 .btn-large { padding: 14px 24px; font-size: 1.05rem; }
 .btn-block { width: 100%; }
 
-/* SCOREBOARD */
 .scoreboard {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 12px;
   margin-bottom: 20px;
 }
@@ -292,7 +248,7 @@ body {
   background: #f8fafc;
   border: 2px solid var(--border);
   border-radius: 10px;
-  padding: 10px 12px;
+  padding: 12px;
   text-align: center;
   transition: all 0.2s;
 }
@@ -305,20 +261,17 @@ body {
 }
 
 .team-badge-name {
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .team-badge-score {
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   font-weight: 800;
   margin-top: 4px;
+  color: var(--primary);
 }
 
-/* TURN BANNER */
 .turn-bar {
   display: flex;
   justify-content: space-between;
@@ -330,10 +283,9 @@ body {
 }
 
 .turn-team { font-size: 1.05rem; font-weight: 700; }
-.turn-team-name { color: var(--primary); font-size: 1.2rem; }
+.turn-team-name { color: var(--primary); font-size: 1.2rem; margin-left: 6px; }
 .turn-timer { font-size: 1.1rem; font-weight: 800; color: var(--danger); }
 
-/* GRID TILES */
 .grid-container {
   display: flex;
   justify-content: center;
@@ -344,7 +296,7 @@ body {
   display: grid;
   gap: 10px;
   width: 100%;
-  max-width: 600px;
+  max-width: 580px;
 }
 
 .grid-16 { grid-template-columns: repeat(4, 1fr); }
@@ -366,7 +318,6 @@ body {
   align-items: center;
   justify-content: center;
   transition: all 0.1s ease;
-  user-select: none;
 }
 
 .tile-btn:hover:not(:disabled) {
@@ -383,7 +334,6 @@ body {
 .tile-btn:disabled {
   cursor: default;
   border-bottom-width: 2px;
-  transform: none;
 }
 
 .tile-btn.revealed-safe {
@@ -414,7 +364,6 @@ body {
   justify-content: center;
 }
 
-/* MODALS */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -459,7 +408,6 @@ body {
   font-size: 1.18rem;
   font-weight: 600;
   line-height: 1.55;
-  color: var(--text-main);
   padding: 6px 0;
 }
 
@@ -543,15 +491,9 @@ body {
   margin-top: 8px;
 }
 
-.flex-center {
-  justify-content: center;
-}
+.flex-center { justify-content: center; }
+.text-center { text-align: center; }
 
-.text-center {
-  text-align: center;
-}
-
-/* DEFUSAL SPINNER */
 .spinner-dial-wrapper {
   display: flex;
   justify-content: center;
@@ -604,7 +546,6 @@ body {
   100% { transform: rotate(1440deg); }
 }
 
-/* MATH FRACTIONS & SCIENCE FORMATTING */
 .fraction {
   display: inline-flex;
   flex-direction: column;
@@ -640,7 +581,6 @@ sup, sub {
 sup { top: -0.5em; }
 sub { bottom: -0.25em; }
 
-/* RANKINGS */
 .rankings-container {
   display: flex;
   flex-direction: column;
