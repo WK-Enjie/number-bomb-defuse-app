@@ -1,6 +1,6 @@
 /* ============================================================
    Find the Bomb — Science & Math Edition (style.css)
-   Light Mode Theme with Stacked Fractions & Dynamic Elements
+   Light Mode Theme with Persistent Heat Sensor Tiles
    ============================================================ */
 
 *, *::before, *::after {
@@ -375,6 +375,7 @@ body {
   align-items: center;
   justify-content: center;
   transition: all 0.2s ease;
+  padding: 4px;
 }
 
 .tile:hover:not(:disabled) {
@@ -404,7 +405,19 @@ body {
   color: #ffffff !important;
 }
 
-/* Modals */
+.tile-icon {
+  font-size: 1.5rem;
+}
+
+.tile-heat-tag {
+  font-size: 1.05rem;
+  letter-spacing: -2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Question Modals */
 .modal-backdrop {
   position: fixed;
   top: 0;
@@ -464,6 +477,14 @@ body {
   background-color: #f7fafc;
 }
 
+/* Selected state prior to submission */
+.option-btn.selected-opt {
+  border-color: #3498db !important;
+  background-color: #ebf5fb !important;
+  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.35);
+  font-weight: 600;
+}
+
 .opt-letter {
   display: inline-block;
   font-weight: 700;
@@ -508,6 +529,12 @@ body {
   color: #475569;
   margin-bottom: 18px;
   border-left: 4px solid #3498db;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
 }
 
 /* Spinner Wheel */
