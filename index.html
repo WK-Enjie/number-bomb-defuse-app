@@ -1,216 +1,250 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Find the Bomb — Science & Math Edition</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="app-container">
-    <!-- Header -->
+
+    <!-- HEADER -->
     <header class="app-header">
-      <div class="header-badge">Classroom Quiz Game</div>
-      <h1>💣 Find the Bomb — Science & Math Edition</h1>
-      <p class="subtitle">Answer questions, read the heat sensors, avoid decoys, and defuse the hidden bomb!</p>
+      <div class="header-content">
+        <h1>💣 Find the Bomb</h1>
+        <p class="subtitle">Science &amp; Math Classroom Edition</p>
+      </div>
+      <div id="game-stats-bar" class="game-stats-bar hidden">
+        <span id="topic-badge" class="badge badge-topic">Topic</span>
+        <span id="level-badge" class="badge badge-level">Level</span>
+        <span id="q-count-badge" class="badge badge-count">0 Questions</span>
+      </div>
     </header>
 
-    <!-- SETUP SCREEN -->
-    <main id="setup-panel" class="setup-panel">
-      <!-- 1. Question Bank Loader -->
-      <section class="card">
-        <div class="card-title-row">
-          <span class="step-badge">1</span>
-          <div>
-            <h2>Load Question Bank</h2>
-            <p class="card-desc">Choose a quick preset, type a filename from your <code>questions/</code> folder, or upload a local JSON file directly.</p>
-          </div>
-        </div>
+    <!-- MAIN CARD -->
+    <main class="main-card">
 
-        <!-- Presets -->
-        <div class="preset-row">
-          <span class="preset-label">Presets:</span>
-          <button type="button" class="preset-btn" data-bank="s1-emath-algebra-G3-5">s1-emath-algebra-G3-5</button>
-          <button type="button" class="preset-btn" data-bank="s1-emath-algebra-G3-1">s1-emath-algebra-G3-1</button>
-          <button type="button" class="preset-btn" data-bank="alkanes-alkenes">alkanes-alkenes</button>
-        </div>
+      <!-- SCREEN 1: SETUP -->
+      <section id="setup-screen" class="screen">
+        <div class="setup-grid">
 
-        <!-- Input Row -->
-        <div class="input-row">
-          <input type="text" id="bank-input" placeholder="e.g. s1-emath-algebra-G3-5" value="s1-emath-algebra-G3-5" />
-          <button type="button" id="load-bank-btn" class="btn btn-primary">Load From Repository</button>
-        </div>
+          <!-- QUESTION BANK LOADER -->
+          <div class="setup-panel loader-panel">
+            <h2>1. Load Question Bank</h2>
+            <p class="panel-desc">Select a preset bank, enter a file path, or upload a local JSON file.</p>
 
-        <!-- Direct Upload Option -->
-        <div class="file-upload-row">
-          <span>Or test immediately:</span>
-          <label for="local-file-input" class="btn btn-secondary file-upload-label">📁 Upload JSON File</label>
-          <input type="file" id="local-file-input" accept=".json" class="hidden-file-input" />
-        </div>
-
-        <!-- Status Box -->
-        <div id="status-box" class="status-box status-info">
-          Click <strong>"Load From Repository"</strong> or <strong>"Upload JSON File"</strong> to begin.
-        </div>
-
-        <!-- Metadata Grid -->
-        <div class="meta-bar">
-          <div class="meta-col">
-            <span class="meta-label">Topic</span>
-            <span id="topic-text" class="meta-value">—</span>
-          </div>
-          <div class="meta-col">
-            <span class="meta-label">Level</span>
-            <span id="level-text" class="meta-value">—</span>
-          </div>
-          <div class="meta-col">
-            <span class="meta-label">Questions Loaded</span>
-            <span id="count-text" class="meta-value">0 Questions</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- 2. Game Settings -->
-      <section class="card">
-        <div class="card-title-row">
-          <span class="step-badge">2</span>
-          <div>
-            <h2>Game Rules & Options</h2>
-            <p class="card-desc">Configure the board size, player teams, turn timers, and twists.</p>
-          </div>
-        </div>
-
-        <div class="settings-grid">
-          <div class="setting-item full-width">
-            <div class="slider-label-row">
-              <label for="grid-size">Board Tiles: <strong id="grid-size-text">20</strong> Tiles</label>
-              <span class="slider-hint">(Unlocks up to 25 once question bank is loaded)</span>
+            <div class="form-group">
+              <label for="preset-select">Preset Question Banks</label>
+              <select id="preset-select" class="form-control">
+                <option value="">-- Choose a Preset Bank --</option>
+                <option value="questions/s1-emath-algebra-G3-5.json">Algebra: Word Problems (G3-5)</option>
+                <option value="questions/s1-emath-algebra-G3-1.json">Algebra: Linear Equations (G3-1)</option>
+                <option value="questions/alkanes-alkenes.json">Chemistry: Alkanes &amp; Alkenes</option>
+              </select>
             </div>
-            <input type="range" id="grid-size" min="16" max="20" value="20" disabled />
+
+            <div class="form-group">
+              <label for="bank-filename">Or Enter Filename / Path</label>
+              <div class="input-with-button">
+                <input type="text" id="bank-filename" class="form-control" placeholder="e.g. s1-emath-algebra-G3-5.json" value="s1-emath-algebra-G3-5.json">
+                <button type="button" id="load-bank-btn" class="btn btn-secondary">Load</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Or Upload Local File</label>
+              <label for="bank-file-input" class="file-upload-label">
+                📂 Choose JSON File
+                <input type="file" id="bank-file-input" accept=".json,application/json">
+              </label>
+            </div>
+
+            <!-- Loader Feedback Box -->
+            <div id="bank-status-box" class="status-box info">
+              Please load a question bank to activate game setup. (Min. 16 questions required).
+            </div>
           </div>
 
-          <div class="setting-item">
-            <label for="player-count">Players / Teams</label>
-            <select id="player-count">
-              <option value="2" selected>2 Teams</option>
-              <option value="3">3 Teams</option>
-              <option value="4">4 Teams</option>
-              <option value="5">5 Teams</option>
-              <option value="6">6 Teams</option>
-            </select>
+          <!-- GAME CONFIGURATION -->
+          <div class="setup-panel config-panel">
+            <h2>2. Game Settings</h2>
+
+            <!-- Teams -->
+            <div class="form-group">
+              <label for="team-count-select">Number of Teams</label>
+              <select id="team-count-select" class="form-control">
+                <option value="2">2 Teams</option>
+                <option value="3">3 Teams</option>
+                <option value="4" selected>4 Teams</option>
+                <option value="5">5 Teams</option>
+                <option value="6">6 Teams</option>
+              </select>
+            </div>
+
+            <!-- Team Name Inputs -->
+            <div class="form-group">
+              <label>Team Names</label>
+              <div id="team-names-container" class="team-names-grid">
+                <!-- Injected via JS -->
+              </div>
+            </div>
+
+            <!-- Grid Size -->
+            <div class="form-group">
+              <label for="tile-count-slider">
+                Number of Tiles: <span id="tile-count-display" class="highlight-val">16</span>
+              </label>
+              <input type="range" id="tile-count-slider" min="16" max="25" value="16" class="slider" disabled>
+              <div class="slider-ticks">
+                <span>16</span>
+                <span>20</span>
+                <span>25</span>
+              </div>
+            </div>
+
+            <!-- Decoy Bombs -->
+            <div class="form-group">
+              <label for="decoy-count-select">Decoy Bombs (+2 pts bonus, safe from real blast)</label>
+              <select id="decoy-count-select" class="form-control">
+                <option value="0">0 Decoys</option>
+                <option value="1" selected>1 Decoy Bomb</option>
+                <option value="2">2 Decoy Bombs</option>
+              </select>
+            </div>
+
+            <!-- Defusal Rate -->
+            <div class="form-group">
+              <label for="defuse-rate-select">Real Bomb Defuse Chance (Spinner)</label>
+              <select id="defuse-rate-select" class="form-control">
+                <option value="100">100% (Instant Defuse)</option>
+                <option value="75" selected>75% Success (3 in 4 Chance)</option>
+                <option value="50">50% Success (1 in 2 Chance)</option>
+              </select>
+            </div>
+
+            <!-- Turn Timer -->
+            <div class="form-group">
+              <label for="turn-timer-select">Turn Timer</label>
+              <select id="turn-timer-select" class="form-control">
+                <option value="0">Untimed (Classroom Discussion)</option>
+                <option value="60" selected>60 Seconds</option>
+                <option value="90">90 Seconds</option>
+                <option value="120">120 Seconds</option>
+              </select>
+            </div>
+
+            <button type="button" id="start-game-btn" class="btn btn-primary btn-large btn-block" disabled>
+              🚀 Start Game
+            </button>
           </div>
 
-          <div class="setting-item">
-            <label for="turn-timer">Turn Timer</label>
-            <select id="turn-timer">
-              <option value="60" selected>60 Seconds</option>
-              <option value="120">120 Seconds</option>
-              <option value="0">No Timer (Untimed)</option>
-            </select>
-          </div>
+        </div>
+      </section>
 
-          <div class="setting-item">
-            <label for="heat-meter-toggle">Proximity Heat Sensors</label>
-            <select id="heat-meter-toggle">
-              <option value="on" selected>Enabled (Stamps Heat on Tiles)</option>
-              <option value="off">Disabled</option>
-            </select>
-          </div>
+      <!-- SCREEN 2: GAMEPLAY -->
+      <section id="game-screen" class="screen hidden">
+        
+        <!-- Scoreboard -->
+        <div id="scoreboard" class="scoreboard">
+          <!-- Team Cards injected via JS -->
+        </div>
 
-          <div class="setting-item">
-            <label for="decoy-count">Decoy Bombs (⚡)</label>
-            <select id="decoy-count">
-              <option value="0">0 Decoys</option>
-              <option value="1" selected>1 Decoy (+2 pts)</option>
-              <option value="2">2 Decoys (+2 pts)</option>
-            </select>
+        <!-- Active Turn Banner -->
+        <div class="turn-banner">
+          <div class="turn-info">
+            <span class="turn-label">Current Turn:</span>
+            <span id="current-team-name" class="current-team-highlight">Team 1</span>
           </div>
-
-          <div class="setting-item full-width">
-            <label for="defuse-rate">Defusal Twist on Real Bomb</label>
-            <select id="defuse-rate">
-              <option value="100" selected>100% Guaranteed Defuse (+3 pts)</option>
-              <option value="75">75% Defusal Spinner (25% Fail Causes Bomb Relocation)</option>
-              <option value="50">50% Defusal Spinner (50% Fail Causes Bomb Relocation)</option>
-            </select>
+          <div id="timer-box" class="timer-box hidden">
+            ⏳ <span id="timer-seconds">60</span>s
           </div>
         </div>
 
-        <div id="player-names-container" class="player-names-grid"></div>
+        <!-- Tile Board -->
+        <div id="board-container" class="board-container">
+          <div id="tile-grid" class="tile-grid grid-16">
+            <!-- Tiles injected via JS -->
+          </div>
+        </div>
 
-        <button type="button" id="start-game-btn" class="btn btn-success btn-large" disabled>
-          ▶ Start Game
-        </button>
+        <!-- Controls / Reset -->
+        <div class="game-controls">
+          <button type="button" id="quit-game-btn" class="btn btn-outline">⬅ End Game &amp; Return to Setup</button>
+        </div>
       </section>
+
     </main>
 
-    <!-- GAMEPLAY SCREEN -->
-    <main id="game-panel" class="game-panel hidden">
-      <!-- HUD -->
-      <section class="game-hud">
-        <div id="scoreboard" class="scoreboard"></div>
-        <div class="status-bar">
-          <div id="turn-display" class="hud-box turn-box">Current Turn: <strong>Team 1</strong></div>
-          <div id="timer-display" class="hud-box timer-box">⏱ 60s</div>
-        </div>
-        <div id="heat-display" class="heat-box">
-          <strong>Proximity Sensor:</strong> <span>Pick a safe tile to scan for proximity heat...</span>
-        </div>
-      </section>
-
-      <!-- Board Grid -->
-      <section class="board-card">
-        <div id="board-grid" class="board-grid"></div>
-      </section>
-    </main>
-
-    <!-- QUESTION MODAL (Two-Step Submit -> Continue) -->
-    <div id="question-modal" class="modal-backdrop hidden">
+    <!-- MODAL 1: QUESTION POPUP -->
+    <div id="question-modal" class="modal-overlay hidden">
       <div class="modal-card">
         <div class="modal-header">
-          <h3 id="modal-title">Tile Challenge</h3>
-          <span class="modal-pill">1 Point Tile</span>
+          <span id="modal-q-number" class="modal-tag">Question</span>
+          <span id="modal-timer-badge" class="badge badge-timer hidden">60s</span>
+        </div>
+        
+        <div id="modal-q-text" class="question-text">
+          <!-- Formatted Question Text -->
         </div>
 
-        <div id="modal-question" class="modal-question"></div>
-        <div id="modal-options" class="modal-options"></div>
+        <div id="modal-options-container" class="options-container">
+          <!-- Option Buttons -->
+        </div>
 
-        <div id="modal-feedback" class="feedback-banner hidden"></div>
-        <div id="modal-explanation" class="explanation-banner hidden"></div>
+        <div id="modal-explanation-box" class="explanation-box hidden">
+          <strong>Explanation:</strong>
+          <div id="modal-explanation-text"></div>
+        </div>
 
         <div class="modal-footer">
-          <button type="button" id="modal-submit-btn" class="btn btn-primary" disabled>Submit Answer</button>
-          <button type="button" id="modal-continue-btn" class="btn btn-success hidden">Continue</button>
+          <button type="button" id="submit-answer-btn" class="btn btn-primary" disabled>Submit Answer</button>
+          <button type="button" id="continue-turn-btn" class="btn btn-success hidden">Continue ➔</button>
         </div>
       </div>
     </div>
 
-    <!-- SPINNER MODAL -->
-    <div id="spinner-modal" class="modal-backdrop hidden">
-      <div class="modal-card spinner-card">
-        <h3>⚡ Real Bomb Defusal Spinner!</h3>
-        <p class="spinner-desc">Testing defusal mechanism stability...</p>
-        <div class="spinner-wheel-wrapper">
-          <div id="spinner-wheel" class="spinner-wheel"></div>
+    <!-- MODAL 2: SPINNER / DEFUSAL OUTCOME -->
+    <div id="spinner-modal" class="modal-overlay hidden">
+      <div class="modal-card text-center">
+        <h2 id="spinner-title">💣 Bomb Encountered!</h2>
+        <p id="spinner-desc">Attempting to defuse the bomb...</p>
+
+        <div class="spinner-visual-container">
+          <div id="spinner-dial" class="spinner-dial">
+            <div class="spinner-needle"></div>
+            <div class="spinner-center-hub">⚡</div>
+          </div>
         </div>
-        <div id="spinner-result" class="spinner-outcome">Spinning...</div>
-        <button type="button" id="spinner-continue-btn" class="btn btn-primary hidden">Continue</button>
+
+        <div id="spinner-result-box" class="status-box hidden">
+          <!-- Result text -->
+        </div>
+
+        <button type="button" id="spinner-continue-btn" class="btn btn-primary btn-large hidden">
+          Proceed ➔
+        </button>
       </div>
     </div>
 
-    <!-- GAME OVER MODAL -->
-    <div id="gameover-modal" class="modal-backdrop hidden">
-      <div class="modal-card gameover-card">
-        <h2 id="gameover-title">🏆 Mission Complete!</h2>
-        <p id="gameover-message" class="gameover-subtitle"></p>
-        <div class="leaderboard-card">
-          <ul id="gameover-scores" class="leaderboard-list"></ul>
+    <!-- MODAL 3: GAME OVER -->
+    <div id="gameover-modal" class="modal-overlay hidden">
+      <div class="modal-card text-center">
+        <h1 id="gameover-title">🎉 Game Over!</h1>
+        <p id="gameover-subtitle">Final Standings</p>
+
+        <div id="gameover-rankings" class="rankings-list">
+          <!-- Injected via JS -->
         </div>
-        <button type="button" id="restart-game-btn" class="btn btn-success btn-large">Play New Game</button>
+
+        <button type="button" id="play-again-btn" class="btn btn-primary btn-large">
+          🔄 Play Again (New Game)
+        </button>
       </div>
     </div>
+
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
