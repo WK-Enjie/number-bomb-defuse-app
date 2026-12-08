@@ -1,78 +1,146 @@
+den");
+      el.gameScreen.classList.add("hidden");
+      el.setupScreen.classList.remove("hidden");
+    });
+  }
 
-    if (valid.length < 16) {
-      throw new Error(`Loaded ${valid.length} questions. Minimum 16 questions required to play.`);
+  // ========================================================================
+  // 2. QUESTION LOADER & ANSWER KEY RESOLVER
+  // ========================================================================
+
+  function setStatus(htmlMsg, type = "info") {
+    el.loaderStatus.className = `status-banner status-${type}`;
+    el.loaderStatus.innerHTML = htmlMsg;
+  }
+
+  function resolveAnswerIndex(q, options, qIdx) {
+    const raw = q.correctIndex !== undefined ? q.correctIndex
+              : q.answer !== undefined ? q.answer
+              : q.correctAnswer !== undefined ? q.correctAnswer
+              : q.correct_index !== undefined ? q.correct_index
+              : undefined;
+
+    if (raw === undefined || raw === null) {
+      throw new Error(`Question ${qIdx + 1} is missing a correct answer field.`);
     }
 
-    loadedQuestions = valid;
+    // Number index (0-based)
+    if (typeof raw === "number" && Number.isInteger(raw) && raw >= 0 && raw < options.length) {
+      return raw;
+    }
+
+    // String number "0", "1", "2"
+    if (typeof raw === "string" && /^\d+$/.test(raw.trim())) {
+      const parsed = parseInt(raw.trim(), 10);
+      if (parsed >= 0 && parsed < options.length) return parsed;
+    }
+
+    // Letter "A", "B", "C", "D"
+    if (typeof raw === "string") {
+      const trimmed = raw.trim();
+      if (/^[A-Za-z]$/.test(trimmed)) {
+        const letterIdx = trimmed.toUpperCase().charCodeAt(0) - 65;
+        if (letterIdx >= 0 && letterIdx < options.length) return letterIdx;
+      }
+      // Exact string match against options
+      const matchIdx = options.findIndex(opt => String(opt).trim() === trimmed);
+      if (matchIdx !== -1) return matchIdx;
+    }
+
+    throw new Error(`Question ${qIdx + 1} has an invalid answer key: "${raw}".`);
+  }
+
+  function processBankJSON(data, sourceName) {
+    if (!data || !Array.isArray(data.questions)) {
+      throw new Error("Invalid JSON: Root must contain a 'questions' array.");
+    }
+
+    const validated = [];
+    data.questions.forEach((q, idx) => {
+      if (!q.question || !Array.isArray(q.options) || q.options.length < 2) {
+        throw new Error(`Question ${idx + 1} is malformed (must have 'question' text and at least 2 'options').`);
+      }
+      const correctIdx = resolveAnswerIndex(q, q.options, idx);
+      validated.push({
+        question: q.question,
+        options: q.options,
+        correctIndex: correctIdx,
+        explanation: q.explanation || "No explanation provided."
+      });
+    });
+
+    if (validated.length < 16) {
+      throw new Error(`Loaded ${validated.length} questions. At least 16 questions are required to start.`);
+    }
+
+    questionPool = validated;
     bankMeta.topic = data.topic || "Science & Math";
     bankMeta.level = data.level || "Classroom";
 
-    // Update UI Stats
-    el.topicBadge.textContent = bankMeta.topic;
-    el.levelBadge.textContent = bankMeta.level;
-    el.qCountBadge.textContent = `${loadedQuestions.length} Questions`;
-    el.statsBar.classList.remove("hidden");
+    // Update Badges
+    el.badgeTopic.textContent = bankMeta.topic;
+    el.badgeLevel.textContent = bankMeta.level;
+    el.badgeCount.textContent = `${questionPool.length} Questions`;
+    el.badgeBar.classList.remove("hidden");
 
-    // Enable slider and start button
-    const maxTiles = Math.min(25, loadedQuestions.length);
-    el.tileCountSlider.max = maxTiles;
-    el.tileCountSlider.value = Math.min(16, maxTiles);
-    el.tileCountDisplay.textContent = el.tileCountSlider.value;
-    el.tileCountSlider.disabled = false;
-    el.startGameBtn.disabled = false;
+    // Enable Game Start
+    const maxAllowed = Math.min(25, questionPool.length);
+    el.tileSlider.max = maxAllowed;
+    el.tileSlider.value = Math.min(16, maxAllowed);
+    el.tileSliderDisplay.textContent = el.tileSlider.value;
+    el.tileSlider.disabled = false;
+    el.btnStartGame.disabled = false;
 
-    showStatus(`✅ Successfully loaded <strong>${loadedQuestions.length} questions</strong> from <em>${sourceLabel}</em>.<br>Topic: <strong>${bankMeta.topic}</strong> (${bankMeta.level})`, "success");
+    setStatus(`✅ Successfully loaded <strong>${questionPool.length} questions</strong> from <em>${sourceName}</em>.<br>Topic: <strong>${bankMeta.topic}</strong> (${bankMeta.level})`, "success");
   }
 
-  function loadBankFromUrl(rawPath) {
-    showStatus("⏳ Fetching question bank...", "info");
-    el.startGameBtn.disabled = true;
+  async function fetchQuestionBank(filename) {
+    setStatus("⏳ Fetching question bank...", "info");
+    el.btnStartGame.disabled = true;
 
-    // Normalize path
-    let normalized = rawPath.trim();
-    if (!normalized.startsWith("http://") && !normalized.startsWith("https://")) {
-      if (!normalized.startsWith("questions/")) {
-        normalized = "questions/" + normalized;
-      }
-      if (!normalized.endsWith(".json")) {
-        normalized += ".json";
+    const clean = filename.trim().replace(/^(\.\/|\/)/, "");
+    const baseName = clean.endsWith(".json") ? clean : clean + ".json";
+
+    // Try relative candidates
+    const candidates = [
+      `./questions/${baseName.replace(/^questions\//, "")}`,
+      `questions/${baseName.replace(/^questions\//, "")}`,
+      `./${baseName}`
+    ];
+
+    let lastError = null;
+    for (const url of candidates) {
+      try {
+        const res = await fetch(url);
+        if (res.ok) {
+          const data = await res.json();
+          processBankJSON(data, url);
+          return;
+        }
+      } catch (err) {
+        lastError = err;
       }
     }
 
-    // Resolve relative to current base document
-    const finalUrl = new URL(normalized, document.baseURI).href;
-
-    fetch(finalUrl)
-      .then(res => {
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status} (${res.statusText}) while fetching ${normalized}`);
-        }
-        return res.json();
-      })
-      .then(data => {
-        processQuestionBankData(data, normalized);
-      })
-      .catch(err => {
-        console.error(err);
-        showStatus(`❌ Failed to load bank: ${err.message}<br><small>Tip: If testing locally from your desktop, use the <strong>Upload Local File</strong> button below.</small>`, "error");
-        el.startGameBtn.disabled = true;
-      });
+    console.error("Fetch failure:", lastError);
+    setStatus(`❌ Could not load <strong>${clean}</strong>.<br><small>If testing locally or offline, drag and drop the JSON file into the upload box below.</small>`, "error");
+    el.btnStartGame.disabled = true;
   }
 
-  function loadBankFromFile(file) {
-    showStatus(`⏳ Reading ${file.name}...`, "info");
+  function parseLocalFile(file) {
+    setStatus(`⏳ Reading file: ${file.name}...`, "info");
     const reader = new FileReader();
     reader.onload = (e) => {
       try {
         const data = JSON.parse(e.target.result);
-        processQuestionBankData(data, file.name);
+        processBankJSON(data, file.name);
       } catch (err) {
-        showStatus(`❌ Error parsing JSON file: ${err.message}`, "error");
-        el.startGameBtn.disabled = true;
+        setStatus(`❌ Error reading JSON: ${err.message}`, "error");
+        el.btnStartGame.disabled = true;
       }
     };
     reader.onerror = () => {
-      showStatus("❌ Failed to read local file.", "error");
+      setStatus("❌ Failed to read local file.", "error");
     };
     reader.readAsText(file);
   }
@@ -81,28 +149,28 @@
   // 3. MATH & SCIENCE TEXT FORMATTER
   // ========================================================================
 
-  function escapeHtml(str) {
-    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  function escapeHTML(str) {
+    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
   function formatScienceText(raw) {
     if (raw == null) return "";
     let text = String(raw);
 
-    // 1. Protect Currencies ($7.80)
+    // 1. Protect currency ($7.80)
     const currencies = [];
-    text = text.replace(/\$\d+(?:\.\d{2})?(?!\w)/g, (match) => {
-      currencies.push(match);
+    text = text.replace(/\$\d+(?:\.\d{2})?(?!\w)/g, (m) => {
+      currencies.push(m);
       return `###CURRENCY_${currencies.length - 1}###`;
     });
 
-    // 2. Remove LaTeX Math mode delimiters ($...$)
+    // 2. Strip LaTeX dollar delimiters
     text = text.replace(/\$([^$\n]+)\$/g, "$1");
 
     // 3. Escape HTML
-    text = escapeHtml(text);
+    text = escapeHTML(text);
 
-    // 4. Chemical Arrows
+    // 4. Reaction arrows
     text = text.replace(/&lt;=&gt;/g, "⇌");
     text = text.replace(/-&gt;/g, "→");
 
@@ -116,7 +184,7 @@
       `<span class="fraction"><span class="num">${n}</span><span class="den">${d}</span></span>`
     );
 
-    // 7. Standalone Simple Fractions: 3/4
+    // 7. Simple Fraction: 3/4
     text = text.replace(/(^|[^\w])(\d+)\/(\d+)(?=[^\w]|$)/g, (_, prefix, n, d) =>
       `${prefix}<span class="fraction"><span class="num">${n}</span><span class="den">${d}</span></span>`
     );
@@ -138,60 +206,53 @@
   }
 
   // ========================================================================
-  // 4. GAME SETUP & BOARD GENERATION
+  // 4. GAME INITIALIZATION & BOARD LOGIC
   // ========================================================================
 
   function renderTeamInputs(count) {
-    el.teamNamesContainer.innerHTML = "";
+    el.teamInputsGrid.innerHTML = "";
     for (let i = 1; i <= count; i++) {
       const input = document.createElement("input");
       input.type = "text";
       input.className = "form-control";
       input.placeholder = `Team ${i}`;
       input.value = `Team ${i}`;
-      input.dataset.teamIdx = i - 1;
-      el.teamNamesContainer.appendChild(input);
+      el.teamInputsGrid.appendChild(input);
     }
   }
 
-  function shuffle(array) {
-    const copy = [...array];
-    for (let i = copy.length - 1; i > 0; i--) {
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
+      [a[i], a[j]] = [a[j], a[i]];
     }
-    return copy;
+    return a;
   }
 
   function startGame() {
-    // Read Team Names
-    const nameInputs = el.teamNamesContainer.querySelectorAll("input");
-    gameState.teamCount = nameInputs.length;
-    gameState.teamNames = Array.from(nameInputs).map((inp, idx) => inp.value.trim() || `Team ${idx + 1}`);
-    gameState.teamScores = new Array(gameState.teamCount).fill(0);
-    gameState.currentTeamIdx = 0;
+    const inputs = el.teamInputsGrid.querySelectorAll("input");
+    game.teams = Array.from(inputs).map((inp, idx) => inp.value.trim() || `Team ${idx + 1}`);
+    game.scores = new Array(game.teams.length).fill(0);
+    game.activeTeamIdx = 0;
 
-    // Config
-    gameState.tileCount = parseInt(el.tileCountSlider.value, 10);
-    gameState.decoyCount = parseInt(el.decoyCountSelect.value, 10);
-    gameState.defuseRate = parseInt(el.defuseRateSelect.value, 10);
-    gameState.timerDuration = parseInt(el.turnTimerSelect.value, 10);
+    game.tileCount = parseInt(el.tileSlider.value, 10);
+    game.decoyCount = parseInt(el.decoySelect.value, 10);
+    game.defuseChance = parseInt(el.defuseRateSelect.value, 10);
+    game.timerSeconds = parseInt(el.timerSelect.value, 10);
 
-    // Assign Tiles & Bombs
-    const indices = Array.from({ length: gameState.tileCount }, (_, i) => i);
-    const shuffledIndices = shuffle(indices);
+    // Distribute bomb and decoys
+    const tileIndices = shuffle(Array.from({ length: game.tileCount }, (_, i) => i));
+    game.bombIndex = tileIndices[0];
+    game.decoyIndices = tileIndices.slice(1, 1 + game.decoyCount);
 
-    gameState.bombIndex = shuffledIndices[0];
-    gameState.decoyIndices = shuffledIndices.slice(1, 1 + gameState.decoyCount);
+    game.revealedMap = new Array(game.tileCount).fill(false);
+    game.heatStamps = new Array(game.tileCount).fill(null);
 
-    gameState.revealedTiles = new Array(gameState.tileCount).fill(false);
-    gameState.tileHeatStamps = new Array(gameState.tileCount).fill(null);
+    // Shuffle and assign questions
+    const shuffledQuestions = shuffle(questionPool);
+    game.assignedQuestions = shuffledQuestions.slice(0, game.tileCount);
 
-    // Assign Questions
-    const shuffledQ = shuffle(loadedQuestions);
-    gameState.assignedQuestions = shuffledQ.slice(0, gameState.tileCount);
-
-    // Setup Grid UI
     renderBoard();
     updateScoreboard();
     updateTurnBanner();
@@ -201,64 +262,64 @@
   }
 
   function renderBoard() {
-    el.tileGrid.innerHTML = "";
-    el.tileGrid.className = `tile-grid grid-${gameState.tileCount <= 16 ? 16 : (gameState.tileCount <= 20 ? 20 : 25)}`;
+    el.boardGrid.innerHTML = "";
+    el.boardGrid.className = `tile-grid grid-${game.tileCount <= 16 ? 16 : (game.tileCount <= 20 ? 20 : 25)}`;
 
-    for (let i = 0; i < gameState.tileCount; i++) {
+    for (let i = 0; i < game.tileCount; i++) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "tile-btn";
-      btn.dataset.tileIdx = i;
+      btn.dataset.index = i;
 
-      if (!gameState.revealedTiles[i]) {
+      if (!game.revealedMap[i]) {
         btn.textContent = i + 1;
         btn.addEventListener("click", () => handleTileClick(i));
       } else {
         btn.disabled = true;
-        if (i === gameState.bombIndex) {
+        if (i === game.bombIndex) {
           btn.classList.add("revealed-bomb");
           btn.innerHTML = "💣";
-        } else if (gameState.decoyIndices.includes(i)) {
+        } else if (game.decoyIndices.includes(i)) {
           btn.classList.add("revealed-decoy");
           btn.innerHTML = "🧨";
         } else {
           btn.classList.add("revealed-safe");
-          const stamp = gameState.tileHeatStamps[i] || "✅";
-          btn.innerHTML = `<span>✅</span><span class="tile-heat-emoji">${stamp}</span>`;
+          const stamp = game.heatStamps[i] || "✅";
+          btn.innerHTML = `<span>✅</span><span class="tile-heat-stamp">${stamp}</span>`;
         }
       }
 
-      el.tileGrid.appendChild(btn);
+      el.boardGrid.appendChild(btn);
     }
   }
 
   function updateScoreboard() {
     el.scoreboard.innerHTML = "";
-    gameState.teamNames.forEach((name, idx) => {
+    game.teams.forEach((name, idx) => {
       const card = document.createElement("div");
-      card.className = `team-card ${idx === gameState.currentTeamIdx ? "active-turn" : ""}`;
+      card.className = `team-badge-card ${idx === game.activeTeamIdx ? "active-turn" : ""}`;
       card.innerHTML = `
-        <div class="team-card-name" title="${name}">${name}</div>
-        <div class="team-card-score">${gameState.teamScores[idx]} pts</div>
+        <div class="team-badge-name" title="${name}">${name}</div>
+        <div class="team-badge-score">${game.scores[idx]} pts</div>
       `;
       el.scoreboard.appendChild(card);
     });
   }
 
   function updateTurnBanner() {
-    el.currentTeamName.textContent = gameState.teamNames[gameState.currentTeamIdx];
+    el.activeTeamName.textContent = game.teams[game.activeTeamIdx];
   }
 
   // ========================================================================
-  // 5. PROXIMITY HEAT METER LOGIC
+  // 5. PROXIMITY HEAT SENSOR
   // ========================================================================
 
-  function getProximityHeat(tileIdx) {
-    const cols = (gameState.tileCount === 16) ? 4 : 5;
+  function calculateHeat(tileIdx) {
+    const cols = (game.tileCount === 16) ? 4 : 5;
     const r1 = Math.floor(tileIdx / cols);
     const c1 = tileIdx % cols;
-    const r2 = Math.floor(gameState.bombIndex / cols);
-    const c2 = gameState.bombIndex % cols;
+    const r2 = Math.floor(game.bombIndex / cols);
+    const c2 = game.bombIndex % cols;
 
     const rowDiff = Math.abs(r1 - r2);
     const colDiff = Math.abs(c1 - c2);
@@ -280,208 +341,199 @@
   }
 
   // ========================================================================
-  // 6. QUESTION & ANSWER WORKFLOW (TWO-STEP CONFIRMATION)
+  // 6. QUESTION & ANSWER FLOW (TWO-STEP SUBMIT)
   // ========================================================================
 
   function handleTileClick(tileIdx) {
-    gameState.activeTileIndex = tileIdx;
-    gameState.currentQuestion = gameState.assignedQuestions[tileIdx];
-    gameState.selectedOptionIdx = null;
-    gameState.isQuestionAnswered = false;
+    game.currentTileIdx = tileIdx;
+    game.activeQuestion = game.assignedQuestions[tileIdx];
+    game.selectedOptionIdx = null;
+    game.answered = false;
 
-    // Reset Modal UI
-    el.modalQNumber.textContent = `Tile #${tileIdx + 1} Question`;
-    el.modalQText.innerHTML = formatScienceText(gameState.currentQuestion.question);
-    el.modalExplanationBox.classList.add("hidden");
-    el.modalExplanationText.innerHTML = "";
-    el.submitAnswerBtn.disabled = true;
-    el.submitAnswerBtn.classList.remove("hidden");
-    el.continueTurnBtn.classList.add("hidden");
+    el.modalTileTag.textContent = `Tile #${tileIdx + 1} Question`;
+    el.modalQuestionBody.innerHTML = formatScienceText(game.activeQuestion.question);
+    el.modalExplanationCard.classList.add("hidden");
+    el.modalExplanationContent.innerHTML = "";
+    el.btnSubmitAnswer.disabled = true;
+    el.btnSubmitAnswer.classList.remove("hidden");
+    el.btnContinueTurn.classList.add("hidden");
 
-    // Render Options
-    el.modalOptionsContainer.innerHTML = "";
+    // Options
+    el.modalOptionsList.innerHTML = "";
     const letters = ["A", "B", "C", "D", "E", "F"];
-    gameState.currentQuestion.options.forEach((optText, idx) => {
+    game.activeQuestion.options.forEach((optText, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "option-btn";
       btn.innerHTML = `
-        <span class="option-letter">${letters[idx] || idx + 1}</span>
-        <span class="option-content">${formatScienceText(optText)}</span>
+        <span class="opt-prefix">${letters[idx] || idx + 1}</span>
+        <span class="opt-text">${formatScienceText(optText)}</span>
       `;
-      btn.addEventListener("click", () => handleOptionSelect(idx));
-      el.modalOptionsContainer.appendChild(btn);
+      btn.addEventListener("click", () => selectOption(idx));
+      el.modalOptionsList.appendChild(btn);
     });
 
-    // Start Timer if enabled
     startTurnTimer();
-
-    el.qModal.classList.remove("hidden");
+    el.questionModal.classList.remove("hidden");
   }
 
   function startTurnTimer() {
-    clearInterval(gameState.activeTimer);
-    if (gameState.timerDuration <= 0) {
-      el.modalTimerBadge.classList.add("hidden");
-      el.timerBox.classList.add("hidden");
+    clearInterval(game.activeTimerInterval);
+    if (game.timerSeconds <= 0) {
+      el.modalTimerPill.classList.add("hidden");
+      el.turnTimerDisplay.classList.add("hidden");
       return;
     }
 
-    gameState.timerSecondsLeft = gameState.timerDuration;
-    el.timerSeconds.textContent = gameState.timerSecondsLeft;
-    el.modalTimerBadge.textContent = `${gameState.timerSecondsLeft}s`;
-    el.modalTimerBadge.classList.remove("hidden");
-    el.timerBox.classList.remove("hidden");
+    game.timeRemaining = game.timerSeconds;
+    el.timerCount.textContent = game.timeRemaining;
+    el.modalTimerPill.textContent = `${game.timeRemaining}s`;
+    el.modalTimerPill.classList.remove("hidden");
+    el.turnTimerDisplay.classList.remove("hidden");
 
-    gameState.activeTimer = setInterval(() => {
-      gameState.timerSecondsLeft--;
-      el.timerSeconds.textContent = gameState.timerSecondsLeft;
-      el.modalTimerBadge.textContent = `${gameState.timerSecondsLeft}s`;
+    game.activeTimerInterval = setInterval(() => {
+      game.timeRemaining--;
+      el.timerCount.textContent = game.timeRemaining;
+      el.modalTimerPill.textContent = `${game.timeRemaining}s`;
 
-      if (gameState.timerSecondsLeft <= 0) {
-        clearInterval(gameState.activeTimer);
-        handleTimeExpired();
+      if (game.timeRemaining <= 0) {
+        clearInterval(game.activeTimerInterval);
+        handleTimerExpired();
       }
     }, 1000);
   }
 
-  function handleOptionSelect(idx) {
-    if (gameState.isQuestionAnswered) return;
-    gameState.selectedOptionIdx = idx;
+  function selectOption(idx) {
+    if (game.answered) return;
+    game.selectedOptionIdx = idx;
 
-    const optButtons = el.modalOptionsContainer.querySelectorAll(".option-btn");
+    const optButtons = el.modalOptionsList.querySelectorAll(".option-btn");
     optButtons.forEach((b, i) => {
       if (i === idx) b.classList.add("selected");
       else b.classList.remove("selected");
     });
 
-    el.submitAnswerBtn.disabled = false;
+    el.btnSubmitAnswer.disabled = false;
   }
 
-  function handleSubmitAnswer() {
-    if (gameState.selectedOptionIdx === null || gameState.isQuestionAnswered) return;
-    clearInterval(gameState.activeTimer);
-    gameState.isQuestionAnswered = true;
+  function submitAnswer() {
+    if (game.selectedOptionIdx === null || game.answered) return;
+    clearInterval(game.activeTimerInterval);
+    game.answered = true;
 
-    const correctIdx = gameState.currentQuestion.correctIndex;
-    const isCorrect = (gameState.selectedOptionIdx === correctIdx);
-    const optButtons = el.modalOptionsContainer.querySelectorAll(".option-btn");
+    const correctIdx = game.activeQuestion.correctIndex;
+    const isCorrect = (game.selectedOptionIdx === correctIdx);
+    const optButtons = el.modalOptionsList.querySelectorAll(".option-btn");
 
     optButtons.forEach((btn, idx) => {
       btn.disabled = true;
       if (idx === correctIdx) {
         btn.classList.add("correct");
-      } else if (idx === gameState.selectedOptionIdx && !isCorrect) {
+      } else if (idx === game.selectedOptionIdx && !isCorrect) {
         btn.classList.add("incorrect");
       }
     });
 
-    // Show Explanation
-    el.modalExplanationText.innerHTML = formatScienceText(gameState.currentQuestion.explanation);
-    el.modalExplanationBox.classList.remove("hidden");
+    el.modalExplanationContent.innerHTML = formatScienceText(game.activeQuestion.explanation);
+    el.modalExplanationCard.classList.remove("hidden");
 
-    // Toggle Action Buttons
-    el.submitAnswerBtn.classList.add("hidden");
-    el.continueTurnBtn.classList.remove("hidden");
+    el.btnSubmitAnswer.classList.add("hidden");
+    el.btnContinueTurn.classList.remove("hidden");
 
-    // Award Points
     if (isCorrect) {
-      gameState.teamScores[gameState.currentTeamIdx] += 1;
+      game.scores[game.activeTeamIdx] += 1;
       updateScoreboard();
     }
   }
 
-  function handleTimeExpired() {
-    if (gameState.isQuestionAnswered) return;
-    gameState.isQuestionAnswered = true;
+  function handleTimerExpired() {
+    if (game.answered) return;
+    game.answered = true;
 
-    const correctIdx = gameState.currentQuestion.correctIndex;
-    const optButtons = el.modalOptionsContainer.querySelectorAll(".option-btn");
+    const correctIdx = game.activeQuestion.correctIndex;
+    const optButtons = el.modalOptionsList.querySelectorAll(".option-btn");
     optButtons.forEach((btn, idx) => {
       btn.disabled = true;
       if (idx === correctIdx) btn.classList.add("correct");
     });
 
-    el.modalExplanationText.innerHTML = "<strong>⏰ Time expired!</strong><br>" + formatScienceText(gameState.currentQuestion.explanation);
-    el.modalExplanationBox.classList.remove("hidden");
+    el.modalExplanationContent.innerHTML = "<strong>⏰ Time expired!</strong><br>" + formatScienceText(game.activeQuestion.explanation);
+    el.modalExplanationCard.classList.remove("hidden");
 
-    el.submitAnswerBtn.classList.add("hidden");
-    el.continueTurnBtn.classList.remove("hidden");
+    el.btnSubmitAnswer.classList.add("hidden");
+    el.btnContinueTurn.classList.remove("hidden");
   }
 
-  function handleContinueTurn() {
-    el.qModal.classList.add("hidden");
-    const tileIdx = gameState.activeTileIndex;
-    gameState.revealedTiles[tileIdx] = true;
+  function continueAfterQuestion() {
+    el.questionModal.classList.add("hidden");
+    const tileIdx = game.currentTileIdx;
+    game.revealedMap[tileIdx] = true;
 
-    // Check Tile Type
-    if (tileIdx === gameState.bombIndex) {
-      triggerBombSpinner();
-    } else if (gameState.decoyIndices.includes(tileIdx)) {
-      triggerDecoyTile(tileIdx);
+    if (tileIdx === game.bombIndex) {
+      triggerBombEncounter();
+    } else if (game.decoyIndices.includes(tileIdx)) {
+      triggerDecoyEncounter(tileIdx);
     } else {
-      triggerSafeTile(tileIdx);
+      triggerSafeEncounter(tileIdx);
     }
   }
 
   // ========================================================================
-  // 7. TILE OUTCOMES & DEFUSAL SPINNER
+  // 7. TILE OUTCOMES & SPINNER
   // ========================================================================
 
-  function triggerSafeTile(tileIdx) {
-    const heat = getProximityHeat(tileIdx);
-    gameState.tileHeatStamps[tileIdx] = heat.emoji;
+  function triggerSafeEncounter(tileIdx) {
+    const heat = calculateHeat(tileIdx);
+    game.heatStamps[tileIdx] = heat.emoji;
     renderBoard();
     advanceTurn();
   }
 
-  function triggerDecoyTile(tileIdx) {
-    // Decoy bonus (+1 bonus point, so +2 total)
-    gameState.teamScores[gameState.currentTeamIdx] += 1;
+  function triggerDecoyEncounter(tileIdx) {
+    game.scores[game.activeTeamIdx] += 1; // +1 decoy bonus (+2 total)
     updateScoreboard();
     renderBoard();
-    alert(`🧨 DECOY BOMB TRIGGERED!\n\n${gameState.teamNames[gameState.currentTeamIdx]} found a decoy bomb! You earn +1 BONUS point (+2 total) and are safe from the blast!`);
+    alert(`🧨 DECOY BOMB TRIGGERED!\n\n${game.teams[game.activeTeamIdx]} discovered a decoy bomb! You earn +1 BONUS point (+2 total) and are safe from the blast!`);
     advanceTurn();
   }
 
-  function triggerBombSpinner() {
-    el.spinnerResultBox.classList.add("hidden");
-    el.spinnerContinueBtn.classList.add("hidden");
-    el.spinnerDial.classList.remove("spinning");
+  function triggerBombEncounter() {
+    el.spinnerOutcomeBox.classList.add("hidden");
+    el.btnSpinnerProceed.classList.add("hidden");
+    el.spinnerWheel.classList.remove("spinning");
 
     el.spinnerTitle.textContent = "💣 REAL BOMB ENCOUNTERED!";
-    el.spinnerDesc.textContent = `${gameState.teamNames[gameState.currentTeamIdx]} found the bomb! Spinning for defusal (${gameState.defuseRate}% chance)...`;
+    el.spinnerSubtitle.textContent = `${game.teams[game.activeTeamIdx]} found the bomb! Spinning for defusal (${game.defuseChance}% chance)...`;
     el.spinnerModal.classList.remove("hidden");
 
-    // Start Spin
     setTimeout(() => {
-      el.spinnerDial.classList.add("spinning");
+      el.spinnerWheel.classList.add("spinning");
     }, 100);
 
     setTimeout(() => {
       const roll = Math.random() * 100;
-      const isDefused = (roll <= gameState.defuseRate);
+      const defused = (roll <= game.defuseChance);
 
-      el.spinnerResultBox.classList.remove("hidden");
-      el.spinnerContinueBtn.classList.remove("hidden");
+      el.spinnerOutcomeBox.classList.remove("hidden");
+      el.btnSpinnerProceed.classList.remove("hidden");
 
-      if (isDefused) {
-        gameState.teamScores[gameState.currentTeamIdx] += 2; // +3 pts total (+1 for answering + 2 for defusing)
+      if (defused) {
+        game.scores[game.activeTeamIdx] += 2; // +3 total
         updateScoreboard();
 
-        el.spinnerResultBox.className = "status-box success";
-        el.spinnerResultBox.innerHTML = `🎉 <strong>BOMB SUCCESSFULLY DEFUSED!</strong><br>${gameState.teamNames[gameState.currentTeamIdx]} earns +2 BONUS points (+3 total) and wins the round!`;
+        el.spinnerOutcomeBox.className = "status-banner status-success";
+        el.spinnerOutcomeBox.innerHTML = `🎉 <strong>BOMB SUCCESSFULLY DEFUSED!</strong><br>${game.teams[game.activeTeamIdx]} earns +2 BONUS points (+3 total) and wins the round!`;
 
-        el.spinnerContinueBtn.onclick = () => {
+        el.btnSpinnerProceed.onclick = () => {
           el.spinnerModal.classList.add("hidden");
           renderBoard();
-          endGame();
+          finishGame();
         };
       } else {
-        el.spinnerResultBox.className = "status-box error";
-        el.spinnerResultBox.innerHTML = `💥 <strong>DEFUSAL FAILED!</strong><br>The bomb detonated and relocated to a new hidden tile! <strong>All proximity heat sensors have been wiped!</strong>`;
+        el.spinnerOutcomeBox.className = "status-banner status-error";
+        el.spinnerOutcomeBox.innerHTML = `💥 <strong>DEFUSAL FAILED!</strong><br>The bomb detonated and relocated to a new hidden tile! <strong>All proximity heat sensors have been wiped!</strong>`;
 
-        el.spinnerContinueBtn.onclick = () => {
+        el.btnSpinnerProceed.onclick = () => {
           el.spinnerModal.classList.add("hidden");
           relocateBomb();
           renderBoard();
@@ -492,59 +544,55 @@
   }
 
   function relocateBomb() {
-    // Find unrevealed, non-decoy tiles
     const candidates = [];
-    for (let i = 0; i < gameState.tileCount; i++) {
-      if (!gameState.revealedTiles[i] && !gameState.decoyIndices.includes(i)) {
+    for (let i = 0; i < game.tileCount; i++) {
+      if (!game.revealedMap[i] && !game.decoyIndices.includes(i)) {
         candidates.push(i);
       }
     }
 
     if (candidates.length > 0) {
-      const newBombIdx = candidates[Math.floor(Math.random() * candidates.length)];
-      gameState.bombIndex = newBombIdx;
+      game.bombIndex = candidates[Math.floor(Math.random() * candidates.length)];
     }
 
-    // Wipe all heat sensor stamps from revealed safe tiles
-    gameState.tileHeatStamps.fill(null);
+    // Wipe all proximity stamps
+    game.heatStamps.fill(null);
   }
 
   function advanceTurn() {
-    // Check if board is exhausted
-    const allRevealed = gameState.revealedTiles.every(r => r === true);
+    const allRevealed = game.revealedMap.every(r => r === true);
     if (allRevealed) {
-      endGame();
+      finishGame();
       return;
     }
 
-    gameState.currentTeamIdx = (gameState.currentTeamIdx + 1) % gameState.teamCount;
+    game.activeTeamIdx = (game.activeTeamIdx + 1) % game.teams.length;
     updateScoreboard();
     updateTurnBanner();
   }
 
-  function endGame() {
-    clearInterval(gameState.activeTimer);
-    el.gameoverRankings.innerHTML = "";
+  function finishGame() {
+    clearInterval(game.activeTimerInterval);
+    el.rankingsContainer.innerHTML = "";
 
-    // Sort teams by score
-    const standings = gameState.teamNames.map((name, idx) => ({
+    const standings = game.teams.map((name, idx) => ({
       name,
-      score: gameState.teamScores[idx]
+      score: game.scores[idx]
     })).sort((a, b) => b.score - a.score);
 
-    standings.forEach((st, idx) => {
-      const item = document.createElement("div");
-      item.className = `ranking-item ${idx === 0 ? "winner" : ""}`;
-      item.innerHTML = `
-        <span>${idx === 0 ? "🏆" : `#${idx + 1}`} ${st.name}</span>
-        <span>${st.score} pts</span>
+    standings.forEach((team, idx) => {
+      const row = document.createElement("div");
+      row.className = `rank-row ${idx === 0 ? "winner" : ""}`;
+      row.innerHTML = `
+        <span>${idx === 0 ? "🏆" : `#${idx + 1}`} ${team.name}</span>
+        <span>${team.score} pts</span>
       `;
-      el.gameoverRankings.appendChild(item);
+      el.rankingsContainer.appendChild(row);
     });
 
     el.gameoverModal.classList.remove("hidden");
   }
 
-  // Run initialization
+  // Start app
   init();
 });
