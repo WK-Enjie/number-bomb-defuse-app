@@ -1,6 +1,8 @@
 /* ============================================================
    Find the Bomb — Science & Math Edition (app.js)
-   Bulletproof JSON Loader with Safe Path Resolution & Diagnostics
+   - Persistent tile proximity heat sensors
+   - Heat sensor wipe on bomb relocation
+   - Two-step answer submission (Select -> Submit -> Continue)
    ============================================================ */
 
 (() => {
@@ -22,8 +24,11 @@
   let bombIndex = -1;
   let decoyIndices = [];
   let revealedTiles = [];
+  let tileHeatReadings = []; // Stores heat emoji string for each tile
   let currentTileIndex = null;
   let currentQuestion = null;
+  let selectedOptionIndex = null;
+  let questionAnswered = false;
   let gameActive = false;
 
   // --- DOM Elements Cache with Multi-Selector Fallback ---
@@ -73,7 +78,8 @@
     el.modalOptions = findElement("modal-options");
     el.modalFeedback = findElement("modal-feedback");
     el.modalExplanation = findElement("modal-explanation");
-    el.modalCloseBtn = findElement("modal-close-btn");
+    el.modalSubmitBtn = findElement("modal-submit-btn");
+    el.modalContinueBtn = findElement("modal-continue-btn", "modal-close-btn");
     
     el.spinnerModal = findElement("spinner-modal");
     el.spinnerWheel = findElement("spinner-wheel");
@@ -108,7 +114,7 @@
       return `###CURRENCY_${currencies.length - 1}###`;
     });
 
-    // 2. Strip single LaTeX dollar signs ($3x+2=8$ -> 3x+2=8)
+    // 2. Strip LaTeX single dollar delimiters ($3x+2=8$ -> 3x+2=8)
     text = text.replace(/\$([^$\n]+)\$/g, "$1");
 
     // 3. Escape HTML
@@ -128,7 +134,7 @@
       `<span class="fraction"><span class="num">${n}</span><span class="den">${d}</span></span>`
     );
 
-    // 7. Standard numerical division fractions: e.g. 3/4
+    // 7. Numerical fractions: e.g. 3/4
     text = text.replace(/(^|[^\w])(\d+)\/(\d+)(?=[^\w]|$)/g, (_, prefix, n, d) =>
       `${prefix}<span class="fraction"><span class="num">${n}</span><span class="den">${d}</span></span>`
     );
@@ -139,7 +145,7 @@
     text = text.replace(/\^(-?\d+)/g, "<sup>$1</sup>");
     text = text.replace(/\^([a-zA-Z])/g, "<sup>$1</sup>");
 
-    // 9. Subscripts (chemical formulas like H_2O)
+    // 9. Subscripts
     text = text.replace(/_\{([^{}]+)\}/g, "<sub>$1</sub>");
     text = text.replace(/_([a-zA-Z0-9])/g, "<sub>$1</sub>");
 
@@ -161,9 +167,8 @@
   }
 
   function resolveQuestionsUrl(filename) {
-    // If running on file:// protocol, warn the user
     if (window.location.protocol === "file:") {
-      throw new Error("Browsers block fetching JSON on file:// protocol. Please open this app on your GitHub Pages URL or a local server.");
+      throw new Error("Browsers block fetching JSON on file:// protocol. Please open this app on your GitHub Pages URL or a local web server.");
     }
 
     let base = window.location.href.split("?")[0].split("#")[0];
@@ -188,18 +193,15 @@
       throw new Error(`Question ${qIdx + 1} is missing 'correctIndex' or 'answer'.`);
     }
 
-    // Number 0, 1, 2, 3
     if (typeof raw === "number" && Number.isInteger(raw) && raw >= 0 && raw < options.length) {
       return raw;
     }
 
-    // String number "0", "1", "2", "3"
     if (typeof raw === "string" && /^\d+$/.test(raw.trim())) {
       const parsed = parseInt(raw.trim(), 10);
       if (parsed >= 0 && parsed < options.length) return parsed;
     }
 
-    // Option letters "A", "B", "C", "D"
     if (typeof raw === "string") {
       const trimmed = raw.trim();
       if (/^[A-Za-z]$/.test(trimmed)) {
@@ -207,7 +209,6 @@
         if (letterIdx >= 0 && letterIdx < options.length) return letterIdx;
       }
 
-      // Exact text match with options
       const matchIdx = options.findIndex(opt => String(opt).trim() === trimmed);
       if (matchIdx !== -1) return matchIdx;
     }
@@ -281,7 +282,7 @@
 
       if (!response.ok) {
         if (response.status === 404) {
-          throw new Error(`File not found (404). If you just pushed to GitHub, wait 1 minute for GitHub Pages to deploy, or verify that questions/${filename} exists in your repository.`);
+          throw new Error(`File not found (404). If recently pushed, wait 1-2 minutes for GitHub Pages to deploy, or verify questions/${filename} exists.`);
         }
         throw new Error(`HTTP ${response.status} (${response.statusText})`);
       }
@@ -308,7 +309,6 @@
         el.gridSize.disabled = false;
       }
 
-      // ENABLE START BUTTON
       if (el.startGameBtn) {
         el.startGameBtn.disabled = false;
         el.startGameBtn.classList.add("btn-pulse");
@@ -354,7 +354,7 @@
     }
   }
 
-  // --- Game Initialization ---
+  // --- Game Startup ---
   function startGame() {
     if (!loadedQuestions || loadedQuestions.length < 16) {
       alert("Please load a question bank with at least 16 questions first.");
@@ -386,6 +386,7 @@
     decoyIndices = indices.slice(1, 1 + decoyCount);
 
     revealedTiles = new Array(gridSize).fill(false);
+    tileHeatReadings = new Array(gridSize).fill(null); // Track heat emoji per tile
     gameActive = true;
 
     if (el.setupPanel) el.setupPanel.classList.add("hidden");
@@ -397,34 +398,42 @@
     updateHeatMeter();
   }
 
-  // --- Board Grid ---
+  // --- Board Grid Rendering (Displays Persistent Tile Heat) ---
   function renderBoard() {
     if (!el.boardGrid) return;
     el.boardGrid.innerHTML = "";
     const cols = gridSize > 20 ? 5 : gridSize > 16 ? 5 : 4;
     el.boardGrid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
 
+    const isHeatEnabled = el.heatMeterToggle && (el.heatMeterToggle.value === "on" || el.heatMeterToggle.value === "yes");
+
     for (let i = 0; i < gridSize; i++) {
       const tile = document.createElement("button");
       tile.className = "tile";
       tile.id = `tile-${i}`;
-      tile.textContent = `${i + 1}`;
       tile.setAttribute("aria-label", `Tile number ${i + 1}`);
 
       if (revealedTiles[i]) {
         tile.classList.add("revealed");
         tile.disabled = true;
+
         if (i === bombIndex) {
           tile.classList.add("tile-bomb");
-          tile.textContent = "💣";
+          tile.innerHTML = `<span class="tile-icon">💣</span>`;
         } else if (decoyIndices.includes(i)) {
           tile.classList.add("tile-decoy");
-          tile.textContent = "⚡";
+          tile.innerHTML = `<span class="tile-icon">⚡</span>`;
         } else {
           tile.classList.add("tile-safe");
-          tile.textContent = "✓";
+          // If heat reading exists on this tile and heat meter is enabled, display it persistently!
+          if (isHeatEnabled && tileHeatReadings[i]) {
+            tile.innerHTML = `<span class="tile-heat-tag">${tileHeatReadings[i]}</span>`;
+          } else {
+            tile.innerHTML = `<span class="tile-icon">✓</span>`;
+          }
         }
       } else {
+        tile.textContent = `${i + 1}`;
         tile.addEventListener("click", () => handleTileClick(i));
       }
 
@@ -432,14 +441,14 @@
     }
   }
 
-  // --- Heat Meter ---
-  function calculateHeat(lastRevealedIndex) {
+  // --- Heat Meter Proximity Calculation ---
+  function calculateHeat(tileIndex) {
     const isHeatOn = el.heatMeterToggle && (el.heatMeterToggle.value === "on" || el.heatMeterToggle.value === "yes");
-    if (!isHeatOn || lastRevealedIndex === null || lastRevealedIndex === undefined) return null;
+    if (!isHeatOn || tileIndex === null || tileIndex === undefined) return null;
 
     const cols = gridSize > 20 ? 5 : gridSize > 16 ? 5 : 4;
-    const r1 = Math.floor(lastRevealedIndex / cols);
-    const c1 = lastRevealedIndex % cols;
+    const r1 = Math.floor(tileIndex / cols);
+    const c1 = tileIndex % cols;
     const r2 = Math.floor(bombIndex / cols);
     const c2 = bombIndex % cols;
 
@@ -467,7 +476,7 @@
       el.heatDisplay.innerHTML = `<strong>Proximity Heat:</strong> <span>Pick a tile to scan...</span>`;
       return;
     }
-    el.heatDisplay.innerHTML = `<strong>Proximity Heat:</strong> <span class="heat-badge">${heat.emoji} ${heat.level}</span> <small>(${heat.note})</small>`;
+    el.heatDisplay.innerHTML = `<strong>Last Tile Heat:</strong> <span class="heat-badge">${heat.emoji} ${heat.level}</span> <small>(${heat.note})</small>`;
   }
 
   // --- Turn / Scoreboard / Timer ---
@@ -502,7 +511,10 @@
 
   function handleTimeout() {
     if (el.questionModal && !el.questionModal.classList.contains("hidden")) {
-      resolveQuestionAnswer(-1);
+      // Auto-submit current selection or fail if none selected
+      if (!questionAnswered) {
+        submitCurrentAnswer(selectedOptionIndex !== null ? selectedOptionIndex : -1);
+      }
     } else {
       nextTurn();
     }
@@ -529,46 +541,90 @@
     });
   }
 
-  // --- Tile Challenge Modal ---
+  // --- Tile Challenge Modal (Select -> Submit -> Continue) ---
   function handleTileClick(index) {
     if (!gameActive || revealedTiles[index]) return;
     clearInterval(timerInterval);
 
     currentTileIndex = index;
     currentQuestion = activeGameQuestions[index];
+    selectedOptionIndex = null;
+    questionAnswered = false;
 
     if (el.modalTitle) el.modalTitle.textContent = `Tile #${index + 1} Challenge`;
     if (el.modalQuestionText) el.modalQuestionText.innerHTML = formatScienceText(currentQuestion.question);
     if (el.modalOptions) el.modalOptions.innerHTML = "";
     if (el.modalFeedback) el.modalFeedback.className = "modal-feedback hidden";
     if (el.modalExplanation) el.modalExplanation.className = "modal-explanation hidden";
-    if (el.modalCloseBtn) el.modalCloseBtn.classList.add("hidden");
+
+    // Setup Submit and Continue Buttons
+    if (el.modalSubmitBtn) {
+      el.modalSubmitBtn.classList.remove("hidden");
+      el.modalSubmitBtn.disabled = true; // disabled until an option is selected
+    }
+    if (el.modalContinueBtn) {
+      el.modalContinueBtn.classList.add("hidden");
+    }
 
     currentQuestion.options.forEach((optText, optIdx) => {
       const btn = document.createElement("button");
+      btn.type = "button";
       btn.className = "option-btn";
       btn.innerHTML = `<span class="opt-letter">${String.fromCharCode(65 + optIdx)}</span> <span class="opt-text">${formatScienceText(optText)}</span>`;
-      btn.addEventListener("click", () => resolveQuestionAnswer(optIdx));
+      
+      // Selecting an option (does not submit immediately)
+      btn.addEventListener("click", () => {
+        if (questionAnswered) return;
+        selectOption(optIdx);
+      });
+
       if (el.modalOptions) el.modalOptions.appendChild(btn);
     });
 
     if (el.questionModal) el.questionModal.classList.remove("hidden");
   }
 
-  function resolveQuestionAnswer(selectedIdx) {
-    clearInterval(timerInterval);
-    const correctIdx = currentQuestion.correctIndex;
-    const isCorrect = selectedIdx === correctIdx;
+  function selectOption(optIdx) {
+    selectedOptionIndex = optIdx;
 
+    // Highlight selected option
+    const optionBtns = el.modalOptions.querySelectorAll(".option-btn");
+    optionBtns.forEach((btn, idx) => {
+      if (idx === optIdx) {
+        btn.classList.add("selected-opt");
+      } else {
+        btn.classList.remove("selected-opt");
+      }
+    });
+
+    // Enable the Submit button
+    if (el.modalSubmitBtn) {
+      el.modalSubmitBtn.disabled = false;
+    }
+  }
+
+  // Triggers ONLY when user clicks "Submit Answer"
+  function submitCurrentAnswer(forcedIdx = null) {
+    if (questionAnswered) return;
+    questionAnswered = true;
+    clearInterval(timerInterval);
+
+    const chosenIdx = forcedIdx !== null ? forcedIdx : selectedOptionIndex;
+    const correctIdx = currentQuestion.correctIndex;
+    const isCorrect = chosenIdx === correctIdx;
+
+    // Disable all options and show correctness colors
     if (el.modalOptions) {
       const optionBtns = el.modalOptions.querySelectorAll(".option-btn");
       optionBtns.forEach((btn, idx) => {
         btn.disabled = true;
+        btn.classList.remove("selected-opt");
         if (idx === correctIdx) btn.classList.add("correct-opt");
-        if (idx === selectedIdx && !isCorrect) btn.classList.add("wrong-opt");
+        if (idx === chosenIdx && !isCorrect) btn.classList.add("wrong-opt");
       });
     }
 
+    // Display feedback message
     if (el.modalFeedback) {
       el.modalFeedback.classList.remove("hidden");
       if (isCorrect) {
@@ -576,18 +632,21 @@
         el.modalFeedback.textContent = "✓ Correct Answer!";
       } else {
         el.modalFeedback.className = "modal-feedback feedback-wrong";
-        el.modalFeedback.textContent = selectedIdx === -1 ? "⏰ Time Expired! Incorrect." : "✗ Incorrect Answer!";
+        el.modalFeedback.textContent = chosenIdx === -1 ? "⏰ Time Expired! Incorrect." : "✗ Incorrect Answer!";
       }
     }
 
+    // Display explanation
     if (el.modalExplanation && currentQuestion.explanation) {
       el.modalExplanation.innerHTML = `<strong>Explanation:</strong> ${formatScienceText(currentQuestion.explanation)}`;
       el.modalExplanation.classList.remove("hidden");
     }
 
-    if (el.modalCloseBtn) {
-      el.modalCloseBtn.classList.remove("hidden");
-      el.modalCloseBtn.onclick = () => {
+    // Hide Submit, show Continue button
+    if (el.modalSubmitBtn) el.modalSubmitBtn.classList.add("hidden");
+    if (el.modalContinueBtn) {
+      el.modalContinueBtn.classList.remove("hidden");
+      el.modalContinueBtn.onclick = () => {
         if (el.questionModal) el.questionModal.classList.add("hidden");
         processTileOutcome(currentTileIndex, isCorrect);
       };
@@ -604,14 +663,24 @@
       return;
     }
 
+    // Reveal Safe / Decoy / Bomb Tile
     revealedTiles[tileIdx] = true;
+
+    // If safe or decoy, stamp the proximity heat onto this tile!
+    const heat = calculateHeat(tileIdx);
+    if (heat) {
+      tileHeatReadings[tileIdx] = heat.emoji;
+    }
+
     renderBoard();
 
+    // Bomb Hit
     if (tileIdx === bombIndex) {
       handleBombHit(currentPlayer);
       return;
     }
 
+    // Decoy Hit
     if (decoyIndices.includes(tileIdx)) {
       currentPlayer.score += 2;
       alert(`⚡ DECOY BOMB DEFUSED! ${currentPlayer.name} earns +2 points! The real bomb is still hidden!`);
@@ -622,6 +691,7 @@
     updateHeatMeter(tileIdx);
     renderScoreboard();
 
+    // Check Win by clearing all safe tiles
     const unrevealedSafe = revealedTiles.filter((rev, idx) => !rev && idx !== bombIndex).length;
     if (unrevealedSafe === 0) {
       endGame("All safe tiles have been cleared! The bomb was isolated.");
@@ -683,6 +753,7 @@
     }, 2000);
   }
 
+  // --- Relocate Bomb & Wipe Sensor Readings ---
   function relocateBomb() {
     const candidates = [];
     for (let i = 0; i < gridSize; i++) {
@@ -692,6 +763,13 @@
     }
     if (candidates.length > 0) {
       bombIndex = candidates[Math.floor(Math.random() * candidates.length)];
+    }
+
+    // WIPE ALL PREVIOUS HEAT SENSOR READINGS FROM REVEALED TILES
+    tileHeatReadings.fill(null);
+
+    if (el.heatDisplay) {
+      el.heatDisplay.innerHTML = `<strong>Proximity Heat:</strong> <span style="color: #c0392b;">Bomb relocated! All previous heat readings scrambled and cleared!</span>`;
     }
   }
 
@@ -738,7 +816,12 @@
       });
     }
 
-    // Quick-select preset buttons
+    // Submit answer button inside question modal
+    if (el.modalSubmitBtn) {
+      el.modalSubmitBtn.addEventListener("click", () => submitCurrentAnswer());
+    }
+
+    // Preset quick-bank buttons
     document.querySelectorAll(".quick-bank-btn").forEach(btn => {
       btn.addEventListener("click", e => {
         const file = e.target.getAttribute("data-file");
@@ -760,7 +843,7 @@
     if (el.restartGameBtn) el.restartGameBtn.addEventListener("click", resetToSetup);
   }
 
-  // --- Safe Bootloader ---
+  // --- Bootloader ---
   function boot() {
     initElements();
     renderPlayerInputs();
