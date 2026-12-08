@@ -7,73 +7,74 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app-container">
+  <div class="app-wrapper">
 
     <!-- HEADER -->
     <header class="app-header">
-      <div class="header-content">
+      <div class="header-titles">
         <h1>💣 Find the Bomb</h1>
-        <p class="subtitle">Science &amp; Math Classroom Edition</p>
+        <p class="tagline">Science &amp; Math Classroom Edition</p>
       </div>
-      <div id="game-stats-bar" class="game-stats-bar hidden">
-        <span id="topic-badge" class="badge badge-topic">Topic</span>
-        <span id="level-badge" class="badge badge-level">Level</span>
-        <span id="q-count-badge" class="badge badge-count">0 Questions</span>
+      <div id="stats-badge-bar" class="stats-badge-bar hidden">
+        <span id="badge-topic" class="badge badge-topic">Topic</span>
+        <span id="badge-level" class="badge badge-level">Level</span>
+        <span id="badge-count" class="badge badge-count">0 Questions</span>
       </div>
     </header>
 
-    <!-- MAIN CARD -->
+    <!-- MAIN CONTAINER -->
     <main class="main-card">
 
       <!-- SCREEN 1: SETUP -->
       <section id="setup-screen" class="screen">
         <div class="setup-grid">
 
-          <!-- QUESTION BANK LOADER -->
-          <div class="setup-panel loader-panel">
-            <h2>1. Load Question Bank</h2>
-            <p class="panel-desc">Select a preset bank, enter a file path, or upload a local JSON file.</p>
+          <!-- COLUMN 1: QUESTION LOADER -->
+          <div class="setup-col loader-col">
+            <h2>1. Question Bank</h2>
+            <p class="section-desc">Select a preset bank, enter a filename, or upload a local JSON file.</p>
 
             <div class="form-group">
-              <label for="preset-select">Preset Question Banks</label>
-              <select id="preset-select" class="form-control">
+              <label for="preset-dropdown">Preset Question Banks</label>
+              <select id="preset-dropdown" class="form-control">
                 <option value="">-- Choose a Preset Bank --</option>
-                <option value="questions/s1-emath-algebra-G3-5.json">Algebra: Word Problems (G3-5)</option>
-                <option value="questions/s1-emath-algebra-G3-1.json">Algebra: Linear Equations (G3-1)</option>
-                <option value="questions/alkanes-alkenes.json">Chemistry: Alkanes &amp; Alkenes</option>
+                <option value="s1-emath-algebra-G3-5.json">Algebra: Word Problems (G3-5)</option>
+                <option value="s1-emath-algebra-G3-1.json">Algebra: Linear Equations (G3-1)</option>
+                <option value="alkanes-alkenes.json">Chemistry: Alkanes &amp; Alkenes</option>
               </select>
             </div>
 
             <div class="form-group">
-              <label for="bank-filename">Or Enter Filename / Path</label>
-              <div class="input-with-button">
-                <input type="text" id="bank-filename" class="form-control" placeholder="e.g. s1-emath-algebra-G3-5.json" value="s1-emath-algebra-G3-5.json">
-                <button type="button" id="load-bank-btn" class="btn btn-secondary">Load</button>
+              <label for="custom-filename-input">Or Enter Filename / Path</label>
+              <div class="input-btn-group">
+                <input type="text" id="custom-filename-input" class="form-control" placeholder="e.g. s1-emath-algebra-G3-5.json" value="s1-emath-algebra-G3-5.json">
+                <button type="button" id="btn-load-filename" class="btn btn-secondary">Load</button>
               </div>
             </div>
 
             <div class="form-group">
-              <label>Or Upload Local File</label>
-              <label for="bank-file-input" class="file-upload-label">
-                📂 Choose JSON File
-                <input type="file" id="bank-file-input" accept=".json,application/json">
+              <label>Or Drop / Choose Local File</label>
+              <label for="file-upload-input" class="dropzone-label" id="file-dropzone">
+                <span class="dropzone-icon">📂</span>
+                <span class="dropzone-text">Click to browse or drop JSON here</span>
+                <input type="file" id="file-upload-input" accept=".json,application/json">
               </label>
             </div>
 
             <!-- Loader Feedback Box -->
-            <div id="bank-status-box" class="status-box info">
-              Please load a question bank to activate game setup. (Min. 16 questions required).
+            <div id="loader-status" class="status-banner status-info">
+              Ready to load. Please choose or load a question bank (min. 16 questions required).
             </div>
           </div>
 
-          <!-- GAME CONFIGURATION -->
-          <div class="setup-panel config-panel">
+          <!-- COLUMN 2: GAME SETTINGS -->
+          <div class="setup-col config-col">
             <h2>2. Game Settings</h2>
 
             <!-- Teams -->
             <div class="form-group">
-              <label for="team-count-select">Number of Teams</label>
-              <select id="team-count-select" class="form-control">
+              <label for="team-select">Number of Teams</label>
+              <select id="team-select" class="form-control">
                 <option value="2">2 Teams</option>
                 <option value="3">3 Teams</option>
                 <option value="4" selected>4 Teams</option>
@@ -82,21 +83,21 @@
               </select>
             </div>
 
-            <!-- Team Name Inputs -->
+            <!-- Team Name Fields -->
             <div class="form-group">
               <label>Team Names</label>
-              <div id="team-names-container" class="team-names-grid">
+              <div id="team-inputs-grid" class="team-inputs-grid">
                 <!-- Injected via JS -->
               </div>
             </div>
 
-            <!-- Grid Size -->
+            <!-- Tile Count Slider -->
             <div class="form-group">
-              <label for="tile-count-slider">
-                Number of Tiles: <span id="tile-count-display" class="highlight-val">16</span>
+              <label for="tile-slider">
+                Number of Tiles: <span id="tile-slider-display" class="stat-highlight">16</span>
               </label>
-              <input type="range" id="tile-count-slider" min="16" max="25" value="16" class="slider" disabled>
-              <div class="slider-ticks">
+              <input type="range" id="tile-slider" min="16" max="25" value="16" class="slider" disabled>
+              <div class="slider-labels">
                 <span>16</span>
                 <span>20</span>
                 <span>25</span>
@@ -105,8 +106,8 @@
 
             <!-- Decoy Bombs -->
             <div class="form-group">
-              <label for="decoy-count-select">Decoy Bombs (+2 pts bonus, safe from real blast)</label>
-              <select id="decoy-count-select" class="form-control">
+              <label for="decoy-select">Decoy Bombs (+2 pts bonus, safe from blast)</label>
+              <select id="decoy-select" class="form-control">
                 <option value="0">0 Decoys</option>
                 <option value="1" selected>1 Decoy Bomb</option>
                 <option value="2">2 Decoy Bombs</option>
@@ -115,18 +116,18 @@
 
             <!-- Defusal Rate -->
             <div class="form-group">
-              <label for="defuse-rate-select">Real Bomb Defuse Chance (Spinner)</label>
+              <label for="defuse-rate-select">Real Bomb Defusal Chance</label>
               <select id="defuse-rate-select" class="form-control">
-                <option value="100">100% (Instant Defuse)</option>
-                <option value="75" selected>75% Success (3 in 4 Chance)</option>
-                <option value="50">50% Success (1 in 2 Chance)</option>
+                <option value="100">100% (Guaranteed Defusal)</option>
+                <option value="75" selected>75% Chance (3 in 4 Success)</option>
+                <option value="50">50% Chance (Coin Flip)</option>
               </select>
             </div>
 
-            <!-- Turn Timer -->
+            <!-- Timer -->
             <div class="form-group">
-              <label for="turn-timer-select">Turn Timer</label>
-              <select id="turn-timer-select" class="form-control">
+              <label for="timer-select">Turn Timer</label>
+              <select id="timer-select" class="form-control">
                 <option value="0">Untimed (Classroom Discussion)</option>
                 <option value="60" selected>60 Seconds</option>
                 <option value="90">90 Seconds</option>
@@ -134,7 +135,7 @@
               </select>
             </div>
 
-            <button type="button" id="start-game-btn" class="btn btn-primary btn-large btn-block" disabled>
+            <button type="button" id="btn-start-game" class="btn btn-primary btn-large btn-block" disabled>
               🚀 Start Game
             </button>
           </div>
@@ -150,96 +151,96 @@
           <!-- Team Cards injected via JS -->
         </div>
 
-        <!-- Active Turn Banner -->
-        <div class="turn-banner">
-          <div class="turn-info">
+        <!-- Active Turn Info -->
+        <div class="turn-bar">
+          <div class="turn-team">
             <span class="turn-label">Current Turn:</span>
-            <span id="current-team-name" class="current-team-highlight">Team 1</span>
+            <span id="active-team-name" class="turn-team-name">Team 1</span>
           </div>
-          <div id="timer-box" class="timer-box hidden">
-            ⏳ <span id="timer-seconds">60</span>s
+          <div id="turn-timer-display" class="turn-timer hidden">
+            ⏳ <span id="timer-count">60</span>s
           </div>
         </div>
 
-        <!-- Tile Board -->
-        <div id="board-container" class="board-container">
-          <div id="tile-grid" class="tile-grid grid-16">
+        <!-- Board Grid -->
+        <div class="grid-container">
+          <div id="board-grid" class="tile-grid grid-16">
             <!-- Tiles injected via JS -->
           </div>
         </div>
 
-        <!-- Controls / Reset -->
-        <div class="game-controls">
-          <button type="button" id="quit-game-btn" class="btn btn-outline">⬅ End Game &amp; Return to Setup</button>
+        <!-- Control Bar -->
+        <div class="board-actions">
+          <button type="button" id="btn-quit-game" class="btn btn-outline">⬅ End Game &amp; Return to Setup</button>
         </div>
       </section>
 
     </main>
 
     <!-- MODAL 1: QUESTION POPUP -->
-    <div id="question-modal" class="modal-overlay hidden">
-      <div class="modal-card">
-        <div class="modal-header">
-          <span id="modal-q-number" class="modal-tag">Question</span>
-          <span id="modal-timer-badge" class="badge badge-timer hidden">60s</span>
-        </div>
-        
-        <div id="modal-q-text" class="question-text">
-          <!-- Formatted Question Text -->
+    <div id="question-modal" class="modal-backdrop hidden">
+      <div class="modal-box">
+        <div class="modal-top">
+          <span id="modal-tile-tag" class="modal-tag">Tile #1</span>
+          <span id="modal-timer-pill" class="badge badge-timer hidden">60s</span>
         </div>
 
-        <div id="modal-options-container" class="options-container">
-          <!-- Option Buttons -->
+        <div id="modal-question-body" class="question-body">
+          <!-- Formatted Question HTML -->
         </div>
 
-        <div id="modal-explanation-box" class="explanation-box hidden">
-          <strong>Explanation:</strong>
-          <div id="modal-explanation-text"></div>
+        <div id="modal-options-list" class="options-list">
+          <!-- Option buttons injected via JS -->
         </div>
 
-        <div class="modal-footer">
-          <button type="button" id="submit-answer-btn" class="btn btn-primary" disabled>Submit Answer</button>
-          <button type="button" id="continue-turn-btn" class="btn btn-success hidden">Continue ➔</button>
+        <div id="modal-explanation-card" class="explanation-card hidden">
+          <div class="explanation-title">Explanation:</div>
+          <div id="modal-explanation-content"></div>
+        </div>
+
+        <div class="modal-bottom">
+          <button type="button" id="btn-submit-answer" class="btn btn-primary btn-large" disabled>Submit Answer</button>
+          <button type="button" id="btn-continue-turn" class="btn btn-success btn-large hidden">Continue ➔</button>
         </div>
       </div>
     </div>
 
-    <!-- MODAL 2: SPINNER / DEFUSAL OUTCOME -->
-    <div id="spinner-modal" class="modal-overlay hidden">
-      <div class="modal-card text-center">
-        <h2 id="spinner-title">💣 Bomb Encountered!</h2>
-        <p id="spinner-desc">Attempting to defuse the bomb...</p>
+    <!-- MODAL 2: DEFUSAL SPINNER -->
+    <div id="spinner-modal" class="modal-backdrop hidden">
+      <div class="modal-box text-center">
+        <h2 id="spinner-title">💣 Real Bomb Encountered!</h2>
+        <p id="spinner-subtitle">Attempting to defuse the bomb...</p>
 
-        <div class="spinner-visual-container">
-          <div id="spinner-dial" class="spinner-dial">
-            <div class="spinner-needle"></div>
-            <div class="spinner-center-hub">⚡</div>
+        <div class="spinner-dial-wrapper">
+          <div id="spinner-wheel" class="spinner-wheel">
+            <div class="spinner-pin"></div>
+            <div class="spinner-hub">⚡</div>
           </div>
         </div>
 
-        <div id="spinner-result-box" class="status-box hidden">
-          <!-- Result text -->
+        <div id="spinner-outcome-box" class="status-banner hidden">
+          <!-- Outcome text -->
         </div>
 
-        <button type="button" id="spinner-continue-btn" class="btn btn-primary btn-large hidden">
-          Proceed ➔
-        </button>
+        <div class="modal-bottom flex-center">
+          <button type="button" id="btn-spinner-proceed" class="btn btn-primary btn-large hidden">Proceed ➔</button>
+        </div>
       </div>
     </div>
 
     <!-- MODAL 3: GAME OVER -->
-    <div id="gameover-modal" class="modal-overlay hidden">
-      <div class="modal-card text-center">
-        <h1 id="gameover-title">🎉 Game Over!</h1>
-        <p id="gameover-subtitle">Final Standings</p>
+    <div id="gameover-modal" class="modal-backdrop hidden">
+      <div class="modal-box text-center">
+        <h1>🎉 Game Over!</h1>
+        <p class="section-desc">Final Team Standings</p>
 
-        <div id="gameover-rankings" class="rankings-list">
+        <div id="rankings-container" class="rankings-container">
           <!-- Injected via JS -->
         </div>
 
-        <button type="button" id="play-again-btn" class="btn btn-primary btn-large">
-          🔄 Play Again (New Game)
-        </button>
+        <div class="modal-bottom flex-center">
+          <button type="button" id="btn-play-again" class="btn btn-primary btn-large">🔄 Play Again</button>
+        </div>
       </div>
     </div>
 
