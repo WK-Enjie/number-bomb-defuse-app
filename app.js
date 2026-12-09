@@ -5,7 +5,6 @@
 (function () {
   "use strict";
 
-  // Default fallback GitHub repository (editable inside the UI or here)
   const DEFAULT_OWNER = "wk-enjie";
   const DEFAULT_REPO = "number-bomb-defuse-app";
   const QUESTIONS_DIR = "questions";
@@ -29,9 +28,10 @@
     bombIndex: -1,
     decoyIndices: [],
     revealedMap: [],
-    revealedTypes: [], // "safe" | "missed" | "decoy" | "bomb-defused" | "bomb-escaped"
-    heatStamps: [],    // { emoji, label, tier } | null
+    revealedTypes: [],   // "safe" | "decoy" | "bomb-defused" | "bomb-escaped"
+    heatStamps: [],      // { emoji, label, tier } | null (null = reset/wiped after bomb relocation)
     assignedQuestions: [],
+    reserveQuestions: [],
 
     currentTileIdx: null,
     selectedOptionIdx: null,
@@ -78,19 +78,16 @@
     const val = String(raw || "").trim();
     if (!val) return detectHostedGitHubRepo();
 
-    // https://github.com/owner/repo(/...)
     const ghMatch = val.match(/github\.com\/([^\/\s]+)\/([^\/\s#?]+)/i);
     if (ghMatch) {
       return { owner: ghMatch[1], repo: ghMatch[2].replace(/\.git$/, "") };
     }
 
-    // https://owner.github.io/repo(/...)
     const pagesMatch = val.match(/([^\/\s.]+)\.github\.io\/([^\/\s#?]+)/i);
     if (pagesMatch) {
       return { owner: pagesMatch[1], repo: pagesMatch[2] };
     }
 
-    // owner/repo
     const slashParts = val.replace(/^\/+|\/+$/g, "").split("/");
     if (slashParts.length >= 2) {
       return { owner: slashParts[0], repo: slashParts[1].replace(/\.git$/, "") };
@@ -100,7 +97,6 @@
   }
 
   function toRawGitHubUrl(urlStr) {
-    // Convert https://github.com/owner/repo/blob/branch/path -> raw.githubusercontent.com
     const blobMatch = urlStr.match(/^https?:\/\/github\.com\/([^\/]+)\/([^\/]+)\/blob\/(.+)$/i);
     if (blobMatch) {
       return "https://raw.githubusercontent.com/" + blobMatch[1] + "/" + blobMatch[2] + "/" + blobMatch[3];
@@ -111,7 +107,6 @@
   function buildCandidateUrls(rawInput) {
     const trimmed = String(rawInput || "").trim();
 
-    // If user pasted a direct URL to a JSON file
     if (/^https?:\/\//i.test(trimmed)) {
       return {
         label: trimmed.split("/").pop() || trimmed,
@@ -138,9 +133,10 @@
       urls.push("https://raw.githubusercontent.com/" + repoInfo.owner + "/" + repoInfo.repo + "/master/" + QUESTIONS_DIR + "/" + encodedPath);
     }
 
-    // Deduplicate
-    const uniqueUrls = Array.from(new Set(urls));
-    return { label: QUESTIONS_DIR + "/" + fileOnly, urls: uniqueUrls };
+    return {
+      label: QUESTIONS_DIR + "/" + fileOnly,
+      urls: Array.from(new Set(urls))
+    };
   }
 
   // ========================================================================
@@ -157,8 +153,7 @@
       });
     }
     if (rawOpts && typeof rawOpts === "object") {
-      const keys = Object.keys(rawOpts).sort();
-      return keys.map(function (k) { return String(rawOpts[k]); });
+      return Object.keys(rawOpts).sort().map(function (k) { return String(rawOpts[k]); });
     }
     return [];
   }
@@ -185,19 +180,16 @@
     if (typeof raw === "string") {
       const trimmed = raw.trim();
 
-      // Exact option match first (handles numeric answers like "2" that are option text)
       const exactIdx = options.findIndex(function (opt) {
         return String(opt).trim().toLowerCase() === trimmed.toLowerCase();
       });
       if (exactIdx !== -1) return exactIdx;
 
-      // Single letter A-F
       if (/^[A-Za-z]$/.test(trimmed)) {
         const letterIdx = trimmed.toUpperCase().charCodeAt(0) - 65;
         if (letterIdx >= 0 && letterIdx < options.length) return letterIdx;
       }
 
-      // Numeric string index
       if (/^\d+$/.test(trimmed)) {
         const parsed = parseInt(trimmed, 10);
         if (parsed >= 0 && parsed < options.length) return parsed;
@@ -250,7 +242,6 @@
     $("badge-count").textContent = questionPool.length + " Questions";
     $("stats-badge-bar").classList.remove("hidden");
 
-    // Dynamically configure board slider to match available questions
     const slider = $("tile-slider");
     const minTiles = Math.min(16, questionPool.length);
     const maxTiles = Math.min(25, questionPool.length);
@@ -274,7 +265,7 @@
   }
 
   // ========================================================================
-  // 3. GITHUB FETCHER & FOLDER SCANNER
+  // 3. GITHUB FETCHER
   // ========================================================================
 
   async function fetchQuestionBank(rawInput) {
@@ -296,7 +287,6 @@
         const res = await fetch(url, { cache: "no-store" });
         if (res.ok) {
           const text = await res.text();
-          // Skip HTML error pages returned with HTTP 200
           if (text.trim().startsWith("<")) {
             attempts.push("HTML response at " + url);
             continue;
@@ -337,58 +327,8 @@
     );
   }
 
-  async function scanQuestionsFolder() {
-    const btn = $("btn-scan-folder");
-    const repoInfo = parseRepoInput($("github-repo-input").value);
-    btn.disabled = true;
-    btn.textContent = "Scanning...";
-
-    const apiUrl = "https://api.github.com/repos/" + encodeURIComponent(repoInfo.owner) + "/" + encodeURIComponent(repoInfo.repo) + "/contents/" + QUESTIONS_DIR;
-    setStatus("⏳ Scanning <code>" + escapeHTML(repoInfo.owner + "/" + repoInfo.repo + "/" + QUESTIONS_DIR) + "</code>...", "info");
-
-    try {
-      const res = await fetch(apiUrl, { cache: "no-store" });
-      if (!res.ok) {
-        throw new Error("GitHub API returned HTTP " + res.status + " (check repo name, public visibility, or folder name '" + QUESTIONS_DIR + "').");
-      }
-      const entries = await res.json();
-      if (!Array.isArray(entries)) {
-        throw new Error("Expected a folder listing from GitHub.");
-      }
-
-      const jsonFiles = entries
-        .filter(function (item) { return item.type === "file" && /\.json$/i.test(item.name); })
-        .sort(function (a, b) { return a.name.localeCompare(b.name); });
-
-      if (jsonFiles.length === 0) {
-        throw new Error("No .json files found inside '" + QUESTIONS_DIR + "/'.");
-      }
-
-      const select = $("preset-select");
-      select.innerHTML = '<option value="">-- Select a file (' + jsonFiles.length + ' found) --</option>';
-      jsonFiles.forEach(function (file) {
-        const opt = document.createElement("option");
-        opt.value = file.name;
-        opt.textContent = file.name;
-        select.appendChild(opt);
-      });
-
-      // Pre-select the first file in the input box
-      $("custom-filename-input").value = jsonFiles[0].name;
-      setStatus(
-        "✅ Found <strong>" + jsonFiles.length + " JSON files</strong> in <code>" + escapeHTML(repoInfo.owner + "/" + repoInfo.repo + "/" + QUESTIONS_DIR) + "</code>. Pick one from the dropdown above!",
-        "success"
-      );
-    } catch (err) {
-      setStatus("❌ Folder scan failed: " + escapeHTML(err.message), "error");
-    } finally {
-      btn.disabled = false;
-      btn.textContent = "Scan Folder";
-    }
-  }
-
   // ========================================================================
-  // 4. BUILT-IN DEMO BANK (INSTANT TESTING)
+  // 4. BUILT-IN DEMO BANK
   // ========================================================================
 
   function getDemoBank() {
@@ -424,7 +364,6 @@
     if (raw == null) return "";
     let text = String(raw);
 
-    // Protect currency like $5 or $12.50 before stripping LaTeX $...$
     const currencies = [];
     text = text.replace(/\$\d+(?:\.\d{2})?(?!\w)/g, function (m) {
       currencies.push(m);
@@ -543,7 +482,10 @@
     game.revealedMap = new Array(game.tileCount).fill(false);
     game.revealedTypes = new Array(game.tileCount).fill(null);
     game.heatStamps = new Array(game.tileCount).fill(null);
-    game.assignedQuestions = shuffle(questionPool).slice(0, game.tileCount);
+
+    const shuffledPool = shuffle(questionPool);
+    game.assignedQuestions = shuffledPool.slice(0, game.tileCount);
+    game.reserveQuestions = shuffledPool.slice(game.tileCount);
 
     renderBoard();
     updateScoreboard();
@@ -551,6 +493,37 @@
 
     $("setup-screen").classList.add("hidden");
     $("game-screen").classList.remove("hidden");
+  }
+
+  function recycleQuestionForTile(tileIdx) {
+    const failedQuestion = game.assignedQuestions[tileIdx];
+
+    // 1. Pull an unused question from the reserve queue if available
+    if (game.reserveQuestions.length > 0) {
+      game.assignedQuestions[tileIdx] = game.reserveQuestions.shift();
+      game.reserveQuestions.push(failedQuestion);
+      return;
+    }
+
+    // 2. Otherwise swap with another hidden tile so this tile gets a fresh unseen question
+    const otherHidden = [];
+    for (let i = 0; i < game.tileCount; i++) {
+      if (i !== tileIdx && !game.revealedMap[i] && game.assignedQuestions[i] !== failedQuestion) {
+        otherHidden.push(i);
+      }
+    }
+    if (otherHidden.length > 0) {
+      const swapIdx = otherHidden[Math.floor(Math.random() * otherHidden.length)];
+      game.assignedQuestions[tileIdx] = game.assignedQuestions[swapIdx];
+      game.assignedQuestions[swapIdx] = failedQuestion;
+      return;
+    }
+
+    // 3. Final hidden tile left: pick any different question from the full pool
+    const alternatives = questionPool.filter(function (q) { return q !== failedQuestion; });
+    if (alternatives.length > 0) {
+      game.assignedQuestions[tileIdx] = alternatives[Math.floor(Math.random() * alternatives.length)];
+    }
   }
 
   function renderBoard() {
@@ -585,17 +558,15 @@
         } else if (type === "decoy") {
           btn.classList.add("revealed-decoy");
           btn.innerHTML = '<span class="tile-main-icon">🧨</span><span class="tile-sub-label">Decoy</span>';
-        } else if (type === "missed") {
-          btn.classList.add("revealed-missed");
-          btn.innerHTML = '<span class="tile-main-icon">❌</span><span class="tile-sub-label">Missed</span>';
         } else {
           const heat = game.heatStamps[i];
           if (heat) {
             btn.classList.add(heat.tier);
             btn.innerHTML = '<span class="tile-main-icon">' + heat.emoji + '</span><span class="tile-sub-label">' + heat.label + '</span>';
           } else {
-            btn.classList.add("revealed-safe");
-            btn.innerHTML = '<span class="tile-main-icon">✅</span><span class="tile-sub-label">Wiped</span>';
+            // Prior clue reset after bomb relocated
+            btn.classList.add("revealed-wiped");
+            btn.innerHTML = '<span class="tile-main-icon">✅</span><span class="tile-sub-label">Cleared</span>';
           }
         }
       }
@@ -675,11 +646,16 @@
     $("modal-question-body").innerHTML = formatScienceText(game.activeQuestion.question);
     $("modal-explanation-card").classList.add("hidden");
     $("modal-explanation-content").innerHTML = "";
+    $("modal-result-note").classList.add("hidden");
 
     const submitBtn = $("btn-submit-answer");
     submitBtn.disabled = true;
     submitBtn.classList.remove("hidden");
-    $("btn-continue-turn").classList.add("hidden");
+
+    const continueBtn = $("btn-continue-turn");
+    continueBtn.classList.add("hidden");
+    continueBtn.textContent = "Reveal Tile ➔";
+    continueBtn.className = "btn btn-success btn-large hidden";
 
     const list = $("modal-options-list");
     list.innerHTML = "";
@@ -711,6 +687,29 @@
     $("btn-submit-answer").disabled = false;
   }
 
+  function showAnswerFeedback(isCorrect, timedOut) {
+    const resultNote = $("modal-result-note");
+    const continueBtn = $("btn-continue-turn");
+    const tileNum = game.currentTileIdx + 1;
+
+    if (isCorrect) {
+      resultNote.className = "result-note note-correct";
+      resultNote.textContent = "✅ Correct! +1 pt — ready to reveal Tile #" + tileNum + ".";
+      continueBtn.textContent = "Reveal Tile ➔";
+      continueBtn.className = "btn btn-success btn-large";
+    } else {
+      resultNote.className = "result-note note-wrong";
+      resultNote.textContent = (timedOut ? "⏰ Time expired! " : "❌ Incorrect! ") +
+        "Tile #" + tileNum + " stays hidden and will be loaded with a new question.";
+      continueBtn.textContent = "End Turn ➔";
+      continueBtn.className = "btn btn-secondary btn-large";
+    }
+
+    $("modal-explanation-content").innerHTML = formatScienceText(game.activeQuestion.explanation);
+    $("modal-explanation-card").classList.remove("hidden");
+    $("btn-submit-answer").classList.add("hidden");
+  }
+
   function submitAnswer() {
     if (game.selectedOptionIdx === null || game.answered) return;
     clearInterval(game.activeTimerInterval);
@@ -727,16 +726,12 @@
       else if (idx === game.selectedOptionIdx && !isCorrect) btn.classList.add("incorrect");
     });
 
-    $("modal-explanation-content").innerHTML = formatScienceText(game.activeQuestion.explanation);
-    $("modal-explanation-card").classList.remove("hidden");
-
-    $("btn-submit-answer").classList.add("hidden");
-    $("btn-continue-turn").classList.remove("hidden");
-
     if (isCorrect) {
       game.scores[game.activeTeamIdx] += 1;
       updateScoreboard();
     }
+
+    showAnswerFeedback(isCorrect, false);
   }
 
   function startTurnTimer() {
@@ -781,22 +776,25 @@
       if (idx === correctIdx) btn.classList.add("correct");
     });
 
-    $("modal-explanation-content").innerHTML =
-      "<strong>⏰ Time expired!</strong><br>" + formatScienceText(game.activeQuestion.explanation);
-    $("modal-explanation-card").classList.remove("hidden");
-
-    $("btn-submit-answer").classList.add("hidden");
-    $("btn-continue-turn").classList.remove("hidden");
+    showAnswerFeedback(false, true);
   }
 
   function continueTurn() {
     $("question-modal").classList.add("hidden");
     const tileIdx = game.currentTileIdx;
+
+    // Wrong answer or timeout: keep tile unrevealed and recycle a fresh question onto it
+    if (!game.lastAnswerCorrect) {
+      recycleQuestionForTile(tileIdx);
+      advanceTurn();
+      return;
+    }
+
+    // Correct answer: reveal tile and resolve its contents
     game.revealedMap[tileIdx] = true;
 
     if (tileIdx === game.bombIndex) {
-      if (game.lastAnswerCorrect) triggerBombSpinner(tileIdx);
-      else triggerMissedBomb(tileIdx);
+      triggerBombSpinner(tileIdx);
     } else if (game.decoyIndices.indexOf(tileIdx) !== -1) {
       triggerDecoyOutcome(tileIdx);
     } else {
@@ -805,13 +803,8 @@
   }
 
   function triggerSafeOutcome(tileIdx) {
-    if (game.lastAnswerCorrect) {
-      game.revealedTypes[tileIdx] = "safe";
-      game.heatStamps[tileIdx] = calculateHeat(tileIdx);
-    } else {
-      game.revealedTypes[tileIdx] = "missed";
-      game.heatStamps[tileIdx] = null;
-    }
+    game.revealedTypes[tileIdx] = "safe";
+    game.heatStamps[tileIdx] = calculateHeat(tileIdx);
     renderBoard();
     advanceTurn();
   }
@@ -819,53 +812,17 @@
   function triggerDecoyOutcome(tileIdx) {
     game.revealedTypes[tileIdx] = "decoy";
     const teamName = escapeHTML(game.teams[game.activeTeamIdx]);
-
-    if (game.lastAnswerCorrect) {
-      game.scores[game.activeTeamIdx] += 1;
-      updateScoreboard();
-      renderBoard();
-      showNoticeModal(
-        "🧨",
-        "Decoy Bomb!",
-        "<strong>" + teamName + "</strong> answered correctly and uncovered a Decoy Bomb!<br>+1 Bonus Point awarded (<strong>+2 pts total</strong>).",
-        "warning",
-        advanceTurn
-      );
-    } else {
-      renderBoard();
-      showNoticeModal(
-        "🧨",
-        "Decoy Bomb (Missed)",
-        "<strong>" + teamName + "</strong> uncovered a Decoy Bomb, but missed the question.<br>No bonus points awarded.",
-        "info",
-        advanceTurn
-      );
-    }
-  }
-
-  function triggerMissedBomb(tileIdx) {
-    game.revealedTypes[tileIdx] = "bomb-escaped";
-    const teamName = escapeHTML(game.teams[game.activeTeamIdx]);
-    const relocated = relocateBomb();
+    game.scores[game.activeTeamIdx] += 1;
+    updateScoreboard();
     renderBoard();
 
-    if (relocated) {
-      showNoticeModal(
-        "💥",
-        "Bomb Escaped!",
-        "<strong>" + teamName + "</strong> hit the Real Bomb but missed the question.<br>The bomb relocated to a new hidden tile and <strong>all proximity heat sensors were wiped!</strong>",
-        "error",
-        advanceTurn
-      );
-    } else {
-      showNoticeModal(
-        "💥",
-        "Bomb Detonated!",
-        "<strong>" + teamName + "</strong> hit the Real Bomb on the final tile and missed the question. Mission over!",
-        "error",
-        finishGame
-      );
-    }
+    showNoticeModal(
+      "🧨",
+      "Decoy Bomb!",
+      "<strong>" + teamName + "</strong> answered correctly and uncovered a Decoy Bomb!<br>+1 Bonus Point awarded (<strong>+2 pts total</strong>).",
+      "warning",
+      advanceTurn
+    );
   }
 
   function triggerBombSpinner(tileIdx) {
@@ -886,7 +843,6 @@
     $("spinner-subtitle").textContent =
       game.teams[game.activeTeamIdx] + " answered correctly! Spinning defusal dial (" + game.defuseChance + "% chance)...";
 
-    // Decide outcome and compute matching needle angle
     const defused = (game.defuseChance >= 100) || (Math.random() * 100 < game.defuseChance);
     let landingAngle;
     if (defused) {
@@ -897,7 +853,6 @@
       landingAngle = redStart + Math.random() * (350 - redStart);
     }
 
-    // Reset needle cleanly before spinning
     needle.style.transition = "none";
     needle.style.transform = "rotate(0deg)";
     $("spinner-modal").classList.remove("hidden");
@@ -934,7 +889,7 @@
 
         outcomeBox.className = "status-banner status-error";
         outcomeBox.innerHTML = relocated
-          ? "💥 <strong>DEFUSAL FAILED!</strong><br>The bomb relocated to a new hidden tile and <strong>all proximity heat sensors were wiped!</strong>"
+          ? "💥 <strong>DEFUSAL FAILED!</strong><br>The bomb relocated to a new hidden tile and <strong>all previous heat clues have been reset!</strong>"
           : "💥 <strong>DEFUSAL FAILED!</strong><br>No hidden tiles remain for the bomb to relocate to. Mission over!";
 
         proceedBtn.onclick = function () {
@@ -954,6 +909,7 @@
         candidates.push(i);
       }
     }
+    // Reset all previous proximity heat clues so players aren't confused by stale data
     game.heatStamps.fill(null);
 
     if (candidates.length > 0) {
@@ -1008,8 +964,6 @@
     const detected = detectHostedGitHubRepo();
     $("github-repo-input").value = detected.owner + "/" + detected.repo;
 
-    $("btn-scan-folder").addEventListener("click", scanQuestionsFolder);
-
     $("btn-load-filename").addEventListener("click", function () {
       const val = $("custom-filename-input").value.trim();
       if (!val) {
@@ -1024,12 +978,6 @@
         e.preventDefault();
         $("btn-load-filename").click();
       }
-    });
-
-    $("preset-select").addEventListener("change", function () {
-      if (!this.value) return;
-      $("custom-filename-input").value = this.value;
-      fetchQuestionBank(this.value);
     });
 
     $("file-upload-input").addEventListener("change", function () {
