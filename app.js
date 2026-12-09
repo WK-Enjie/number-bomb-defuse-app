@@ -10,9 +10,31 @@
   const QUESTIONS_DIR = "questions";
   const TEAM_COLORS = ["#38bdf8", "#34d399", "#fbbf24"];
 
+  const WIRE_SPECS = [
+    { name: "Red", color: "#ef4444", glow: "rgba(239, 68, 68, 0.55)" },
+    { name: "Blue", color: "#3b82f6", glow: "rgba(59, 130, 246, 0.55)" },
+    { name: "Yellow", color: "#eab308", glow: "rgba(234, 179, 8, 0.55)" },
+    { name: "Green", color: "#22c55e", glow: "rgba(34, 197, 94, 0.55)" }
+  ];
+
   // --- APPLICATION STATE ---
   let questionPool = [];
   let bankMeta = { topic: "Science & Math", level: "Secondary" };
+  let sfxEnabled = true;
+  let audioCtx = null;
+
+  let defusalRuntime = {
+    tileIdx: null,
+    wireTimer: null,
+    pulseRaf: null,
+    pulseRunning: false,
+    pulsePos: 0,
+    pulseDir: 1,
+    pulseSpeed: 115,
+    pulseLastTs: 0,
+    zoneStart: 30,
+    zoneEnd: 70
+  };
 
   let game = {
     teams: ["Team Alpha", "Team Bravo", "Team Charlie"],
@@ -21,6 +43,7 @@
     tileCount: 16,
     decoyCount: 1,
     defuseChance: 75,
+    defuseMode: "choice", // "choice" | "wire" | "pulse"
     timerSeconds: 60,
     activeTimerInterval: null,
     timeRemaining: 0,
@@ -29,7 +52,7 @@
     decoyIndices: [],
     revealedMap: [],
     revealedTypes: [],   // "safe" | "decoy" | "bomb-defused" | "bomb-escaped"
-    heatStamps: [],      // { emoji, label, tier } | null (null = reset/wiped after bomb relocation)
+    heatStamps: [],      // { emoji, label, tier } | null
     assignedQuestions: [],
     reserveQuestions: [],
 
@@ -60,7 +83,53 @@
   }
 
   // ========================================================================
-  // 1. REPOSITORY PARSING & URL HELPERS
+  // 1. SYNTHESIZED CLASSROOM SOUND EFFECTS (NO EXTERNAL FILES NEEDED)
+  // ========================================================================
+
+  function playTone(freq, duration, type, gainVal, delay) {
+    if (!sfxEnabled) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      const now = audioCtx.currentTime + (delay || 0);
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(gainVal || 0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration);
+    } catch (_) {
+      // Ignore audio errors if blocked by browser policy
+    }
+  }
+
+  function playSfx(kind) {
+    if (kind === "snip") {
+      playTone(920, 0.06, "sawtooth", 0.1, 0);
+      playTone(420, 0.08, "triangle", 0.08, 0.05);
+    } else if (kind === "defuse") {
+      playTone(523.25, 0.14, "triangle", 0.14, 0);
+      playTone(659.25, 0.14, "triangle", 0.14, 0.12);
+      playTone(783.99, 0.28, "triangle", 0.16, 0.24);
+    } else if (kind === "blast") {
+      playTone(150, 0.22, "sawtooth", 0.18, 0);
+      playTone(90, 0.35, "sawtooth", 0.16, 0.12);
+    } else if (kind === "alarm") {
+      playTone(680, 0.1, "square", 0.07, 0);
+      playTone(520, 0.12, "square", 0.07, 0.13);
+    }
+  }
+
+  // ========================================================================
+  // 2. REPOSITORY PARSING & URL HELPERS
   // ========================================================================
 
   function detectHostedGitHubRepo() {
@@ -140,7 +209,7 @@
   }
 
   // ========================================================================
-  // 2. FLEXIBLE JSON PARSER & VALIDATOR
+  // 3. FLEXIBLE JSON PARSER & VALIDATOR
   // ========================================================================
 
   function normalizeOptions(rawOpts) {
@@ -265,7 +334,7 @@
   }
 
   // ========================================================================
-  // 3. GITHUB FETCHER
+  // 4. GITHUB FETCHER
   // ========================================================================
 
   async function fetchQuestionBank(rawInput) {
@@ -328,7 +397,7 @@
   }
 
   // ========================================================================
-  // 4. BUILT-IN DEMO BANK
+  // 5. BUILT-IN DEMO BANK
   // ========================================================================
 
   function getDemoBank() {
@@ -344,7 +413,7 @@
         { question: "Simplify $5p - 2q - 3p + 7q$.", options: ["$2p + 5q$", "$2p - 9q$", "$8p + 5q$", "$2p + 9q$"], answer: 0, explanation: "Group like terms: $(5p - 3p) + (-2q + 7q) = 2p + 5q$." },
         { question: "Solve $\\frac{x}{4} = 5$.", options: ["$1.25$", "$9$", "$20$", "$1$"], answer: 2, explanation: "Multiply both sides by $4$: $x = 5 \\times 4 = 20$." },
         { question: "Expand and simplify $2(x + 3) + 3(x - 1)$.", options: ["$5x + 2$", "$5x + 3$", "$5x + 9$", "$6x + 3$"], answer: 1, explanation: "$2x + 6 + 3x - 3 = 5x + 3$." },
-        { question: "A notebook costs $3 and a pen costs $x. What is the total cost of $2$ notebooks and $4$ pens?", options: ["$6 + 4x$", "$3 + 4x$", "$6x + 4$", "$10x$"], answer: 0, explanation: "2 notebooks cost $6 and 4 pens cost $4x, giving $6 + 4x$." },
+        { question: "A notebook costs $3 and a pen costs $x$ dollars. What is the total cost (in dollars) of $2$ notebooks and $4$ pens?", options: ["$6 + 4x$", "$3 + 4x$", "$6x + 4$", "$10x$"], answer: 0, explanation: "2 notebooks cost $6 and 4 pens cost $4x$ dollars, giving $6 + 4x$." },
         { question: "Solve $5x - 8 = 2x + 7$.", options: ["$3$", "$5$", "$-5$", "$15$"], answer: 1, explanation: "$5x - 2x = 7 + 8 \\rightarrow 3x = 15 \\rightarrow x = 5$." },
         { question: "Simplify $-3(2m - 5)$.", options: ["$-6m - 15$", "$-6m + 15$", "$6m - 15$", "$-5m + 15$"], answer: 1, explanation: "$(-3)(2m) = -6m$ and $(-3)(-5) = +15$." },
         { question: "Find the value of $x^2 + 2x$ when $x = -3$.", options: ["$-15$", "$3$", "$15$", "$-3$"], answer: 1, explanation: "$(-3)^2 + 2(-3) = 9 - 6 = 3$." },
@@ -357,7 +426,7 @@
   }
 
   // ========================================================================
-  // 5. SCIENCE & MATH TEXT FORMATTER
+  // 6. SCIENCE & MATH TEXT FORMATTER (CURRENCY-SAFE LATEX STRIPPING)
   // ========================================================================
 
   function formatScienceText(raw) {
@@ -404,7 +473,7 @@
   }
 
   // ========================================================================
-  // 6. GAME ENGINE
+  // 7. GAME ENGINE
   // ========================================================================
 
   function shuffle(arr) {
@@ -422,6 +491,18 @@
     if (tileCount <= 9) return 3;
     if (tileCount <= 16) return 4;
     return 5;
+  }
+
+  function stopDefusalAnimations() {
+    if (defusalRuntime.wireTimer) {
+      clearTimeout(defusalRuntime.wireTimer);
+      defusalRuntime.wireTimer = null;
+    }
+    if (defusalRuntime.pulseRaf) {
+      cancelAnimationFrame(defusalRuntime.pulseRaf);
+      defusalRuntime.pulseRaf = null;
+    }
+    defusalRuntime.pulseRunning = false;
   }
 
   function renderTeamInputs(countRaw) {
@@ -445,6 +526,7 @@
     if (questionPool.length < 4) return;
 
     clearInterval(game.activeTimerInterval);
+    stopDefusalAnimations();
     $("turn-timer-display").classList.add("hidden");
 
     const inputs = $("team-inputs-grid").querySelectorAll("input");
@@ -460,6 +542,8 @@
 
     const parsedDefuse = parseInt($("defuse-rate-select").value, 10);
     game.defuseChance = Number.isNaN(parsedDefuse) ? 75 : parsedDefuse;
+    game.defuseMode = $("defuse-mode-select").value || "choice";
+
     const parsedTimer = parseInt($("timer-select").value, 10);
     game.timerSeconds = Number.isNaN(parsedTimer) ? 0 : parsedTimer;
 
@@ -489,14 +573,12 @@
   function recycleQuestionForTile(tileIdx) {
     const failedQuestion = game.assignedQuestions[tileIdx];
 
-    // 1. Pull an unused question from the reserve queue if available
     if (game.reserveQuestions.length > 0) {
       game.assignedQuestions[tileIdx] = game.reserveQuestions.shift();
       game.reserveQuestions.push(failedQuestion);
       return;
     }
 
-    // 2. Otherwise swap with another hidden tile so this tile gets a fresh unseen question
     const otherHidden = [];
     for (let i = 0; i < game.tileCount; i++) {
       if (i !== tileIdx && !game.revealedMap[i] && game.assignedQuestions[i] !== failedQuestion) {
@@ -510,7 +592,6 @@
       return;
     }
 
-    // 3. Final hidden tile left: pick any different question from the full pool
     const alternatives = questionPool.filter(function (q) { return q !== failedQuestion; });
     if (alternatives.length > 0) {
       game.assignedQuestions[tileIdx] = alternatives[Math.floor(Math.random() * alternatives.length)];
@@ -555,7 +636,6 @@
             btn.classList.add(heat.tier);
             btn.innerHTML = '<span class="tile-main-icon">' + heat.emoji + '</span><span class="tile-sub-label">' + heat.label + '</span>';
           } else {
-            // Prior clue reset after bomb relocated
             btn.classList.add("revealed-wiped");
             btn.innerHTML = '<span class="tile-main-icon">✅</span><span class="tile-sub-label">Cleared</span>';
           }
@@ -623,7 +703,7 @@
   }
 
   // ========================================================================
-  // 7. QUESTION & TURN WORKFLOW
+  // 8. QUESTION & TURN WORKFLOW
   // ========================================================================
 
   function openTileQuestion(tileIdx) {
@@ -774,18 +854,16 @@
     $("question-modal").classList.add("hidden");
     const tileIdx = game.currentTileIdx;
 
-    // Wrong answer or timeout: keep tile unrevealed and recycle a fresh question onto it
     if (!game.lastAnswerCorrect) {
       recycleQuestionForTile(tileIdx);
       advanceTurn();
       return;
     }
 
-    // Correct answer: reveal tile and resolve its contents
     game.revealedMap[tileIdx] = true;
 
     if (tileIdx === game.bombIndex) {
-      triggerBombSpinner(tileIdx);
+      openBombDefusal(tileIdx);
     } else if (game.decoyIndices.indexOf(tileIdx) !== -1) {
       triggerDecoyOutcome(tileIdx);
     } else {
@@ -816,81 +894,269 @@
     );
   }
 
-  function triggerBombSpinner(tileIdx) {
-    const outcomeBox = $("spinner-outcome-box");
-    const proceedBtn = $("btn-spinner-proceed");
-    const wheel = $("spinner-wheel");
-    const needle = $("spinner-needle");
-    const teamName = escapeHTML(game.teams[game.activeTeamIdx]);
+  // ========================================================================
+  // 9. INTERACTIVE BOMB DEFUSAL (CUT THE WIRE & STOP THE PULSE)
+  // ========================================================================
 
-    const greenDeg = Math.round((game.defuseChance / 100) * 360);
-    wheel.style.background = "conic-gradient(#22c55e 0deg " + greenDeg + "deg, #ef4444 " + greenDeg + "deg 360deg)";
-    $("spinner-chance-label").textContent = game.defuseChance + "%";
+  function getWireCounts() {
+    if (game.defuseChance >= 100) return { safe: 4, trap: 0 };
+    if (game.defuseChance >= 75) return { safe: 3, trap: 1 };
+    return { safe: 2, trap: 2 };
+  }
 
-    outcomeBox.classList.add("hidden");
-    proceedBtn.classList.add("hidden");
+  function getPulseConfig() {
+    if (game.defuseChance >= 100) {
+      return { width: 100, speed: 60, label: "Full Safe Bar (Guaranteed)" };
+    }
+    if (game.defuseChance >= 75) {
+      return { width: 38, speed: 115, label: "Wide Target Zone (Medium Speed)" };
+    }
+    return { width: 22, speed: 155, label: "Narrow Target Zone (Fast Speed)" };
+  }
 
-    $("spinner-title").textContent = "💣 Real Bomb Found!";
-    $("spinner-subtitle").textContent =
-      game.teams[game.activeTeamIdx] + " answered correctly! Spinning defusal dial (" + game.defuseChance + "% chance)...";
+  function openBombDefusal(tileIdx) {
+    stopDefusalAnimations();
+    defusalRuntime.tileIdx = tileIdx;
+    playSfx("alarm");
 
-    const defused = (game.defuseChance >= 100) || (Math.random() * 100 < game.defuseChance);
-    let landingAngle;
-    if (defused) {
-      const safeMax = Math.max(12, greenDeg - 10);
-      landingAngle = 10 + Math.random() * (safeMax - 10);
+    $("defusal-choice-panel").classList.add("hidden");
+    $("defusal-wire-panel").classList.add("hidden");
+    $("defusal-pulse-panel").classList.add("hidden");
+    $("defusal-outcome-box").classList.add("hidden");
+    $("btn-defusal-proceed").classList.add("hidden");
+
+    const teamName = game.teams[game.activeTeamIdx];
+    $("defusal-title").textContent = "💣 Real Bomb Found!";
+
+    if (game.defuseMode === "wire") {
+      startCutTheWire();
+    } else if (game.defuseMode === "pulse") {
+      startStopThePulse();
     } else {
-      const redStart = Math.min(350, greenDeg + 10);
-      landingAngle = redStart + Math.random() * (350 - redStart);
+      const wc = getWireCounts();
+      const pc = getPulseConfig();
+      $("defusal-subtitle").textContent = teamName + ", choose how to disarm the bomb:";
+      $("choice-wire-desc").textContent = "Pick 1 of 4 wires (" + wc.safe + " safe, " + wc.trap + " trap).";
+      $("choice-pulse-desc").textContent = pc.label + ". Press Space or click STOP.";
+      $("defusal-choice-panel").classList.remove("hidden");
     }
 
-    needle.style.transition = "none";
-    needle.style.transform = "rotate(0deg)";
-    $("spinner-modal").classList.remove("hidden");
+    $("defusal-modal").classList.remove("hidden");
+  }
 
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () {
-        needle.style.transition = "transform 2.2s cubic-bezier(0.12, 0.85, 0.2, 1)";
-        needle.style.transform = "rotate(" + (1800 + landingAngle) + "deg)";
+  function startCutTheWire() {
+    stopDefusalAnimations();
+    $("defusal-choice-panel").classList.add("hidden");
+    $("defusal-pulse-panel").classList.add("hidden");
+    $("defusal-wire-panel").classList.remove("hidden");
+
+    const teamName = game.teams[game.activeTeamIdx];
+    const wc = getWireCounts();
+    $("defusal-subtitle").textContent = teamName + ": Huddle up and choose 1 wire to snip!";
+
+    const lcd = $("wire-lcd");
+    lcd.className = "bomb-lcd lcd-armed";
+    lcd.textContent = "ARMED — CUT 1 WIRE";
+    $("wire-odds-badge").textContent = wc.safe + " SAFE / " + wc.trap + " TRAP";
+
+    const outcomes = [];
+    for (let i = 0; i < wc.safe; i++) outcomes.push(true);
+    for (let i = 0; i < wc.trap; i++) outcomes.push(false);
+    const shuffledOutcomes = shuffle(outcomes);
+
+    const rack = $("wire-rack");
+    rack.innerHTML = "";
+
+    WIRE_SPECS.forEach(function (spec, idx) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "wire-btn";
+      btn.style.setProperty("--wire-color", spec.color);
+      btn.style.setProperty("--wire-glow", spec.glow);
+      btn.innerHTML =
+        '<span class="wire-label">' + spec.name + ' Wire</span>' +
+        '<span class="wire-cable-wrap">' +
+          '<span class="wire-terminal"></span>' +
+          '<span class="wire-cord"><span class="wire-snip-gap">⚡</span></span>' +
+          '<span class="wire-terminal"></span>' +
+        '</span>' +
+        '<span class="wire-action-tag">✂️ Cut</span>';
+
+      btn.addEventListener("click", function () {
+        handleWireCut(idx, shuffledOutcomes);
       });
+      rack.appendChild(btn);
     });
+  }
 
-    setTimeout(function () {
-      outcomeBox.classList.remove("hidden");
-      proceedBtn.classList.remove("hidden");
+  function handleWireCut(pickedIdx, outcomes) {
+    const buttons = $("wire-rack").querySelectorAll(".wire-btn");
+    buttons.forEach(function (b) { b.disabled = true; });
+
+    const pickedBtn = buttons[pickedIdx];
+    pickedBtn.classList.add("is-cut");
+    playSfx("snip");
+
+    const lcd = $("wire-lcd");
+    lcd.className = "bomb-lcd lcd-checking";
+    lcd.textContent = "SNIPPED " + WIRE_SPECS[pickedIdx].name.toUpperCase() + " — CHECKING...";
+
+    defusalRuntime.wireTimer = setTimeout(function () {
+      const defused = outcomes[pickedIdx];
+
+      buttons.forEach(function (btn, idx) {
+        const isSafe = outcomes[idx];
+        const tag = btn.querySelector(".wire-action-tag");
+        btn.classList.add(isSafe ? "reveal-safe" : "reveal-trap");
+        tag.textContent = isSafe ? "✅ SAFE" : "💥 TRAP";
+        if (idx === pickedIdx) {
+          btn.classList.add(isSafe ? "is-picked-safe" : "is-picked-trap");
+        }
+      });
 
       if (defused) {
-        game.revealedTypes[tileIdx] = "bomb-defused";
-        game.scores[game.activeTeamIdx] += 2;
-        updateScoreboard();
-
-        outcomeBox.className = "status-banner status-success";
-        outcomeBox.innerHTML =
-          "🎉 <strong>BOMB DEFUSED!</strong><br>" +
-          teamName + " earns +2 Defusal Bonus Points (<strong>+3 pts total</strong>) and completes the mission!";
-
-        proceedBtn.onclick = function () {
-          $("spinner-modal").classList.add("hidden");
-          renderBoard();
-          finishGame();
-        };
+        lcd.className = "bomb-lcd lcd-safe";
+        lcd.textContent = "DISARMED — BOMB SAFE";
       } else {
-        game.revealedTypes[tileIdx] = "bomb-escaped";
-        const relocated = relocateBomb();
-
-        outcomeBox.className = "status-banner status-error";
-        outcomeBox.innerHTML = relocated
-          ? "💥 <strong>DEFUSAL FAILED!</strong><br>The bomb relocated to a new hidden tile and <strong>all previous heat clues have been reset!</strong>"
-          : "💥 <strong>DEFUSAL FAILED!</strong><br>No hidden tiles remain for the bomb to relocate to. Mission over!";
-
-        proceedBtn.onclick = function () {
-          $("spinner-modal").classList.add("hidden");
-          renderBoard();
-          if (relocated) advanceTurn();
-          else finishGame();
-        };
+        lcd.className = "bomb-lcd lcd-armed";
+        lcd.textContent = "TRIPWIRE TRIGGERED!";
       }
-    }, 2350);
+
+      resolveBombDefusal(defused, "Cut the " + WIRE_SPECS[pickedIdx].name + " Wire");
+    }, 680);
+  }
+
+  function startStopThePulse() {
+    stopDefusalAnimations();
+    $("defusal-choice-panel").classList.add("hidden");
+    $("defusal-wire-panel").classList.add("hidden");
+    $("defusal-pulse-panel").classList.remove("hidden");
+
+    const teamName = game.teams[game.activeTeamIdx];
+    const cfg = getPulseConfig();
+    $("defusal-subtitle").textContent = teamName + ": Stop the pulse inside the green target zone!";
+
+    const lcd = $("pulse-lcd");
+    lcd.className = "bomb-lcd lcd-armed";
+    lcd.textContent = "SIGNAL ACTIVE — LOCK NOW";
+
+    // Randomize green zone placement so teams cannot memorize exact timing
+    if (cfg.width >= 100) {
+      defusalRuntime.zoneStart = 0;
+      defusalRuntime.zoneEnd = 100;
+    } else {
+      const margin = 12;
+      const maxStart = 100 - margin - cfg.width;
+      const start = margin + Math.random() * Math.max(0, maxStart - margin);
+      defusalRuntime.zoneStart = start;
+      defusalRuntime.zoneEnd = start + cfg.width;
+    }
+
+    const zoneEl = $("pulse-zone");
+    zoneEl.style.left = defusalRuntime.zoneStart + "%";
+    zoneEl.style.width = (defusalRuntime.zoneEnd - defusalRuntime.zoneStart) + "%";
+
+    const cursorEl = $("pulse-cursor");
+    cursorEl.className = "pulse-cursor";
+
+    defusalRuntime.pulsePos = Math.random() < 0.5 ? 2 : 98;
+    defusalRuntime.pulseDir = defusalRuntime.pulsePos < 50 ? 1 : -1;
+    defusalRuntime.pulseSpeed = cfg.speed;
+    defusalRuntime.pulseLastTs = 0;
+    defusalRuntime.pulseRunning = true;
+
+    const stopBtn = $("btn-stop-pulse");
+    stopBtn.disabled = false;
+    stopBtn.classList.remove("hidden");
+    cursorEl.style.left = defusalRuntime.pulsePos + "%";
+
+    function step(ts) {
+      if (!defusalRuntime.pulseRunning) return;
+      if (!defusalRuntime.pulseLastTs) defusalRuntime.pulseLastTs = ts;
+      const dt = Math.min(0.05, (ts - defusalRuntime.pulseLastTs) / 1000);
+      defusalRuntime.pulseLastTs = ts;
+
+      defusalRuntime.pulsePos += defusalRuntime.pulseDir * defusalRuntime.pulseSpeed * dt;
+      if (defusalRuntime.pulsePos >= 99) {
+        defusalRuntime.pulsePos = 99;
+        defusalRuntime.pulseDir = -1;
+      } else if (defusalRuntime.pulsePos <= 1) {
+        defusalRuntime.pulsePos = 1;
+        defusalRuntime.pulseDir = 1;
+      }
+
+      cursorEl.style.left = defusalRuntime.pulsePos + "%";
+      defusalRuntime.pulseRaf = requestAnimationFrame(step);
+    }
+
+    defusalRuntime.pulseRaf = requestAnimationFrame(step);
+  }
+
+  function stopPulseAttempt() {
+    if (!defusalRuntime.pulseRunning) return;
+    stopDefusalAnimations();
+    $("btn-stop-pulse").disabled = true;
+
+    const pos = defusalRuntime.pulsePos;
+    const defused = (pos >= defusalRuntime.zoneStart && pos <= defusalRuntime.zoneEnd);
+    const cursorEl = $("pulse-cursor");
+    const lcd = $("pulse-lcd");
+
+    if (defused) {
+      cursorEl.classList.add("hit");
+      lcd.className = "bomb-lcd lcd-safe";
+      lcd.textContent = "TARGET LOCKED — DEFUSED!";
+    } else {
+      cursorEl.classList.add("miss");
+      lcd.className = "bomb-lcd lcd-armed";
+      lcd.textContent = "MISSED ZONE — OVERLOAD!";
+    }
+
+    resolveBombDefusal(defused, defused ? "Locked inside the green zone" : "Missed the green zone");
+  }
+
+  function resolveBombDefusal(defused, detailNote) {
+    const tileIdx = defusalRuntime.tileIdx;
+    const outcomeBox = $("defusal-outcome-box");
+    const proceedBtn = $("btn-defusal-proceed");
+    const teamName = escapeHTML(game.teams[game.activeTeamIdx]);
+
+    outcomeBox.classList.remove("hidden");
+    proceedBtn.classList.remove("hidden");
+
+    if (defused) {
+      playSfx("defuse");
+      game.revealedTypes[tileIdx] = "bomb-defused";
+      game.scores[game.activeTeamIdx] += 2;
+      updateScoreboard();
+
+      outcomeBox.className = "status-banner status-success";
+      outcomeBox.innerHTML =
+        "🎉 <strong>BOMB DEFUSED!</strong> (" + escapeHTML(detailNote) + ")<br>" +
+        teamName + " earns +2 Defusal Bonus Points (<strong>+3 pts total</strong>) and completes the mission!";
+
+      proceedBtn.onclick = function () {
+        $("defusal-modal").classList.add("hidden");
+        renderBoard();
+        finishGame();
+      };
+    } else {
+      playSfx("blast");
+      game.revealedTypes[tileIdx] = "bomb-escaped";
+      const relocated = relocateBomb();
+
+      outcomeBox.className = "status-banner status-error";
+      outcomeBox.innerHTML = relocated
+        ? "💥 <strong>DEFUSAL FAILED!</strong> (" + escapeHTML(detailNote) + ")<br>The bomb relocated to a new hidden tile and <strong>all previous heat clues have been reset!</strong>"
+        : "💥 <strong>DEFUSAL FAILED!</strong> (" + escapeHTML(detailNote) + ")<br>No hidden tiles remain for the bomb to relocate to. Mission over!";
+
+      proceedBtn.onclick = function () {
+        $("defusal-modal").classList.add("hidden");
+        renderBoard();
+        if (relocated) advanceTurn();
+        else finishGame();
+      };
+    }
   }
 
   function relocateBomb() {
@@ -900,7 +1166,6 @@
         candidates.push(i);
       }
     }
-    // Reset all previous proximity heat clues so players aren't confused by stale data
     game.heatStamps.fill(null);
 
     if (candidates.length > 0) {
@@ -923,6 +1188,7 @@
 
   function finishGame() {
     clearInterval(game.activeTimerInterval);
+    stopDefusalAnimations();
     const container = $("rankings-container");
     container.innerHTML = "";
 
@@ -948,12 +1214,17 @@
   }
 
   // ========================================================================
-  // 8. INITIALIZATION & EVENT WIRING
+  // 10. INITIALIZATION & EVENT WIRING
   // ========================================================================
 
   function init() {
     const detected = detectHostedGitHubRepo();
     $("github-repo-input").value = detected.owner + "/" + detected.repo;
+
+    $("btn-toggle-sfx").addEventListener("click", function () {
+      sfxEnabled = !sfxEnabled;
+      this.textContent = sfxEnabled ? "🔊 SFX: On" : "🔇 SFX: Off";
+    });
 
     $("btn-load-filename").addEventListener("click", function () {
       const val = $("custom-filename-input").value.trim();
@@ -1019,9 +1290,22 @@
     $("btn-submit-answer").addEventListener("click", submitAnswer);
     $("btn-continue-turn").addEventListener("click", continueTurn);
 
+    $("btn-choose-wire").addEventListener("click", startCutTheWire);
+    $("btn-choose-pulse").addEventListener("click", startStopThePulse);
+    $("btn-stop-pulse").addEventListener("click", stopPulseAttempt);
+
+    document.addEventListener("keydown", function (e) {
+      if (e.code === "Space" && defusalRuntime.pulseRunning) {
+        e.preventDefault();
+        stopPulseAttempt();
+      }
+    });
+
     $("btn-quit-game").addEventListener("click", function () {
       if (confirm("End current mission and return to setup?")) {
         clearInterval(game.activeTimerInterval);
+        stopDefusalAnimations();
+        $("defusal-modal").classList.add("hidden");
         $("game-screen").classList.add("hidden");
         $("setup-screen").classList.remove("hidden");
       }
@@ -1029,6 +1313,7 @@
 
     $("btn-play-again").addEventListener("click", function () {
       clearInterval(game.activeTimerInterval);
+      stopDefusalAnimations();
       $("gameover-modal").classList.add("hidden");
       $("game-screen").classList.add("hidden");
       $("setup-screen").classList.remove("hidden");

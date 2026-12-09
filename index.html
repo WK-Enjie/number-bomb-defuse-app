@@ -19,10 +19,15 @@
         </div>
       </div>
 
-      <div id="stats-badge-bar" class="stats-badge-bar hidden">
-        <span id="badge-topic" class="badge badge-topic">Topic</span>
-        <span id="badge-level" class="badge badge-level">Level</span>
-        <span id="badge-count" class="badge badge-count">0 Questions</span>
+      <div class="header-right">
+        <div id="stats-badge-bar" class="stats-badge-bar hidden">
+          <span id="badge-topic" class="badge badge-topic">Topic</span>
+          <span id="badge-level" class="badge badge-level">Level</span>
+          <span id="badge-count" class="badge badge-count">0 Questions</span>
+        </div>
+        <button type="button" id="btn-toggle-sfx" class="btn btn-outline-light btn-small" title="Toggle Sound Effects">
+          🔊 SFX: On
+        </button>
       </div>
     </header>
 
@@ -137,13 +142,22 @@
               </div>
 
               <div class="form-group">
-                <label for="defuse-rate-select">Defusal Odds</label>
+                <label for="defuse-rate-select">Defusal Difficulty</label>
                 <select id="defuse-rate-select" class="form-control">
-                  <option value="100">100% (Instant)</option>
-                  <option value="75" selected>75% (3 in 4)</option>
-                  <option value="50">50% (1 in 2)</option>
+                  <option value="100">100% (Safe / Instant)</option>
+                  <option value="75" selected>75% (3 Safe Wires / Wide Zone)</option>
+                  <option value="50">50% (2 Safe Wires / Narrow Zone)</option>
                 </select>
               </div>
+            </div>
+
+            <div class="form-group">
+              <label for="defuse-mode-select">Bomb Defusal Minigame</label>
+              <select id="defuse-mode-select" class="form-control">
+                <option value="choice" selected>Team's Choice (Cut the Wire or Stop the Pulse)</option>
+                <option value="wire">✂️ Cut the Wire Only</option>
+                <option value="pulse">⚡ Stop the Pulse Only</option>
+              </select>
             </div>
 
             <div class="legend-box">
@@ -151,8 +165,8 @@
               <div class="legend-items">
                 <span><strong>✅ Safe Tile:</strong> +1 pt + Proximity Heat Clue</span>
                 <span><strong>🧨 Decoy:</strong> +2 pts total on correct answer</span>
-                <span><strong>💣 Real Bomb:</strong> Spin to defuse (+3 pts total). If defusal fails, the bomb relocates &amp; all previous clues reset.</span>
-                <span><strong>🔁 Wrong / Timeout:</strong> 0 pts. Tile stays hidden and gets a new recycled question.</span>
+                <span><strong>💣 Real Bomb:</strong> Play Wire Cut or Pulse Stop to defuse (+3 pts total). If failed, bomb relocates &amp; all clues reset.</span>
+                <span><strong>🔁 Wrong / Timeout:</strong> 0 pts. Tile stays hidden and recycles a fresh question.</span>
               </div>
             </div>
 
@@ -239,31 +253,70 @@
       </div>
     </div>
 
-    <!-- MODAL 2: DEFUSAL SPINNER -->
-    <div id="spinner-modal" class="modal-backdrop hidden">
+    <!-- MODAL 2: INTERACTIVE BOMB DEFUSAL (WIRE CUT + PULSE STOP) -->
+    <div id="defusal-modal" class="modal-backdrop hidden">
       <div class="modal-box modal-dark text-center">
-        <h2 id="spinner-title">💣 Real Bomb Found!</h2>
-        <p id="spinner-subtitle" class="modal-subtitle">Spinning defusal dial...</p>
+        <div class="defusal-header">
+          <span class="alarm-pill">⚠️ LIVE BOMB DETECTED</span>
+          <h2 id="defusal-title">Real Bomb Found!</h2>
+          <p id="defusal-subtitle" class="modal-subtitle">Choose your defusal protocol.</p>
+        </div>
 
-        <div class="spinner-dial-wrapper">
-          <div class="spinner-bezel">
-            <div id="spinner-wheel" class="spinner-wheel"></div>
-            <div id="spinner-needle" class="spinner-needle">
-              <div class="needle-tip"></div>
+        <!-- STEP A: TEAM CHOICE PANEL -->
+        <div id="defusal-choice-panel" class="choice-panel hidden">
+          <button type="button" id="btn-choose-wire" class="mode-card">
+            <span class="mode-icon">✂️</span>
+            <span class="mode-name">Cut the Wire</span>
+            <span id="choice-wire-desc" class="mode-desc">Pick 1 of 4 colored wires (3 safe, 1 tripwire).</span>
+          </button>
+          <button type="button" id="btn-choose-pulse" class="mode-card">
+            <span class="mode-icon">⚡</span>
+            <span class="mode-name">Stop the Pulse</span>
+            <span id="choice-pulse-desc" class="mode-desc">Hit STOP or Spacebar inside the green zone.</span>
+          </button>
+        </div>
+
+        <!-- STEP B1: CUT THE WIRE PANEL -->
+        <div id="defusal-wire-panel" class="bomb-panel hidden">
+          <div class="bomb-chassis">
+            <div class="bomb-lcd-row">
+              <div id="wire-lcd" class="bomb-lcd lcd-armed">ARMED — CUT 1 WIRE</div>
+              <span id="wire-odds-badge" class="lcd-badge">3 SAFE / 1 TRAP</span>
             </div>
-            <div class="spinner-hub">⚡</div>
+            <div id="wire-rack" class="wire-rack"></div>
           </div>
         </div>
 
-        <div class="spinner-key">
-          <span class="key-green">■ Defuse (<span id="spinner-chance-label">75%</span>)</span>
-          <span class="key-red">■ Escape</span>
+        <!-- STEP B2: STOP THE PULSE PANEL -->
+        <div id="defusal-pulse-panel" class="bomb-panel hidden">
+          <div class="bomb-chassis">
+            <div class="bomb-lcd-row">
+              <div id="pulse-lcd" class="bomb-lcd lcd-armed">LOCK INSIDE GREEN ZONE</div>
+              <span id="pulse-hint-badge" class="lcd-badge">PRESS SPACE OR CLICK</span>
+            </div>
+
+            <div class="pulse-stage">
+              <div id="pulse-track" class="pulse-track">
+                <div id="pulse-zone" class="pulse-zone"></div>
+                <div id="pulse-cursor" class="pulse-cursor"></div>
+              </div>
+              <div class="pulse-scale">
+                <span>DANGER</span>
+                <span class="scale-green">DEFUSE TARGET</span>
+                <span>DANGER</span>
+              </div>
+            </div>
+
+            <button type="button" id="btn-stop-pulse" class="btn btn-danger-action btn-large btn-block">
+              ⚡ LOCK &amp; DEFUSE (SPACEBAR)
+            </button>
+          </div>
         </div>
 
-        <div id="spinner-outcome-box" class="status-banner hidden"></div>
+        <div id="defusal-outcome-box" class="status-banner hidden"></div>
 
         <div class="modal-bottom flex-center">
-          <button type="button" id="btn-spinner-proceed" class="btn btn-primary btn-large hidden">
+          <button type="button" id="btn-defusal-proceed" class="btn btn-primary btn-large hidden">
             Proceed ➔
           </button>
         </div>
