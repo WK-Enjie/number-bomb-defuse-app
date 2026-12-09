@@ -1,0 +1,149 @@
+{
+  "topic": "Science: Human Circulatory System (Application & Thinking)",
+  "level": "Primary 5 Science",
+  "questions": [
+    {
+      "question": "Why is the heart often described as a muscular pump?",
+      "options": [
+        "Because it produces oxygen for the body",
+        "Because it digests the food we eat",
+        "Because it contracts and relaxes to pump blood around the body",
+        "Because it filters waste from the blood"
+      ],
+      "correctIndex": 2,
+      "explanation": "The heart is made of strong muscle that repeatedly contracts and relaxes to push blood through the blood vessels."
+    },
+    {
+      "question": "Why do blood vessels branch out into smaller and smaller tubes as they travel through the body?",
+      "options": [
+        "To store extra blood for later use",
+        "To make the blood flow slower",
+        "To prevent the heart from working too hard",
+        "To reach every single cell in the body to deliver materials"
+      ],
+      "correctIndex": 3,
+      "explanation": "Branching into tiny vessels ensures that blood can reach every part of the body to deliver oxygen and digested food to all cells."
+    },
+    {
+      "question": "Why does your heart rate increase when you exercise?",
+      "options": [
+        "To pump blood faster to transport oxygen and digested food to muscles",
+        "To make your body temperature drop quickly",
+        "To stop the lungs from working too hard",
+        "To decrease the amount of blood in your body"
+      ],
+      "correctIndex": 0,
+      "explanation": "During exercise, muscles need more energy. The heart rate increases to pump blood faster to transport more oxygen and digested food to the working muscles."
+    },
+    {
+      "question": "How does the circulatory system help ensure that carbon dioxide and waste material are removed from the body?",
+      "options": [
+        "It turns waste material into digested food",
+        "It stores waste material in the bones",
+        "Blood carries waste material from cells to the lungs and other organs to be removed",
+        "It pumps waste material back into the muscles"
+      ],
+      "correctIndex": 2,
+      "explanation": "The blood picks up carbon dioxide and other waste material from cells and transports them to the lungs and other organs so they can be removed."
+    },
+    {
+      "question": "If a person loses a large amount of blood from a severe cut, why might they feel dizzy and tired?",
+      "options": [
+        "Because less blood means less oxygen and digested food is transported to the brain and muscles",
+        "Because their stomach stops digesting food",
+        "Because their heart starts pumping too fast forever",
+        "Because their air sacs fill with water"
+      ],
+      "correctIndex": 0,
+      "explanation": "Blood carries essential oxygen and digested food. Losing a lot of blood means the brain and muscles do not get enough of these materials, causing dizziness and tiredness."
+    },
+    {
+      "question": "After eating a large meal, why does blood flow increase to the digestive organs?",
+      "options": [
+        "To cool down the stomach",
+        "To produce more carbon dioxide",
+        "To make the heart beat slower",
+        "To carry away the absorbed digested food to the rest of the body"
+      ],
+      "correctIndex": 3,
+      "explanation": "The blood vessels around the digestive organs widen to carry away the newly absorbed digested food and transport it to cells all over the body."
+    },
+    {
+      "question": "Why is regular exercise good for the heart?",
+      "options": [
+        "It makes the heart muscle stronger so it can pump blood more efficiently",
+        "It makes the heart smaller so it takes up less space",
+        "It stops the heart from beating when resting",
+        "It turns the heart into a bone"
+      ],
+      "correctIndex": 0,
+      "explanation": "Like other muscles, the heart gets stronger with exercise, allowing it to pump blood more effectively and efficiently."
+    },
+    {
+      "question": "Where can you feel your pulse, and what does it represent?",
+      "options": [
+        "On the skin; it represents breathing rate",
+        "On blood vessels near the skin; it represents the heart beating",
+        "On the bones; it represents muscle growth",
+        "In the stomach; it represents digestion"
+      ],
+      "correctIndex": 1,
+      "explanation": "You can feel your pulse where blood vessels are close to the skin (like the wrist or neck). Each beat you feel is the heart pumping blood."
+    },
+    {
+      "question": "Compare the blood in vessels going to the lungs versus the blood leaving the lungs. What is the main difference?",
+      "options": [
+        "Blood going to the lungs has more oxygen; blood leaving has more carbon dioxide",
+        "Blood going to the lungs has more digested food; blood leaving has none",
+        "Blood going to the lungs has more carbon dioxide; blood leaving has more oxygen",
+        "There is no difference at all"
+      ],
+      "correctIndex": 2,
+      "explanation": "Blood goes to the lungs to drop off carbon dioxide and pick up fresh oxygen. Therefore, blood leaving the lungs is rich in oxygen."
+    },
+    {
+      "question": "Why must blood go to the lungs before it is pumped to the rest of the body?",
+      "options": [
+        "To cool the blood down",
+        "To pick up oxygen and remove carbon dioxide before delivering it to cells",
+        "To add more water to the blood",
+        "To turn the blood into digested food"
+      ],
+      "correctIndex": 1,
+      "explanation": "The lungs are the site of gas exchange. Blood must go there first to get fresh oxygen and remove carbon dioxide before it can supply the body's cells."
+    },
+    {
+      "question": "If the heart suddenly stops pumping, what happens to the transport of materials in the body?",
+      "options": [
+        "It speeds up",
+        "It continues normally using the lungs",
+        "It reverses direction",
+        "It stops immediately, and cells will not get the materials they need to survive"
+      ],
+      "correctIndex": 3,
+      "explanation": "The heart is the pump for the entire circulatory system. If it stops, blood stops flowing, and oxygen and digested food can no longer reach the cells."
+    },
+    {
+      "question": "A small cut on your finger stops bleeding after a few minutes. What is the blood doing?",
+      "options": [
+        "Turning into digested food",
+        "Evaporating into the air",
+        "Clotting to prevent loss of blood and entry of germs",
+        "Changing into oxygen"
+      ],
+      "correctIndex": 2,
+      "explanation": "Blood has the ability to clot (thicken and seal) at the site of a cut to prevent excessive blood loss and protect the body from germs."
+    },
+    {
+      "question": "Which statement best describes the relationship between the respiratory and circulatory systems?",
+      "options": [
+        "They work completely independently of each other",
+        "The respiratory system gets oxygen, and the circulatory system transports it via blood",
+        "The circulatory system makes oxygen, and the respiratory system pumps it",
+        "They only work together when a person is sleeping"
+      ],
+      "correctIndex": 1,
+      "explanation": "The two systems are partners: the respiratory system brings oxygen into the air sacs, and the circulatory system picks it up in the blood to transport it to the body."
+    }
+  ]
+}

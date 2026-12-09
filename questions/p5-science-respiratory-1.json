@@ -1,0 +1,149 @@
+{
+  "topic": "Science: Human Respiratory System (Application & Thinking)",
+  "level": "Primary 5 Science",
+  "questions": [
+    {
+      "question": "Why are the air sacs in our lungs shaped like a bunch of grapes instead of one large balloon?",
+      "options": [
+        "To make the lungs lighter",
+        "To increase the exposed surface area for faster gas exchange",
+        "To store more oxygen for when we hold our breath",
+        "To protect the windpipe from dust"
+      ],
+      "correctIndex": 1,
+      "explanation": "Having many tiny air sacs creates a very large exposed surface area, allowing oxygen and carbon dioxide to be exchanged much faster and more efficiently."
+    },
+    {
+      "question": "Why is it better for our health to inhale through the nose rather than the mouth?",
+      "options": [
+        "The nose can produce oxygen",
+        "The nose filters, warms, and moistens the air before it reaches the lungs",
+        "The nose pushes air into the lungs faster than the mouth",
+        "The mouth cannot exhale carbon dioxide"
+      ],
+      "correctIndex": 1,
+      "explanation": "The nose has tiny hairs and mucus to trap dust and germs, and it warms and moistens the air, protecting the delicate lungs."
+    },
+    {
+      "question": "If a person accidentally inhales a small piece of food, why is it dangerous?",
+      "options": [
+        "It will be digested in the lungs",
+        "It can block the windpipe, stopping air from reaching the air sacs",
+        "It will turn into carbon dioxide immediately",
+        "It will make the heart beat too slowly"
+      ],
+      "correctIndex": 1,
+      "explanation": "The windpipe is the tube for air. If food blocks it, air cannot reach the lungs and air sacs, which can be life-threatening."
+    },
+    {
+      "question": "When you blow air from your lungs into a test tube of clear limewater, the limewater turns cloudy. What does this prove?",
+      "options": [
+        "Exhaled air contains more oxygen than inhaled air",
+        "Exhaled air contains more water vapour than inhaled air",
+        "Exhaled air contains more carbon dioxide than inhaled air",
+        "Exhaled air contains no nitrogen"
+      ],
+      "correctIndex": 2,
+      "explanation": "Limewater turns cloudy in the presence of carbon dioxide, proving that we exhale more carbon dioxide than we inhale."
+    },
+    {
+      "question": "During a 100-metre sprint, a student's breathing rate increases rapidly. What is the main purpose of this?",
+      "options": [
+        "To cool down the air sacs",
+        "To inhale more oxygen and exhale more carbon dioxide",
+        "To push digested food into the stomach",
+        "To stop the heart from beating too fast"
+      ],
+      "correctIndex": 1,
+      "explanation": "The muscles need more energy during a sprint, so the body breathes faster to inhale more oxygen and exhale the extra carbon dioxide produced."
+    },
+    {
+      "question": "Why do the walls of the air sacs need to be very thin and surrounded by tiny blood vessels?",
+      "options": [
+        "To make the lungs strong and rigid",
+        "To allow gases to pass through easily between the air and the blood",
+        "To prevent oxygen from entering the blood",
+        "To store large amounts of water"
+      ],
+      "correctIndex": 1,
+      "explanation": "Thin walls and close contact with blood vessels allow oxygen and carbon dioxide to pass through quickly and easily."
+    },
+    {
+      "question": "If a person's air sacs were coated with a thick layer of sticky oil, what would be the immediate effect?",
+      "options": [
+        "The heart would stop beating",
+        "Gas exchange would slow down because oxygen cannot pass through the thick layer easily",
+        "The person would produce more digested food",
+        "The windpipe would expand"
+      ],
+      "correctIndex": 1,
+      "explanation": "A thick coating would block the thin walls of the air sacs, making it very difficult for oxygen and carbon dioxide to pass through."
+    },
+    {
+      "question": "In a model of the lungs, pulling down the rubber sheet at the bottom causes the balloons inside to expand. What action does this represent?",
+      "options": [
+        "Exhale",
+        "Digestion",
+        "Inhale",
+        "Circulation"
+      ],
+      "correctIndex": 2,
+      "explanation": "Pulling the sheet down increases the space inside, causing air to rush in and expand the balloons, which represents the action to inhale."
+    },
+    {
+      "question": "At very high mountains, the air has less oxygen. How does a person's respiratory system initially respond to this?",
+      "options": [
+        "Breathing rate decreases to save energy",
+        "Breathing rate increases to try and get enough oxygen",
+        "The air sacs stop working",
+        "The windpipe becomes narrower"
+      ],
+      "correctIndex": 1,
+      "explanation": "The body detects the lack of oxygen and increases the breathing rate to try and inhale as much oxygen as possible from the thin air."
+    },
+    {
+      "question": "What happens to the volume of the chest cavity when a person exhales?",
+      "options": [
+        "It decreases",
+        "It increases",
+        "It stays exactly the same",
+        "It becomes zero"
+      ],
+      "correctIndex": 0,
+      "explanation": "When we exhale, the chest cavity decreases in volume, pushing air out of the lungs."
+    },
+    {
+      "question": "Why do smokers often get out of breath easily when climbing stairs?",
+      "options": [
+        "Their heart stops pumping blood",
+        "The exposed surface area of their air sacs is reduced by tar, making gas exchange less efficient",
+        "Their windpipe produces too much oxygen",
+        "They cannot exhale nitrogen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Smoking damages the air sacs and reduces their exposed surface area, so less oxygen can enter the blood, causing breathlessness."
+    },
+    {
+      "question": "If a person holds their breath for a long time, what builds up in their blood and triggers the strong urge to breathe?",
+      "options": [
+        "Oxygen",
+        "Digested food",
+        "Carbon dioxide",
+        "Water"
+      ],
+      "correctIndex": 2,
+      "explanation": "When holding breath, the body continues to produce carbon dioxide. The build-up of this waste gas in the blood triggers the brain to force the person to exhale and inhale."
+    },
+    {
+      "question": "Which of the following best describes the pathway of carbon dioxide leaving the body?",
+      "options": [
+        "Blood vessels → Air sacs → Windpipe → Nose → Exhale",
+        "Nose → Windpipe → Air sacs → Blood vessels",
+        "Heart → Windpipe → Nose → Inhale",
+        "Stomach → Windpipe → Air sacs → Exhale"
+      ],
+      "correctIndex": 0,
+      "explanation": "Carbon dioxide moves from the blood vessels into the air sacs, travels up the windpipe, out through the nose or mouth, and is exhaled."
+    }
+  ]
+}

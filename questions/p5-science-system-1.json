@@ -1,0 +1,292 @@
+{
+  "topic": "Science: Human Respiratory and Circulatory Systems",
+  "level": "Primary 5 Science",
+  "questions": [
+    {
+      "question": "What is the main function of the respiratory system?",
+      "options": [
+        "To pump blood around the body",
+        "To take in oxygen and remove carbon dioxide",
+        "To break down food into digested food",
+        "To protect the body from germs"
+      ],
+      "correctIndex": 1,
+      "explanation": "The respiratory system's main job is to bring oxygen into the body when we inhale and remove carbon dioxide when we exhale."
+    },
+    {
+      "question": "What is the main function of the circulatory system?",
+      "options": [
+        "To filter dust from the air we breathe",
+        "To pump blood to transport oxygen, digested food, and waste material",
+        "To produce energy for the muscles",
+        "To control the breathing rate"
+      ],
+      "correctIndex": 1,
+      "explanation": "The circulatory system uses the heart and blood vessels to pump blood, which carries oxygen, digested food, and waste material around the body."
+    },
+    {
+      "question": "Why does your heart rate increase when you exercise?",
+      "options": [
+        "To pump blood faster to transport oxygen and digested food to muscles",
+        "To make your body temperature drop quickly",
+        "To stop the lungs from working too hard",
+        "To decrease the amount of blood in your body"
+      ],
+      "correctIndex": 0,
+      "explanation": "During exercise, muscles need more energy. The heart rate increases to pump blood faster to transport more oxygen and digested food to the working muscles."
+    },
+    {
+      "question": "What is the correct pathway of air when we inhale?",
+      "options": [
+        "Nose → Windpipe → Lungs → Air sacs",
+        "Nose → Lungs → Windpipe → Air sacs",
+        "Windpipe → Nose → Air sacs → Lungs",
+        "Air sacs → Windpipe → Nose → Lungs"
+      ],
+      "correctIndex": 0,
+      "explanation": "When we inhale, air enters the nose, travels down the windpipe, into the lungs, and finally reaches the tiny air sacs."
+    },
+    {
+      "question": "What is the function of the nose in the respiratory system?",
+      "options": [
+        "To produce oxygen for the body",
+        "To filter, warm, and moisten the air",
+        "To pump air into the blood vessels",
+        "To absorb carbon dioxide from the air"
+      ],
+      "correctIndex": 1,
+      "explanation": "The nose has tiny hairs and mucus to filter dust, and it warms and moistens the air before it reaches the lungs."
+    },
+    {
+      "question": "What is the windpipe?",
+      "options": [
+        "The tube that carries air to and from the lungs",
+        "The muscle that pumps blood",
+        "The tiny sacs inside the lungs",
+        "The organ that digests food"
+      ],
+      "correctIndex": 0,
+      "explanation": "The windpipe is the tube that connects the nose to the lungs, allowing air to pass through."
+    },
+    {
+      "question": "What is the main function of the air sacs in the lungs?",
+      "options": [
+        "To store extra air for later use",
+        "To warm the air we breathe in",
+        "To allow the exchange of oxygen and carbon dioxide",
+        "To pump blood to the rest of the body"
+      ],
+      "correctIndex": 2,
+      "explanation": "The air sacs are where oxygen from the air enters the blood, and carbon dioxide from the blood leaves the body."
+    },
+    {
+      "question": "Why do air sacs have a large exposed surface area?",
+      "options": [
+        "To make the lungs heavier",
+        "To store more carbon dioxide",
+        "To allow faster exchange of gases",
+        "To protect the heart from damage"
+      ],
+      "correctIndex": 2,
+      "explanation": "A large exposed surface area allows oxygen and carbon dioxide to be exchanged more quickly and efficiently between the air and the blood."
+    },
+    {
+      "question": "Why do air sacs have very thin walls?",
+      "options": [
+        "To make them strong and rigid",
+        "To allow gases to pass through easily",
+        "To prevent oxygen from entering the blood",
+        "To store large amounts of water"
+      ],
+      "correctIndex": 1,
+      "explanation": "Thin walls allow oxygen and carbon dioxide to pass through quickly and easily between the air sacs and the blood vessels."
+    },
+    {
+      "question": "What happens to your chest when you inhale?",
+      "options": [
+        "It moves downwards and inwards",
+        "It stays exactly the same size",
+        "It deflates like a balloon",
+        "It expands and moves upwards and outwards"
+      ],
+      "correctIndex": 3,
+      "explanation": "When you inhale, your chest expands and moves upwards and outwards to create space for air to enter the lungs."
+    },
+    {
+      "question": "What does the term 'exhale' mean?",
+      "options": [
+        "Taking in fresh air",
+        "Pumping blood faster",
+        "Absorbing oxygen into the blood",
+        "Breathing air out of the lungs"
+      ],
+      "correctIndex": 3,
+      "explanation": "To exhale means to breathe out, pushing air rich in carbon dioxide out of the lungs."
+    },
+    {
+      "question": "Which gas is mainly given out of the body when we exhale?",
+      "options": [
+        "Oxygen",
+        "Carbon dioxide",
+        "Nitrogen",
+        "Hydrogen"
+      ],
+      "correctIndex": 1,
+      "explanation": "When we exhale, we breathe out carbon dioxide, which is a waste gas produced by our body cells."
+    },
+    {
+      "question": "What is the main function of the heart?",
+      "options": [
+        "To filter waste from the blood",
+        "To pump blood around the body",
+        "To produce oxygen for the body",
+        "To digest the food we eat"
+      ],
+      "correctIndex": 1,
+      "explanation": "The heart acts as a pump to push blood through the blood vessels to all parts of the body."
+    },
+    {
+      "question": "What does 'heart rate' mean?",
+      "options": [
+        "The number of times the heart beats in one minute",
+        "The amount of blood in the body",
+        "The size of the heart",
+        "The speed of blood flowing in veins"
+      ],
+      "correctIndex": 0,
+      "explanation": "Heart rate is a measure of how many times your heart beats in one minute."
+    },
+    {
+      "question": "What is the function of blood vessels?",
+      "options": [
+        "To carry blood throughout the body",
+        "To filter dust from the air",
+        "To produce red blood cells",
+        "To store oxygen for later use"
+      ],
+      "correctIndex": 0,
+      "explanation": "Blood vessels are the tubes that carry blood to and from the heart and all body parts."
+    },
+    {
+      "question": "What does blood transport around the body?",
+      "options": [
+        "Only oxygen",
+        "Only carbon dioxide",
+        "Only water",
+        "Oxygen, digested food, and waste material"
+      ],
+      "correctIndex": 3,
+      "explanation": "Blood carries essential materials like oxygen and digested food to cells, and carries away waste material."
+    },
+    {
+      "question": "How does digested food reach the muscle cells?",
+      "options": [
+        "Through the windpipe",
+        "Transported by the blood",
+        "Through the air sacs",
+        "Through the bones"
+      ],
+      "correctIndex": 1,
+      "explanation": "After food is digested, it enters the blood, which transports it to all parts of the body, including muscle cells."
+    },
+    {
+      "question": "Why is it important that carbon dioxide is removed from the body?",
+      "options": [
+        "It is needed to build muscles",
+        "It helps the heart pump faster",
+        "It is a waste material that can be harmful if it builds up",
+        "It is used to make digested food"
+      ],
+      "correctIndex": 2,
+      "explanation": "Carbon dioxide is a waste material produced by cells. It must be removed carbon dioxide and waste material to keep the body healthy."
+    },
+    {
+      "question": "Where is the carbon dioxide in our exhaled breath produced?",
+      "options": [
+        "In the body cells",
+        "In the nose",
+        "In the windpipe",
+        "In the stomach"
+      ],
+      "correctIndex": 0,
+      "explanation": "Carbon dioxide is produced as a waste material when body cells use oxygen and digested food to make energy."
+    },
+    {
+      "question": "During vigorous exercise, why do we breathe heavily?",
+      "options": [
+        "To cool down the air sacs",
+        "To inhale more oxygen and exhale more carbon dioxide",
+        "To stop the heart from beating too fast",
+        "To push digested food into the stomach"
+      ],
+      "correctIndex": 1,
+      "explanation": "Heavy breathing helps the body inhale more oxygen for energy and exhale the extra carbon dioxide produced by working muscles."
+    },
+    {
+      "question": "What happens to your breathing rate when you run?",
+      "options": [
+        "It decreases slowly",
+        "It stops completely",
+        "It increases",
+        "It stays exactly the same"
+      ],
+      "correctIndex": 2,
+      "explanation": "Breathing rate increases during exercise to take in more oxygen and remove more carbon dioxide."
+    },
+    {
+      "question": "If a person sits quietly reading a book, what will their heart rate and breathing rate be like?",
+      "options": [
+        "Very high and fast",
+        "Normal and steady",
+        "Completely stopped",
+        "Irregular and unpredictable"
+      ],
+      "correctIndex": 1,
+      "explanation": "When resting, the body's demand for oxygen and digested food is low, so the heart rate and breathing rate remain normal and steady."
+    },
+    {
+      "question": "What protects the heart and lungs from injury?",
+      "options": [
+        "The stomach",
+        "The windpipe",
+        "The rib cage",
+        "The skin"
+      ],
+      "correctIndex": 2,
+      "explanation": "The rib cage is made of bones that form a strong, protective cage around the delicate heart and lungs."
+    },
+    {
+      "question": "Which two systems work closely together to supply oxygen to the body?",
+      "options": [
+        "Respiratory and circulatory systems",
+        "Digestive and skeletal systems",
+        "Nervous and muscular systems",
+        "Reproductive and excretory systems"
+      ],
+      "correctIndex": 0,
+      "explanation": "The respiratory system takes in oxygen, and the circulatory system transports it via the blood to the rest of the body."
+    },
+    {
+      "question": "What happens to the waste material in the blood after it leaves the body cells?",
+      "options": [
+        "It is stored in the bones",
+        "It is turned into digested food",
+        "It is removed carbon dioxide and waste material via the lungs and other organs",
+        "It is pumped back into the muscles"
+      ],
+      "correctIndex": 2,
+      "explanation": "The blood picks up waste materials from cells. Carbon dioxide is removed via the lungs, and other wastes are removed by other organs."
+    },
+    {
+      "question": "Why do air sacs cluster together in large numbers in the lungs?",
+      "options": [
+        "To make the lungs heavier",
+        "To increase the exposed surface area for gas exchange",
+        "To block the windpipe from dust",
+        "To make the heart beat slower"
+      ],
+      "correctIndex": 1,
+      "explanation": "Clustering in large numbers creates a massive exposed surface area, allowing for rapid and efficient exchange of oxygen and carbon dioxide."
+    }
+  ]
+}
