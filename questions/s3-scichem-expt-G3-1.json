@@ -1,0 +1,176 @@
+{
+  "topic": "Chemistry: Experimental Techniques and Apparatus",
+  "level": "Secondary 3 Combined Science",
+  "questions": [
+    {
+      "question": "Which apparatus is most suitable for measuring exactly 24.50 cm³ of acid for a titration?",
+      "options": ["Burette", "Measuring cylinder", "Beaker", "Conical flask"],
+      "correctIndex": 0,
+      "explanation": "A burette provides high precision and can measure variable volumes accurately to 0.05 cm³ or 0.10 cm³, making it ideal for titrations."
+    },
+    {
+      "question": "Which apparatus is best for transferring exactly 25.0 cm³ of an alkali solution into a conical flask?",
+      "options": ["Measuring cylinder", "Volumetric pipette", "Burette", "Dropping pipette"],
+      "correctIndex": 1,
+      "explanation": "A volumetric pipette is designed to measure and transfer one specific, highly accurate fixed volume, such as 25.0 cm³."
+    },
+    {
+      "question": "Which apparatus is most appropriate for roughly measuring 50 cm³ of distilled water?",
+      "options": ["Burette", "Volumetric flask", "Measuring cylinder", "Pipette"],
+      "correctIndex": 2,
+      "explanation": "A measuring cylinder is suitable for measuring approximate or rough volumes of liquids quickly and easily."
+    },
+    {
+      "question": "Which apparatus is most appropriate for measuring the time taken for a reaction to complete to the nearest 0.1 second?",
+      "options": ["Wall clock", "Hourglass", "Thermometer", "Stopwatch"],
+      "correctIndex": 3,
+      "explanation": "A digital stopwatch can measure time intervals accurately to 0.1 or 0.01 seconds, which is essential for timing experiments."
+    },
+    {
+      "question": "Ammonia gas is highly soluble in water and less dense than air. How should it be collected?",
+      "options": ["Over water", "Upward delivery", "Downward delivery", "In a gas syringe only"],
+      "correctIndex": 1,
+      "explanation": "Because ammonia is less dense than air, it rises. Upward delivery (downward displacement of air) is the correct method. It cannot be collected over water due to its high solubility."
+    },
+    {
+      "question": "Oxygen gas is slightly soluble in water and denser than air. What is the best way to collect pure oxygen?",
+      "options": ["Downward delivery", "Upward delivery", "Over water", "In a sealed bag"],
+      "correctIndex": 2,
+      "explanation": "Collecting over water is ideal for gases that are insoluble or only slightly soluble in water, yielding a pure sample free from air contamination."
+    },
+    {
+      "question": "Carbon dioxide is soluble in water and denser than air. How should it be collected?",
+      "options": ["Over water", "Upward delivery", "Downward delivery", "By condensation"],
+      "correctIndex": 2,
+      "explanation": "Downward delivery (upward displacement of air) is used for gases denser than air. It cannot be collected over water because it is soluble."
+    },
+    {
+      "question": "Which apparatus is best for accurately measuring the volume of hydrogen gas produced during a reaction?",
+      "options": ["Gas syringe", "Inverted measuring cylinder", "Burette", "Conical flask"],
+      "correctIndex": 0,
+      "explanation": "A gas syringe is specifically designed to accurately measure the volume of gas produced in a chemical reaction without gas escaping."
+    },
+    {
+      "question": "Which apparatus is needed to separate an insoluble solid from a liquid mixture?",
+      "options": ["Evaporating basin", "Condenser", "Chromatography paper", "Filter funnel and filter paper"],
+      "correctIndex": 3,
+      "explanation": "Filtration uses a filter funnel and filter paper to trap insoluble solid residues while allowing the liquid filtrate to pass through."
+    },
+    {
+      "question": "Which apparatus is best for obtaining solid salt crystals from a salt solution by evaporation to dryness?",
+      "options": ["Conical flask", "Evaporating basin", "Distillation flask", "Separating funnel"],
+      "correctIndex": 1,
+      "explanation": "An evaporating basin has a wide surface area, allowing the solvent to evaporate quickly and leave behind solid crystals."
+    },
+    {
+      "question": "Which technique is best for separating different colored dyes in a sample of ink?",
+      "options": ["Simple paper chromatography", "Filtration", "Evaporation to dryness", "Decanting"],
+      "correctIndex": 0,
+      "explanation": "Simple paper chromatography uses chromatography paper and a solvent to separate substances based on their different solubilities."
+    },
+    {
+      "question": "In paper chromatography, why must the baseline be drawn in pencil and not ink?",
+      "options": [
+        "Pencil is cheaper than ink",
+        "Ink is too thick to travel up the paper",
+        "Pencil is insoluble in the solvent, while ink would dissolve and ruin the experiment",
+        "Ink reacts with the chromatography paper"
+      ],
+      "correctIndex": 2,
+      "explanation": "Pencil graphite is insoluble in the chromatography solvent, ensuring the baseline stays in place. Ink would dissolve and travel up the paper, contaminating the results."
+    },
+    {
+      "question": "In paper chromatography, why must the solvent level be below the baseline where the sample is spotted?",
+      "options": [
+        "To prevent the sample from dissolving directly into the solvent pool",
+        "To make the solvent travel faster",
+        "To ensure the paper does not tear",
+        "To keep the chromatography jar closed"
+      ],
+      "correctIndex": 1,
+      "explanation": "If the solvent level is above the baseline, the sample will simply dissolve into the solvent pool at the bottom instead of traveling up the paper."
+    },
+    {
+      "question": "A student needs to measure exactly 10.00 cm³ of a solution. Which apparatus provides the highest precision?",
+      "options": ["10 cm³ beaker", "10 cm³ measuring cylinder", "50 cm³ burette", "10 cm³ volumetric pipette"],
+      "correctIndex": 3,
+      "explanation": "A volumetric pipette is calibrated to deliver one specific volume with very high precision, making it more accurate than a measuring cylinder or beaker."
+    },
+    {
+      "question": "Hydrogen is insoluble in water and less dense than air. Which two methods can be used to collect it?",
+      "options": ["Over water or upward delivery", "Over water or downward delivery", "Downward delivery only", "Upward delivery only"],
+      "correctIndex": 0,
+      "explanation": "Because it is insoluble, it can be collected over water. Because it is less dense than air, it can also be collected by upward delivery."
+    },
+    {
+      "question": "In a chromatography experiment, a dye spot travels 4 cm while the solvent front travels 10 cm. What is the Rf value?",
+      "options": ["2.50", "0.25", "4.00", "0.40"],
+      "correctIndex": 3,
+      "explanation": "Rf value = distance moved by substance / distance moved by solvent front = 4 / 10 = 0.40."
+    },
+    {
+      "question": "A burette is filled to the 0.00 cm³ mark. After dispensing liquid, the meniscus is at 23.40 cm³. What volume was dispensed?",
+      "options": ["23.40 cm³", "26.60 cm³", "76.60 cm³", "0.00 cm³"],
+      "correctIndex": 0,
+      "explanation": "Burettes are read from top to bottom. The volume dispensed is the final reading minus the initial reading: 23.40 - 0.00 = 23.40 cm³."
+    },
+    {
+      "question": "Why is an evaporating basin preferred over a beaker when evaporating a solution to dryness?",
+      "options": [
+        "It is made of glass and will not break",
+        "It has a wider surface area, allowing the solvent to evaporate more quickly",
+        "It can hold a larger volume of liquid",
+        "It prevents the solution from boiling"
+      ],
+      "correctIndex": 1,
+      "explanation": "The wide, shallow shape of an evaporating basin maximizes the surface area exposed to the air, speeding up evaporation."
+    },
+    {
+      "question": "Chlorine gas is soluble in water and denser than air. How is it collected in the lab?",
+      "options": ["Over water", "Upward delivery", "Downward delivery", "By freezing"],
+      "correctIndex": 2,
+      "explanation": "Downward delivery (upward displacement of air) is used because chlorine is denser than air. It cannot be collected over water as it dissolves."
+    },
+    {
+      "question": "Which apparatus is used to support an evaporating basin during gentle heating?",
+      "options": ["Test tube rack", "Retort stand and clamp", "Funnel", "Tripod and wire gauze"],
+      "correctIndex": 3,
+      "explanation": "A tripod and wire gauze provide stable, even support for an evaporating basin while it is being heated by a Bunsen burner."
+    },
+    {
+      "question": "When reading the volume in a measuring cylinder, where should the observer's eye be positioned?",
+      "options": ["Level with the bottom of the meniscus", "Above the meniscus", "Below the meniscus", "Level with the top of the meniscus"],
+      "correctIndex": 0,
+      "explanation": "To avoid parallax error, the eye must be exactly level with the bottom of the curved meniscus of the liquid."
+    },
+    {
+      "question": "In a filtration setup, what is the name of the clear liquid that passes through the filter paper?",
+      "options": ["Residue", "Filtrate", "Distillate", "Precipitate"],
+      "correctIndex": 1,
+      "explanation": "The liquid that passes through the filter paper during filtration is called the filtrate, while the solid left behind is the residue."
+    },
+    {
+      "question": "Why is downward delivery unsuitable for collecting ammonia gas?",
+      "options": [
+        "Ammonia is insoluble in water",
+        "Ammonia is a liquid at room temperature",
+        "Ammonia is less dense than air and would escape",
+        "Ammonia reacts with the glass collection jar"
+      ],
+      "correctIndex": 2,
+      "explanation": "Downward delivery is only for gases denser than air. Ammonia is less dense than air, so it would rise and escape if collected this way."
+    },
+    {
+      "question": "In a filtration setup, what is the name of the solid material left behind on the filter paper?",
+      "options": ["Filtrate", "Solvent", "Distillate", "Residue"],
+      "correctIndex": 3,
+      "explanation": "The insoluble solid that is trapped by the filter paper during filtration is called the residue."
+    },
+    {
+      "question": "To measure how fast a gas is produced during a chemical reaction (i.e., the volume of gas produced over a specific period of time), which two pieces of apparatus are most essential?",
+      "options": ["Gas syringe and stopclock", "Burette and thermometer", "Pipette and beaker", "Filter funnel and flask"],
+      "correctIndex": 0,
+      "explanation": "A gas syringe accurately measures the volume of gas produced, and a stopclock measures the time taken. Together, they allow you to see how much gas is produced over a specific time."
+    }
+  ]
+}
