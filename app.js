@@ -364,13 +364,8 @@
     if (raw == null) return "";
     let text = String(raw);
 
-    const currencies = [];
-    text = text.replace(/\$\d+(?:\.\d{2})?(?!\w)/g, function (m) {
-      currencies.push(m);
-      return "@@CURRENCY" + (currencies.length - 1) + "@@";
-    });
-
-    text = text.replace(/\$([^$\n]+)\$/g, "$1");
+    // Strip paired inline LaTeX $...$ without breaking currency like "$7.80" or "$3 and $5"
+    text = text.replace(/\$([^\s$](?:[^$\n]*?[^\s$\\(])?)\$(?!\d)/g, "$1");
     text = escapeHTML(text);
 
     text = text.replace(/&lt;=&gt;/g, "⇌");
@@ -404,10 +399,6 @@
 
     text = text.replace(/_\{([^{}]+)\}/g, "<sub>$1</sub>");
     text = text.replace(/_([a-zA-Z0-9])/g, "<sub>$1</sub>");
-
-    text = text.replace(/@@CURRENCY(\d+)@@/g, function (_, i) {
-      return currencies[Number(i)];
-    });
 
     return text;
   }
