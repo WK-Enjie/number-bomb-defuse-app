@@ -945,7 +945,7 @@ code {
   padding: 18px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
   box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.5);
 }
 
@@ -1110,52 +1110,86 @@ code {
   box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.45);
 }
 
-/* STOP THE PULSE */
+/* STOP THE PULSE (3 SPLIT ZONES + FUSE BAR) */
+.fuse-bar-wrap {
+  width: 100%;
+  height: 10px;
+  background: #020617;
+  border: 1px solid #334155;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.fuse-bar-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+  border-radius: 999px;
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+  transition: background 0.2s;
+}
+
+.fuse-bar-fill.critical {
+  background: linear-gradient(90deg, #dc2626, #f87171);
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.75);
+}
+
 .pulse-stage {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 8px 0 4px;
+  padding: 4px 0;
 }
 
 .pulse-track {
   position: relative;
   width: 100%;
-  height: 52px;
+  height: 54px;
   border-radius: 12px;
   background:
     repeating-linear-gradient(
       -45deg,
       rgba(239, 68, 68, 0.22),
       rgba(239, 68, 68, 0.22) 10px,
-      rgba(127, 29, 29, 0.3) 10px,
-      rgba(127, 29, 29, 0.3) 20px
+      rgba(127, 29, 29, 0.32) 10px,
+      rgba(127, 29, 29, 0.32) 20px
     );
   border: 2px solid #475569;
   overflow: hidden;
   box-shadow: inset 0 3px 12px rgba(0, 0, 0, 0.6);
 }
 
+.pulse-zones-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
 .pulse-zone {
   position: absolute;
   top: 0;
   bottom: 0;
-  background: linear-gradient(180deg, rgba(34, 197, 94, 0.85), rgba(22, 163, 74, 0.72));
-  border-left: 3px solid #bbf7d0;
-  border-right: 3px solid #bbf7d0;
-  box-shadow: 0 0 18px rgba(34, 197, 94, 0.55);
+  background: linear-gradient(180deg, rgba(34, 197, 94, 0.88), rgba(22, 163, 74, 0.72));
+  border-left: 2px solid #bbf7d0;
+  border-right: 2px solid #bbf7d0;
+  box-shadow: 0 0 14px rgba(34, 197, 94, 0.55);
 }
 
 .pulse-cursor {
   position: absolute;
   top: -2px;
   bottom: -2px;
-  width: 10px;
+  width: 9px;
   background: #ffffff;
   border-radius: 999px;
   transform: translateX(-50%);
   box-shadow: 0 0 14px #ffffff, 0 0 24px var(--cyan);
   z-index: 2;
+}
+
+.pulse-cursor.over-zone {
+  background: #fef08a;
+  box-shadow: 0 0 18px #fde047, 0 0 30px #22c55e;
 }
 
 .pulse-cursor.hit {

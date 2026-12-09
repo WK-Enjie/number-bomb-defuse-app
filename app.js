@@ -17,6 +17,48 @@
     { name: "Green", color: "#22c55e", glow: "rgba(34, 197, 94, 0.55)" }
   ];
 
+  // Tune "Stop the Pulse" difficulty here:
+  // - zones: number of split green target zones
+  // - zoneWidth: % width of EACH individual green zone
+  // - speed: base speed (% of track per second) in unsafe red areas
+  // - safeBoost: speed multiplier while passing through a green safe zone
+  // - fuse: seconds allowed to lock before auto-detonation (0 = no fuse)
+  const PULSE_TUNING = {
+    easy: {
+      zones: 1,
+      zoneWidth: 100,
+      minGap: 0,
+      speed: 90,
+      safeBoost: 1.0,
+      minMult: 1.0,
+      maxMult: 1.0,
+      fuse: 0,
+      label: "Full Safe Bar (Guaranteed)"
+    },
+    medium: {
+      zones: 3,
+      zoneWidth: 9.5,
+      minGap: 9,
+      speed: 105,
+      safeBoost: 1.38,
+      minMult: 0.9,
+      maxMult: 1.2,
+      fuse: 4.5,
+      label: "3 Split Zones · 1.38× Green Surge · 4.5s Fuse"
+    },
+    hard: {
+      zones: 3,
+      zoneWidth: 7.5,
+      minGap: 10,
+      speed: 125,
+      safeBoost: 1.55,
+      minMult: 0.9,
+      maxMult: 1.25,
+      fuse: 3.5,
+      label: "3 Thin Zones · 1.55× Green Surge · 3.5s Fuse"
+    }
+  };
+
   // --- APPLICATION STATE ---
   let questionPool = [];
   let bankMeta = { topic: "Science & Math", level: "Secondary" };
@@ -30,10 +72,16 @@
     pulseRunning: false,
     pulsePos: 0,
     pulseDir: 1,
-    pulseSpeed: 115,
+    pulseBaseSpeed: 105,
+    pulseSpeed: 105,
+    pulseSafeBoost: 1.38,
+    pulseMinMult: 0.9,
+    pulseMaxMult: 1.2,
+    pulseFuseTotal: 0,
+    pulseFuseRemaining: 0,
+    pulseLastBeepSec: 0,
     pulseLastTs: 0,
-    zoneStart: 30,
-    zoneEnd: 70
+    zones: [] // Array of { start, end }
   };
 
   let game = {
@@ -83,7 +131,7 @@
   }
 
   // ========================================================================
-  // 1. SYNTHESIZED CLASSROOM SOUND EFFECTS (NO EXTERNAL FILES NEEDED)
+  // 1. SYNTHESIZED CLASSROOM SOUND EFFECTS
   // ========================================================================
 
   function playTone(freq, duration, type, gainVal, delay) {
@@ -895,7 +943,7 @@
   }
 
   // ========================================================================
-  // 9. INTERACTIVE BOMB DEFUSAL (CUT THE WIRE & STOP THE PULSE)
+  // 9. INTERACTIVE BOMB DEFUSAL (CUT THE WIRE & 3-ZONE STOP THE PULSE)
   // ========================================================================
 
   function getWireCounts() {
@@ -905,13 +953,49 @@
   }
 
   function getPulseConfig() {
-    if (game.defuseChance >= 100) {
-      return { width: 100, speed: 60, label: "Full Safe Bar (Guaranteed)" };
+    if (game.defuseChance >= 100) return PULSE_TUNING.easy;
+    if (game.defuseChance >= 75) return PULSE_TUNING.medium;
+    return PULSE_TUNING.hard;
+  }
+
+  function generatePulseZones(cfg) {
+    if (cfg.zones === 1 && cfg.zoneWidth >= 100) {
+      return [{ start: 0, end: 100 }];
     }
-    if (game.defuseChance >= 75) {
-      return { width: 38, speed: 115, label: "Wide Target Zone (Medium Speed)" };
+
+    const margin = 6;
+    const usable = 100 - margin * 2;
+    const fixedSpace = cfg.zones * cfg.zoneWidth + (cfg.zones - 1) * cfg.minGap;
+    const slack = Math.max(0, usable - fixedSpace);
+
+    // Distribute remaining slack randomly across left margin, inner gaps, and right margin
+    const weights = [];
+    let weightSum = 0;
+    for (let i = 0; i < cfg.zones + 1; i++) {
+      const w = 0.25 + Math.random();
+      weights.push(w);
+      weightSum += w;
     }
-    return { width: 22, speed: 155, label: "Narrow Target Zone (Fast Speed)" };
+
+    const zones = [];
+    let cursor = margin + (weights[0] / weightSum) * slack;
+
+    for (let i = 0; i < cfg.zones; i++) {
+      const start = cursor;
+      const end = start + cfg.zoneWidth;
+      zones.push({ start: start, end: end });
+      cursor = end + cfg.minGap + (weights[i + 1] / weightSum) * slack;
+    }
+
+    return zones;
+  }
+
+  function isInsideSafeZones(pos) {
+    for (let i = 0; i < defusalRuntime.zones.length; i++) {
+      const z = defusalRuntime.zones[i];
+      if (pos >= z.start && pos <= z.end) return true;
+    }
+    return false;
   }
 
   function openBombDefusal(tileIdx) {
@@ -1034,34 +1118,53 @@
 
     const teamName = game.teams[game.activeTeamIdx];
     const cfg = getPulseConfig();
-    $("defusal-subtitle").textContent = teamName + ": Stop the pulse inside the green target zone!";
+    $("defusal-subtitle").textContent =
+      cfg.fuse > 0
+        ? teamName + ": Lock inside any green zone before the " + cfg.fuse.toFixed(1) + "s fuse expires!"
+        : teamName + ": Lock the pulse to disarm the bomb!";
 
     const lcd = $("pulse-lcd");
     lcd.className = "bomb-lcd lcd-armed";
-    lcd.textContent = "SIGNAL ACTIVE — LOCK NOW";
+    lcd.textContent = cfg.fuse > 0
+      ? "FUSE: " + cfg.fuse.toFixed(1) + "s — LOCK NOW!"
+      : "SIGNAL ACTIVE — LOCK NOW";
 
-    // Randomize green zone placement so teams cannot memorize exact timing
-    if (cfg.width >= 100) {
-      defusalRuntime.zoneStart = 0;
-      defusalRuntime.zoneEnd = 100;
+    // Render visual fuse bar
+    const fuseWrap = $("pulse-fuse-wrap");
+    const fuseFill = $("pulse-fuse-fill");
+    if (cfg.fuse > 0) {
+      fuseWrap.classList.remove("hidden");
+      fuseFill.style.width = "100%";
+      fuseFill.classList.remove("critical");
     } else {
-      const margin = 12;
-      const maxStart = 100 - margin - cfg.width;
-      const start = margin + Math.random() * Math.max(0, maxStart - margin);
-      defusalRuntime.zoneStart = start;
-      defusalRuntime.zoneEnd = start + cfg.width;
+      fuseWrap.classList.add("hidden");
     }
 
-    const zoneEl = $("pulse-zone");
-    zoneEl.style.left = defusalRuntime.zoneStart + "%";
-    zoneEl.style.width = (defusalRuntime.zoneEnd - defusalRuntime.zoneStart) + "%";
+    // Generate & render the split safe zones
+    defusalRuntime.zones = generatePulseZones(cfg);
+    const zonesLayer = $("pulse-zones-layer");
+    zonesLayer.innerHTML = "";
+    defusalRuntime.zones.forEach(function (z) {
+      const el = document.createElement("div");
+      el.className = "pulse-zone";
+      el.style.left = z.start + "%";
+      el.style.width = (z.end - z.start) + "%";
+      zonesLayer.appendChild(el);
+    });
 
     const cursorEl = $("pulse-cursor");
     cursorEl.className = "pulse-cursor";
 
-    defusalRuntime.pulsePos = Math.random() < 0.5 ? 2 : 98;
+    defusalRuntime.pulsePos = Math.random() < 0.5 ? 1.5 : 98.5;
     defusalRuntime.pulseDir = defusalRuntime.pulsePos < 50 ? 1 : -1;
+    defusalRuntime.pulseBaseSpeed = cfg.speed;
     defusalRuntime.pulseSpeed = cfg.speed;
+    defusalRuntime.pulseSafeBoost = cfg.safeBoost;
+    defusalRuntime.pulseMinMult = cfg.minMult;
+    defusalRuntime.pulseMaxMult = cfg.maxMult;
+    defusalRuntime.pulseFuseTotal = cfg.fuse;
+    defusalRuntime.pulseFuseRemaining = cfg.fuse;
+    defusalRuntime.pulseLastBeepSec = Math.ceil(cfg.fuse);
     defusalRuntime.pulseLastTs = 0;
     defusalRuntime.pulseRunning = true;
 
@@ -1070,22 +1173,67 @@
     stopBtn.classList.remove("hidden");
     cursorEl.style.left = defusalRuntime.pulsePos + "%";
 
+    function nextBounceSpeed() {
+      const span = defusalRuntime.pulseMaxMult - defusalRuntime.pulseMinMult;
+      const mult = defusalRuntime.pulseMinMult + Math.random() * span;
+      return defusalRuntime.pulseBaseSpeed * mult;
+    }
+
     function step(ts) {
       if (!defusalRuntime.pulseRunning) return;
       if (!defusalRuntime.pulseLastTs) defusalRuntime.pulseLastTs = ts;
       const dt = Math.min(0.05, (ts - defusalRuntime.pulseLastTs) / 1000);
       defusalRuntime.pulseLastTs = ts;
 
-      defusalRuntime.pulsePos += defusalRuntime.pulseDir * defusalRuntime.pulseSpeed * dt;
+      // Surge faster while moving through any safe green zone
+      const inSafeNow = isInsideSafeZones(defusalRuntime.pulsePos);
+      const effectiveSpeed = inSafeNow
+        ? defusalRuntime.pulseSpeed * defusalRuntime.pulseSafeBoost
+        : defusalRuntime.pulseSpeed;
+
+      defusalRuntime.pulsePos += defusalRuntime.pulseDir * effectiveSpeed * dt;
       if (defusalRuntime.pulsePos >= 99) {
         defusalRuntime.pulsePos = 99;
         defusalRuntime.pulseDir = -1;
+        defusalRuntime.pulseSpeed = nextBounceSpeed();
       } else if (defusalRuntime.pulsePos <= 1) {
         defusalRuntime.pulsePos = 1;
         defusalRuntime.pulseDir = 1;
+        defusalRuntime.pulseSpeed = nextBounceSpeed();
       }
 
       cursorEl.style.left = defusalRuntime.pulsePos + "%";
+      cursorEl.classList.toggle("over-zone", isInsideSafeZones(defusalRuntime.pulsePos));
+
+      // Tick down fuse bar & timer
+      if (defusalRuntime.pulseFuseTotal > 0) {
+        defusalRuntime.pulseFuseRemaining = Math.max(0, defusalRuntime.pulseFuseRemaining - dt);
+        const pct = (defusalRuntime.pulseFuseRemaining / defusalRuntime.pulseFuseTotal) * 100;
+        fuseFill.style.width = pct + "%";
+        if (defusalRuntime.pulseFuseRemaining <= 1.5) {
+          fuseFill.classList.add("critical");
+        }
+
+        lcd.textContent = "FUSE: " + defusalRuntime.pulseFuseRemaining.toFixed(1) + "s — LOCK NOW!";
+
+        const wholeSec = Math.ceil(defusalRuntime.pulseFuseRemaining);
+        if (wholeSec < defusalRuntime.pulseLastBeepSec && wholeSec > 0) {
+          defusalRuntime.pulseLastBeepSec = wholeSec;
+          playTone(wholeSec <= 2 ? 900 : 640, 0.06, "square", 0.06, 0);
+        }
+
+        if (defusalRuntime.pulseFuseRemaining <= 0) {
+          stopDefusalAnimations();
+          stopBtn.disabled = true;
+          cursorEl.classList.remove("over-zone");
+          cursorEl.classList.add("miss");
+          lcd.className = "bomb-lcd lcd-armed";
+          lcd.textContent = "TIME UP — FUSE EXPIRED!";
+          resolveBombDefusal(false, "Fuse ran out before locking");
+          return;
+        }
+      }
+
       defusalRuntime.pulseRaf = requestAnimationFrame(step);
     }
 
@@ -1097,10 +1245,10 @@
     stopDefusalAnimations();
     $("btn-stop-pulse").disabled = true;
 
-    const pos = defusalRuntime.pulsePos;
-    const defused = (pos >= defusalRuntime.zoneStart && pos <= defusalRuntime.zoneEnd);
+    const defused = isInsideSafeZones(defusalRuntime.pulsePos);
     const cursorEl = $("pulse-cursor");
     const lcd = $("pulse-lcd");
+    cursorEl.classList.remove("over-zone");
 
     if (defused) {
       cursorEl.classList.add("hit");
@@ -1112,7 +1260,7 @@
       lcd.textContent = "MISSED ZONE — OVERLOAD!";
     }
 
-    resolveBombDefusal(defused, defused ? "Locked inside the green zone" : "Missed the green zone");
+    resolveBombDefusal(defused, defused ? "Locked inside a safe zone" : "Missed the safe zones");
   }
 
   function resolveBombDefusal(defused, detailNote) {
@@ -1295,7 +1443,7 @@
     $("btn-stop-pulse").addEventListener("click", stopPulseAttempt);
 
     document.addEventListener("keydown", function (e) {
-      if (e.code === "Space" && defusalRuntime.pulseRunning) {
+      if (e.code === "Space" && !e.repeat && defusalRuntime.pulseRunning) {
         e.preventDefault();
         stopPulseAttempt();
       }

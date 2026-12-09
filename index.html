@@ -145,8 +145,8 @@
                 <label for="defuse-rate-select">Defusal Difficulty</label>
                 <select id="defuse-rate-select" class="form-control">
                   <option value="100">100% (Safe / Instant)</option>
-                  <option value="75" selected>75% (3 Safe Wires / Wide Zone)</option>
-                  <option value="50">50% (2 Safe Wires / Narrow Zone)</option>
+                  <option value="75" selected>75% (3 Safe Wires / 3 Zones · 4.5s)</option>
+                  <option value="50">50% (2 Safe Wires / 3 Thin Zones · 3.5s)</option>
                 </select>
               </div>
             </div>
@@ -272,7 +272,7 @@
           <button type="button" id="btn-choose-pulse" class="mode-card">
             <span class="mode-icon">⚡</span>
             <span class="mode-name">Stop the Pulse</span>
-            <span id="choice-pulse-desc" class="mode-desc">Hit STOP or Spacebar inside the green zone.</span>
+            <span id="choice-pulse-desc" class="mode-desc">3 safe zones with speed surge &amp; short fuse.</span>
           </button>
         </div>
 
@@ -291,18 +291,22 @@
         <div id="defusal-pulse-panel" class="bomb-panel hidden">
           <div class="bomb-chassis">
             <div class="bomb-lcd-row">
-              <div id="pulse-lcd" class="bomb-lcd lcd-armed">LOCK INSIDE GREEN ZONE</div>
-              <span id="pulse-hint-badge" class="lcd-badge">PRESS SPACE OR CLICK</span>
+              <div id="pulse-lcd" class="bomb-lcd lcd-armed">FUSE: 4.5s — LOCK NOW!</div>
+              <span id="pulse-hint-badge" class="lcd-badge">SURGES FASTER IN GREEN</span>
+            </div>
+
+            <div id="pulse-fuse-wrap" class="fuse-bar-wrap">
+              <div id="pulse-fuse-fill" class="fuse-bar-fill"></div>
             </div>
 
             <div class="pulse-stage">
               <div id="pulse-track" class="pulse-track">
-                <div id="pulse-zone" class="pulse-zone"></div>
+                <div id="pulse-zones-layer" class="pulse-zones-layer"></div>
                 <div id="pulse-cursor" class="pulse-cursor"></div>
               </div>
               <div class="pulse-scale">
                 <span>DANGER</span>
-                <span class="scale-green">DEFUSE TARGET</span>
+                <span class="scale-green">3 SPLIT SAFE ZONES (BOOSTED SPEED)</span>
                 <span>DANGER</span>
               </div>
             </div>
