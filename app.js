@@ -1,871 +1,844 @@
 /* ==========================================================================
-   FIND THE BOMB — SCIENCE & MATH EDITION
-   app.js
+   FIND THE BOMB — SCIENCE & MATH EDITION (APP ENGINE)
    ========================================================================== */
 
-// --- Constants & Ranges ---
-const GRID_COLUMNS = 5;
-const GITHUB_BASE_URL = 'questions/';
-const SAMPLE_QUESTION_FILENAME = 'alkanes-alkenes.json';
+(function () {
+  "use strict";
 
-// Wheel segment angular ranges (relative to 12 o'clock pointer at 0°):
-// Right half (0° - 180°) = WIN (#2ecc71)
-// Left half (180° - 360°) = LOSE (#e74c3c)
-// Ranges leave a 10° safety buffer away from the vertical seam
-const SPINNER_WIN_RANGE = [10, 170];
-const SPINNER_LOSE_RANGE = [190, 350];
+  // Configure GitHub fallback repo details in one place
+  const GITHUB_OWNER = "wk-enjie";
+  const GITHUB_REPO = "number-bomb-defuse-app";
+  const GITHUB_BRANCH = "main";
+  const QUESTIONS_DIR = "questions";
 
-// --- Formatter for Science & Math Notation ---
-function formatScienceText(raw) {
-  if (!raw) return '';
-  let text = String(raw);
+  // --- APPLICATION STATE ---
+  let questionPool = [];
+  let bankMeta = { topic: "Science & Math", level: "Secondary" };
 
-  // --- 0. Strip LaTeX math delimiters ($...$), but preserve standalone currency like $7.80
-  text = text.replace(/\$([^\$\n]+?)\$/g, '$1');
+  let game = {
+    teams: ["Team 1", "Team 2", "Team 3"],
+    scores: [0, 0, 0],
+    activeTeamIdx: 0,
+    tileCount: 16,
+    decoyCount: 1,
+    defuseChance: 75,
+    timerSeconds: 60,
+    activeTimerInterval: null,
+    timeRemaining: 0,
 
-  // --- 1. Chemical reaction arrows
-  text = text.replace(/<=>/g, '⇌');
-  text = text.replace(/->/g, '→');
+    bombIndex: -1,
+    decoyIndices: [],
+    revealedMap: [],
+    revealedTypes: [], // "safe" | "missed" | "decoy" | "bomb-defused" | "bomb-escaped"
+    heatStamps: [],
+    assignedQuestions: [],
 
-  // --- 2. Mixed numbers: mixed{whole}{num}{den}
-  text = text.replace(
-    /mixed\{([^{}]+)\}\{([^{}]+)\}\{([^{}]+)\}/g,
-    (m, whole, num, den) =>
-      `<span class="mixed-number">${whole}<span class="fraction"><span class="num">${num}</span><span class="den">${den}</span></span></span>`
-  );
+    currentTileIdx: null,
+    selectedOptionIdx: null,
+    answered: false,
+    lastAnswerCorrect: false,
+    activeQuestion: null
+  };
 
-  // --- 3. Stacked fractions: accepts frac{num}{den} AND LaTeX \frac{num}{den}
-  text = text.replace(
-    /\\?frac\{([^{}]+)\}\{([^{}]+)\}/g,
-    (m, num, den) =>
-      `<span class="fraction"><span class="num">${num}</span><span class="den">${den}</span></span>`
-  );
-
-  // --- 4. AUTO stacked fractions for plain numeric fractions (e.g. 2/3, 1/25, 9/4)
-  text = text.replace(
-    /(^|[^\^0-9A-Za-z])(\d+)\/(\d+)/g,
-    (m, prefix, num, den) =>
-      `${prefix}<span class="fraction"><span class="num">${num}</span><span class="den">${den}</span></span>`
-  );
-
-  // --- 5. Multi-character superscripts: braces ^{...} AND parentheses ^(...)
-  text = text.replace(/\^\{([^{}]+)\}/g, (m, p1) => `<sup>${p1}</sup>`);
-  text = text.replace(/\^\(([^()]+)\)/g, (m, p1) => `<sup>${p1}</sup>`);
-
-  // --- 6. Multi-character subscripts: braces _{...}
-  text = text.replace(/_\{([^{}]+)\}/g, (m, p1) => `<sub>${p1}</sub>`);
-
-  // --- 7. Numeric superscripts, including negatives: ^2, ^-2, ^12
-  text = text.replace(/\^(-?\d+)/g, (m, p1) => `<sup>${p1}</sup>`);
-
-  // --- 8. Single-letter superscripts: ^x, ^n, ^a
-  text = text.replace(/\^([a-zA-Z])/g, (m, p1) => `<sup>${p1}</sup>`);
-
-  // --- 9. Single-character subscripts: _2, _n
-  text = text.replace(/_([a-zA-Z0-9])/g, (m, p1) => `<sub>${p1}</sub>`);
-
-  return text;
-}
-
-// --- Application State ---
-const state = {
-  players: [],
-  currentPlayerIndex: 0,
-  gridSize: 20,
-  timeLimit: 120,
-  heatMeterEnabled: true,
-  decoyCount: 1,
-  spinnerMode: 100, // 100 = Off (100% win), 75 = 75% win, 50 = 50% win
-
-  // Board setup
-  bombIndex: -1,
-  decoyIndices: new Set(),
-  revealedTiles: new Set(),
-
-  // Questions
-  questionBank: [],
-  availableQuestions: [],
-  activeTileIndex: null,
-  activeQuestion: null,
-
-  // Timers
-  turnTimerId: null,
-  secondsRemaining: 0,
-
-  // Guard flag for spinner animation
-  isSpinning: false
-};
-
-// --- DOM Cache ---
-const el = {
-  // Screens
-  setupScreen: document.getElementById('setup-screen'),
-  gameScreen: document.getElementById('game-screen'),
-  endScreen: document.getElementById('end-screen'),
-
-  // Setup inputs
-  numPlayers: document.getElementById('num-players'),
-  playerNamesContainer: document.getElementById('player-names-container'),
-  gridSizeSlider: document.getElementById('grid-size'),
-  gridSizeValue: document.getElementById('grid-size-value'),
-  timerSelect: document.getElementById('timer-select'),
-  heatMeterSelect: document.getElementById('heat-meter-select'),
-  decoySelect: document.getElementById('decoy-select'),
-  spinnerSelect: document.getElementById('spinner-select'),
-
-  // Source options
-  sourceRadioUrl: document.querySelector('input[name="source-type"][value="url"]'),
-  sourceRadioUpload: document.querySelector('input[name="source-type"][value="upload"]'),
-  urlInputGroup: document.getElementById('url-input-group'),
-  uploadInputGroup: document.getElementById('upload-input-group'),
-  jsonFilename: document.getElementById('json-filename'),
-  loadPresetBtn: document.getElementById('load-preset-btn'),
-  jsonUpload: document.getElementById('json-upload'),
-  loadQuestionsBtn: document.getElementById('load-questions-btn'),
-  loadStatus: document.getElementById('load-status'),
-  startGameBtn: document.getElementById('start-game-btn'),
-
-  // Game UI
-  currentTurnDisplay: document.getElementById('current-turn-display'),
-  globalTimerDisplay: document.getElementById('global-timer-display'),
-  timerValue: document.getElementById('timer-value'),
-  restartBtn: document.getElementById('restart-btn'),
-  heatLegend: document.getElementById('heat-legend'),
-  tileGrid: document.getElementById('tile-grid'),
-  scoreboard: document.getElementById('scoreboard'),
-  toastBanner: document.getElementById('toast-banner'),
-
-  // Question Modal
-  questionModal: document.getElementById('question-modal'),
-  modalTimer: document.getElementById('modal-timer'),
-  modalTimerValue: document.getElementById('modal-timer-value'),
-  questionText: document.getElementById('question-text'),
-  optionsContainer: document.getElementById('options-container'),
-  submitAnswerBtn: document.getElementById('submit-answer-btn'),
-  feedbackArea: document.getElementById('feedback-area'),
-  feedbackText: document.getElementById('feedback-text'),
-  explanationText: document.getElementById('explanation-text'),
-  continueBtn: document.getElementById('continue-btn'),
-
-  // Spinner Modal
-  spinnerModal: document.getElementById('spinner-modal'),
-  spinnerWheel: document.getElementById('spinner-wheel'),
-  spinBtn: document.getElementById('spin-btn'),
-  spinnerResultArea: document.getElementById('spinner-result-area'),
-  spinnerResultText: document.getElementById('spinner-result-text'),
-  spinnerContinueBtn: document.getElementById('spinner-continue-btn'),
-
-  // End Screen
-  winnerText: document.getElementById('winner-text'),
-  confettiContainer: document.getElementById('confetti-container'),
-  playAgainBtn: document.getElementById('play-again-btn'),
-  newSettingsBtn: document.getElementById('new-settings-btn')
-};
-
-// --- Screen Switching Helper ---
-function showScreen(screenEl) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  screenEl.classList.add('active');
-}
-
-function openOverlay(modalEl) {
-  modalEl.classList.remove('hidden');
-}
-
-function closeOverlay(modalEl) {
-  modalEl.classList.add('hidden');
-}
-
-// --- Player Inputs Generator ---
-function renderPlayerNameInputs() {
-  const count = parseInt(el.numPlayers.value, 10);
-  el.playerNamesContainer.innerHTML = '';
-  for (let i = 1; i <= count; i++) {
-    const input = document.createElement('input');
-    input.type = 'text';
-    input.className = 'player-name-input';
-    input.placeholder = `Player ${i} Name`;
-    input.value = `Player ${i}`;
-    input.dataset.index = i - 1;
-    el.playerNamesContainer.appendChild(input);
-  }
-}
-
-// --- Toast Notifications ---
-let toastTimeout = null;
-function showToast(message, duration = 3000) {
-  if (!el.toastBanner) return;
-  el.toastBanner.innerHTML = message;
-  el.toastBanner.classList.remove('hidden');
-  clearTimeout(toastTimeout);
-  toastTimeout = setTimeout(() => {
-    el.toastBanner.classList.add('hidden');
-  }, duration);
-}
-
-// --- Load Status Helper ---
-function setLoadStatus(message, isError = false) {
-  el.loadStatus.innerHTML = message;
-  el.loadStatus.className = 'load-status ' + (isError ? 'error' : 'success');
-}
-
-// --- Question Bank Validation & Ingestion ---
-function handleLoadedQuestionData(data) {
-  if (!data || !Array.isArray(data.questions) || data.questions.length === 0) {
-    setLoadStatus('❌ Invalid question file format: missing "questions" array.', true);
-    el.startGameBtn.disabled = true;
-    return;
+  function $(id) {
+    return document.getElementById(id);
   }
 
-  // Validate individual questions
-  for (let i = 0; i < data.questions.length; i++) {
-    const q = data.questions[i];
-    if (!q.question || !Array.isArray(q.options) || q.options.length < 2 || typeof q.correctIndex !== 'number') {
-      setLoadStatus(`❌ Question #${i + 1} is missing required fields.`, true);
-      el.startGameBtn.disabled = true;
+  function setStatus(htmlMsg, type) {
+    const box = $("loader-status");
+    if (!box) return;
+    box.className = "status-banner status-" + (type || "info");
+    box.innerHTML = htmlMsg;
+  }
+
+  // ========================================================================
+  // 1. QUESTION PARSER & ANSWER RESOLVER
+  // ========================================================================
+
+  function resolveAnswerIndex(q, options, qIdx) {
+    const raw = q.correctIndex !== undefined ? q.correctIndex
+              : q.answer !== undefined ? q.answer
+              : q.correctAnswer !== undefined ? q.correctAnswer
+              : q.correct_index !== undefined ? q.correct_index
+              : undefined;
+
+    if (raw === undefined || raw === null) {
+      throw new Error("Question " + (qIdx + 1) + " is missing 'correctIndex' or 'answer'.");
+    }
+
+    if (typeof raw === "number" && Number.isInteger(raw) && raw >= 0 && raw < options.length) {
+      return raw;
+    }
+
+    if (typeof raw === "string" && /^\d+$/.test(raw.trim())) {
+      const parsed = parseInt(raw.trim(), 10);
+      if (parsed >= 0 && parsed < options.length) return parsed;
+    }
+
+    if (typeof raw === "string") {
+      const trimmed = raw.trim();
+      if (/^[A-Za-z]$/.test(trimmed)) {
+        const letterIdx = trimmed.toUpperCase().charCodeAt(0) - 65;
+        if (letterIdx >= 0 && letterIdx < options.length) return letterIdx;
+      }
+      const matchIdx = options.findIndex(function (opt) {
+        return String(opt).trim() === trimmed;
+      });
+      if (matchIdx !== -1) return matchIdx;
+    }
+
+    throw new Error("Question " + (qIdx + 1) + " has an invalid answer: " + raw);
+  }
+
+  function processBankJSON(data, sourceLabel) {
+    if (!data || !Array.isArray(data.questions)) {
+      throw new Error("JSON must contain a root 'questions' array.");
+    }
+
+    const validated = [];
+    data.questions.forEach(function (q, idx) {
+      if (!q.question || !Array.isArray(q.options) || q.options.length < 2) {
+        throw new Error("Question " + (idx + 1) + " must have 'question' and at least 2 'options'.");
+      }
+      const correctIdx = resolveAnswerIndex(q, q.options, idx);
+      validated.push({
+        question: q.question,
+        options: q.options,
+        correctIndex: correctIdx,
+        explanation: q.explanation || "No explanation provided."
+      });
+    });
+
+    if (validated.length < 16) {
+      throw new Error("Loaded " + validated.length + " questions. Minimum 16 questions required to play.");
+    }
+
+    questionPool = validated;
+    bankMeta.topic = data.topic || "Science & Math";
+    bankMeta.level = data.level || "Classroom";
+
+    if ($("badge-topic")) $("badge-topic").textContent = bankMeta.topic;
+    if ($("badge-level")) $("badge-level").textContent = bankMeta.level;
+    if ($("badge-count")) $("badge-count").textContent = questionPool.length + " Questions";
+    if ($("stats-badge-bar")) $("stats-badge-bar").classList.remove("hidden");
+
+    const slider = $("tile-slider");
+    const display = $("tile-slider-display");
+    if (slider) {
+      const maxAllowed = Math.min(25, questionPool.length);
+      slider.max = maxAllowed;
+      slider.value = Math.min(16, maxAllowed);
+      slider.disabled = false;
+      if (display) display.textContent = slider.value;
+      if ($("slider-mid-label")) $("slider-mid-label").textContent = Math.round((16 + maxAllowed) / 2);
+      if ($("slider-max-label")) $("slider-max-label").textContent = maxAllowed;
+    }
+
+    if ($("btn-start-game")) $("btn-start-game").disabled = false;
+
+    setStatus(
+      "✅ Loaded <strong>" + questionPool.length + " questions</strong> from <code>" + escapeHTML(sourceLabel) + "</code>.<br>" +
+      "Topic: <strong>" + escapeHTML(bankMeta.topic) + "</strong> (" + escapeHTML(bankMeta.level) + ")",
+      "success"
+    );
+  }
+
+  // ========================================================================
+  // 2. NETWORK FETCHER WITH FALLBACKS & SEPARATED VALIDATION ERRORS
+  // ========================================================================
+
+  async function fetchQuestionBank(rawInput) {
+    const loadBtn = $("btn-load-filename");
+    if (loadBtn) {
+      loadBtn.disabled = true;
+      loadBtn.textContent = "Loading...";
+    }
+    if ($("btn-start-game")) $("btn-start-game").disabled = true;
+
+    setStatus("⏳ Fetching question bank...", "info");
+
+    let clean = String(rawInput || "").trim().replace(/^(\.\/|\/)+/, "");
+    if (!clean.endsWith(".json")) clean += ".json";
+    const fileOnly = clean.replace(new RegExp("^" + QUESTIONS_DIR + "/"), "");
+    const encodedPath = fileOnly.split("/").map(encodeURIComponent).join("/");
+
+    const urls = [
+      "./" + QUESTIONS_DIR + "/" + encodedPath,
+      "./" + encodedPath,
+      "https://" + GITHUB_OWNER + ".github.io/" + GITHUB_REPO + "/" + QUESTIONS_DIR + "/" + encodedPath,
+      "https://raw.githubusercontent.com/" + GITHUB_OWNER + "/" + GITHUB_REPO + "/" + GITHUB_BRANCH + "/" + QUESTIONS_DIR + "/" + encodedPath
+    ];
+
+    let fetchedText = null;
+    let lastNetworkError = null;
+
+    for (let i = 0; i < urls.length; i++) {
+      try {
+        const res = await fetch(urls[i], { cache: "no-store" });
+        if (res.ok) {
+          fetchedText = await res.text();
+          break;
+        } else {
+          lastNetworkError = new Error("HTTP " + res.status + " at " + urls[i]);
+        }
+      } catch (err) {
+        lastNetworkError = err;
+      }
+    }
+
+    if (loadBtn) {
+      loadBtn.disabled = false;
+      loadBtn.textContent = "Load";
+    }
+
+    // If a file was downloaded, parse & validate separately so JSON errors are never masked by 404s
+    if (fetchedText !== null) {
+      try {
+        const parsed = JSON.parse(fetchedText);
+        processBankJSON(parsed, fileOnly);
+      } catch (parseErr) {
+        setStatus(
+          "❌ Found <code>" + escapeHTML(fileOnly) + "</code>, but the JSON is invalid:<br>" +
+          escapeHTML(parseErr.message),
+          "error"
+        );
+      }
       return;
     }
+
+    let localHint = "";
+    if (window.location.protocol === "file:") {
+      localHint = "<br><br>⚠️ <strong>Running from file:///</strong>: Browsers block relative fetch requests locally. Use the <strong>Upload Local JSON File</strong> button or paste the JSON text directly.";
+    }
+
+    setStatus(
+      "❌ Could not load <code>" + escapeHTML(fileOnly) + "</code> (" + escapeHTML(lastNetworkError ? lastNetworkError.message : "Not found") + ").<br>" +
+      "Check exact filename spelling/casing in GitHub's <code>" + QUESTIONS_DIR + "/</code> folder, or use <strong>Upload Local JSON File</strong>." + localHint,
+      "error"
+    );
   }
 
-  state.questionBank = data.questions;
-  const topicTitle = data.topic ? `"${data.topic}"` : 'Question set';
-  const levelTag = data.level ? ` (${data.level})` : '';
-  setLoadStatus(`✅ Loaded ${data.questions.length} questions from ${topicTitle}${levelTag}!`, false);
-  el.startGameBtn.disabled = false;
-}
+  // ========================================================================
+  // 3. EXPOSED GLOBAL CONTROLLERS
+  // ========================================================================
 
-// --- Fetch Question File from GitHub ---
-function loadQuestionsFromGithub(filename) {
-  if (!filename || !filename.trim()) {
-    setLoadStatus('❌ Please enter a filename.', true);
-    return;
-  }
+  window.handleLoadClick = function () {
+    const input = $("custom-filename-input");
+    const val = input ? input.value.trim() : "";
+    if (!val) {
+      setStatus("⚠️ Please enter a filename.", "error");
+      return;
+    }
+    fetchQuestionBank(val);
+  };
 
-  let cleanFilename = filename.trim();
-  // Strip any accidental prepended folder path
-  if (cleanFilename.toLowerCase().startsWith('questions/')) {
-    cleanFilename = cleanFilename.slice('questions/'.length);
-  }
-  // Auto-append .json if missing
-  if (!cleanFilename.toLowerCase().endsWith('.json')) {
-    cleanFilename += '.json';
-  }
+  window.handlePresetChange = function (val) {
+    if (!val) return;
+    const input = $("custom-filename-input");
+    if (input) input.value = val;
+    fetchQuestionBank(val);
+  };
 
-  const url = GITHUB_BASE_URL + cleanFilename;
-  setLoadStatus(`⏳ Loading "${url}"...`, false);
+  window.handleFileUpload = function (inputEl) {
+    if (!inputEl || !inputEl.files || !inputEl.files[0]) return;
+    const file = inputEl.files[0];
+    setStatus("⏳ Reading <code>" + escapeHTML(file.name) + "</code>...", "info");
 
-  fetch(url)
-    .then(res => {
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return res.json();
-    })
-    .then(data => handleLoadedQuestionData(data))
-    .catch(err => {
-      setLoadStatus(
-        `❌ Failed to load "${url}" (${err.message}). Check: (1) exact filename and spelling, (2) file sits inside the /questions/ folder, (3) GitHub Pages has finished deploying.`,
-        true
-      );
-      console.error(err);
-    });
-}
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        processBankJSON(parsed, file.name);
+      } catch (err) {
+        setStatus("❌ JSON error: " + escapeHTML(err.message), "error");
+      }
+    };
+    reader.onerror = function () {
+      setStatus("❌ Failed to read file.", "error");
+    };
+    reader.readAsText(file);
+  };
 
-// --- Load Question File from Local Disk ---
-function loadQuestionsFromDisk(file) {
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => {
+  window.handlePasteJSON = function () {
+    const area = $("paste-json-input");
+    const raw = area ? area.value.trim() : "";
+    if (!raw) {
+      setStatus("⚠️ Paste JSON content first.", "error");
+      return;
+    }
     try {
-      const data = JSON.parse(e.target.result);
-      handleLoadedQuestionData(data);
+      const parsed = JSON.parse(raw);
+      processBankJSON(parsed, "Pasted Content");
     } catch (err) {
-      setLoadStatus(`❌ Could not parse JSON file: ${err.message}`, true);
-      el.startGameBtn.disabled = true;
+      setStatus("❌ JSON parsing failed: " + escapeHTML(err.message), "error");
     }
   };
-  reader.onerror = () => {
-    setLoadStatus('❌ Error reading file from your device.', true);
-    el.startGameBtn.disabled = true;
+
+  window.handleTeamCountChange = function (val) {
+    renderTeamInputs(val);
   };
-  reader.readAsText(file);
-}
 
-// --- Distance & Heat Meter Logic ---
-function calculateDistance(idxA, idxB) {
-  const rowA = Math.floor(idxA / GRID_COLUMNS);
-  const colA = idxA % GRID_COLUMNS;
-  const rowB = Math.floor(idxB / GRID_COLUMNS);
-  const colB = idxB % GRID_COLUMNS;
-  return Math.hypot(rowA - rowB, colA - colB);
-}
-
-function getMaxPossibleDistance(gridSize) {
-  const totalRows = Math.ceil(gridSize / GRID_COLUMNS);
-  return Math.hypot(totalRows - 1, GRID_COLUMNS - 1);
-}
-
-function getHeatEmoji(distRatio) {
-  if (distRatio <= 0.15) return '🔥🔥🔥';
-  if (distRatio <= 0.35) return '🔥';
-  if (distRatio <= 0.55) return '🙂';
-  if (distRatio <= 0.75) return '😎';
-  return '🥶';
-}
-
-function isHeatMeterEnabled() {
-  if (!el.heatMeterSelect) return true;
-  const val = String(el.heatMeterSelect.value || '').trim().toLowerCase();
-  // Returns false ONLY if explicitly disabled; accepts 'on', 'yes', 'true', '1', etc.
-  return !['off', 'no', 'false', '0', 'disabled'].includes(val);
-}
-
-// --- Relocate Bomb on Failed Defuse ---
-function relocateBomb() {
-  const availableIndices = [];
-  for (let i = 0; i < state.gridSize; i++) {
-    if (!state.revealedTiles.has(i) && i !== state.bombIndex && !state.decoyIndices.has(i)) {
-      availableIndices.push(i);
+  function renderTeamInputs(countRaw) {
+    const count = (countRaw === 2 || countRaw === "2") ? 2 : 3;
+    const container = $("team-inputs-grid");
+    if (!container) return;
+    container.innerHTML = "";
+    for (let i = 1; i <= count; i++) {
+      const inp = document.createElement("input");
+      inp.type = "text";
+      inp.className = "form-control";
+      inp.placeholder = "Team " + i;
+      inp.value = "Team " + i;
+      container.appendChild(inp);
     }
   }
 
-  // Fallback: convert an unrevealed decoy if no pure safe tiles exist
-  if (availableIndices.length === 0) {
-    state.decoyIndices.forEach(idx => {
-      if (!state.revealedTiles.has(idx)) availableIndices.push(idx);
+  // ========================================================================
+  // 4. SCIENCE & MATH TEXT FORMATTER
+  // ========================================================================
+
+  function escapeHTML(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function formatScienceText(raw) {
+    if (raw == null) return "";
+    let text = String(raw);
+
+    // Protect currency values using an underscore-free placeholder
+    const currencies = [];
+    text = text.replace(/\$\d+(?:\.\d{2})?(?!\w)/g, function (m) {
+      currencies.push(m);
+      return "@@CURRENCY" + (currencies.length - 1) + "@@";
     });
+
+    text = text.replace(/\$([^$\n]+)\$/g, "$1");
+    text = escapeHTML(text);
+
+    text = text.replace(/&lt;=&gt;/g, "⇌");
+    text = text.replace(/-&gt;/g, "→");
+    text = text.replace(/\\times/g, "×");
+    text = text.replace(/\\div/g, "÷");
+    text = text.replace(/\\pm/g, "±");
+
+    text = text.replace(/mixed\{([^{}]+)\}\{([^{}]+)\}\{([^{}]+)\}/g, function (_, w, n, d) {
+      return '<span class="mixed-number">' + w + '<span class="fraction"><span class="num">' + n + '</span><span class="den">' + d + '</span></span></span>';
+    });
+
+    text = text.replace(/\\?frac\{([^{}]+)\}\{([^{}]+)\}/g, function (_, n, d) {
+      return '<span class="fraction"><span class="num">' + n + '</span><span class="den">' + d + '</span></span>';
+    });
+
+    text = text.replace(/(^|[^\w])(\d+)\/(\d+)(?=[^\w]|$)/g, function (_, prefix, n, d) {
+      return prefix + '<span class="fraction"><span class="num">' + n + '</span><span class="den">' + d + '</span></span>';
+    });
+
+    text = text.replace(/\^\{([^{}]+)\}/g, "<sup>$1</sup>");
+    text = text.replace(/\^\(([^()]+)\)/g, "<sup>$1</sup>");
+    text = text.replace(/\^(-?\d+)/g, "<sup>$1</sup>");
+    text = text.replace(/\^([a-zA-Z])/g, "<sup>$1</sup>");
+
+    text = text.replace(/_\{([^{}]+)\}/g, "<sub>$1</sub>");
+    text = text.replace(/_([a-zA-Z0-9])/g, "<sub>$1</sub>");
+
+    text = text.replace(/@@CURRENCY(\d+)@@/g, function (_, i) {
+      return currencies[Number(i)];
+    });
+
+    return text;
   }
 
-  if (availableIndices.length > 0) {
-    const newIdx = availableIndices[Math.floor(Math.random() * availableIndices.length)];
-    state.decoyIndices.delete(newIdx);
-    state.bombIndex = newIdx;
-    showToast('🔄 The bomb has relocated to a new hidden tile!', 4000);
+  // ========================================================================
+  // 5. GAME ENGINE
+  // ========================================================================
 
-    // Refresh proximity emojis on previously revealed safe tiles
-    if (state.heatMeterEnabled) {
-      state.revealedTiles.forEach(idx => {
-        if (idx !== state.bombIndex && !state.decoyIndices.has(idx)) {
-          const tile = el.tileGrid.querySelector(`[data-index="${idx}"]`);
-          if (tile && tile.classList.contains('safe')) {
-            const dist = calculateDistance(idx, state.bombIndex);
-            const maxDist = getMaxPossibleDistance(state.gridSize);
-            tile.innerHTML = getHeatEmoji(dist / maxDist);
-          }
+  function shuffle(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const temp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = temp;
+    }
+    return copy;
+  }
+
+  window.startGame = function () {
+    if (questionPool.length < 16) return;
+
+    clearInterval(game.activeTimerInterval);
+    $("turn-timer-display").classList.add("hidden");
+
+    const inputs = $("team-inputs-grid").querySelectorAll("input");
+    game.teams = Array.from(inputs).map(function (inp, idx) {
+      return inp.value.trim() || ("Team " + (idx + 1));
+    });
+    game.scores = new Array(game.teams.length).fill(0);
+    game.activeTeamIdx = 0;
+
+    game.tileCount = parseInt($("tile-slider").value, 10) || 16;
+    const parsedDecoys = parseInt($("decoy-select").value, 10);
+    game.decoyCount = Number.isNaN(parsedDecoys) ? 0 : parsedDecoys;
+    const parsedDefuse = parseInt($("defuse-rate-select").value, 10);
+    game.defuseChance = Number.isNaN(parsedDefuse) ? 75 : parsedDefuse;
+    const parsedTimer = parseInt($("timer-select").value, 10);
+    game.timerSeconds = Number.isNaN(parsedTimer) ? 0 : parsedTimer;
+
+    const indices = [];
+    for (let i = 0; i < game.tileCount; i++) indices.push(i);
+    const shuffledIndices = shuffle(indices);
+
+    game.bombIndex = shuffledIndices[0];
+    game.decoyIndices = shuffledIndices.slice(1, 1 + game.decoyCount);
+
+    game.revealedMap = new Array(game.tileCount).fill(false);
+    game.revealedTypes = new Array(game.tileCount).fill(null);
+    game.heatStamps = new Array(game.tileCount).fill(null);
+    game.assignedQuestions = shuffle(questionPool).slice(0, game.tileCount);
+
+    renderBoard();
+    updateScoreboard();
+    updateTurnBanner();
+
+    $("setup-screen").classList.add("hidden");
+    $("game-screen").classList.remove("hidden");
+  };
+
+  window.quitGame = function () {
+    if (confirm("End current game and return to setup?")) {
+      clearInterval(game.activeTimerInterval);
+      $("game-screen").classList.add("hidden");
+      $("setup-screen").classList.remove("hidden");
+    }
+  };
+
+  window.resetGame = function () {
+    clearInterval(game.activeTimerInterval);
+    $("gameover-modal").classList.add("hidden");
+    $("game-screen").classList.add("hidden");
+    $("setup-screen").classList.remove("hidden");
+  };
+
+  function renderBoard() {
+    const grid = $("board-grid");
+    grid.innerHTML = "";
+    const gridClass = game.tileCount <= 16 ? "grid-16" : (game.tileCount <= 20 ? "grid-20" : "grid-25");
+    grid.className = "tile-grid " + gridClass;
+
+    for (let i = 0; i < game.tileCount; i++) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tile-btn";
+
+      if (!game.revealedMap[i]) {
+        btn.textContent = i + 1;
+        (function (tileIdx) {
+          btn.addEventListener("click", function () {
+            openTileQuestion(tileIdx);
+          });
+        })(i);
+      } else {
+        btn.disabled = true;
+        const type = game.revealedTypes[i];
+
+        if (type === "bomb-defused") {
+          btn.classList.add("revealed-bomb");
+          btn.innerHTML = "💣";
+        } else if (type === "bomb-escaped") {
+          btn.classList.add("revealed-bomb");
+          btn.innerHTML = "💥";
+        } else if (type === "decoy") {
+          btn.classList.add("revealed-decoy");
+          btn.innerHTML = "🧨";
+        } else if (type === "missed") {
+          btn.classList.add("revealed-missed");
+          btn.innerHTML = "❌";
+        } else {
+          btn.classList.add("revealed-safe");
+          const stamp = game.heatStamps[i] || "—";
+          btn.innerHTML = "<span>✅</span><span class='tile-heat-stamp'>" + stamp + "</span>";
         }
+      }
+
+      grid.appendChild(btn);
+    }
+  }
+
+  function updateScoreboard() {
+    const sb = $("scoreboard");
+    sb.innerHTML = "";
+    game.teams.forEach(function (name, idx) {
+      const card = document.createElement("div");
+      card.className = "team-badge-card" + (idx === game.activeTeamIdx ? " active-turn" : "");
+      card.innerHTML =
+        '<div class="team-badge-name">' + escapeHTML(name) + '</div>' +
+        '<div class="team-badge-score">' + game.scores[idx] + ' pts</div>';
+      sb.appendChild(card);
+    });
+  }
+
+  function updateTurnBanner() {
+    $("active-team-name").textContent = game.teams[game.activeTeamIdx];
+  }
+
+  function calculateHeat(tileIdx) {
+    const cols = (game.tileCount === 16) ? 4 : 5;
+    const r1 = Math.floor(tileIdx / cols);
+    const c1 = tileIdx % cols;
+    const r2 = Math.floor(game.bombIndex / cols);
+    const c2 = game.bombIndex % cols;
+
+    const rowDiff = Math.abs(r1 - r2);
+    const colDiff = Math.abs(c1 - c2);
+    const dist = Math.sqrt(rowDiff * rowDiff + colDiff * colDiff);
+
+    if (rowDiff <= 1 && colDiff <= 1) return { emoji: "🔥🔥🔥", label: "Scorching Hot!" };
+    if (dist <= 2.25) return { emoji: "🔥", label: "Hot!" };
+    if (dist <= 3.25) return { emoji: "🙂", label: "Warm" };
+    if (dist <= 4.25) return { emoji: "😎", label: "Cool" };
+    return { emoji: "🥶", label: "Freezing Cold" };
+  }
+
+  function showNoticeModal(title, bodyHtml, statusType, onProceed) {
+    $("notice-title").textContent = title;
+    const bodyEl = $("notice-body");
+    bodyEl.className = "status-banner status-" + (statusType || "info");
+    bodyEl.innerHTML = bodyHtml;
+
+    $("btn-notice-proceed").onclick = function () {
+      $("notice-modal").classList.add("hidden");
+      if (typeof onProceed === "function") onProceed();
+    };
+    $("notice-modal").classList.remove("hidden");
+  }
+
+  // ========================================================================
+  // 6. QUESTION & ANSWER WORKFLOW
+  // ========================================================================
+
+  function openTileQuestion(tileIdx) {
+    game.currentTileIdx = tileIdx;
+    game.activeQuestion = game.assignedQuestions[tileIdx];
+    game.selectedOptionIdx = null;
+    game.answered = false;
+    game.lastAnswerCorrect = false;
+
+    $("modal-tile-tag").textContent = "Tile #" + (tileIdx + 1) + " — " + game.teams[game.activeTeamIdx];
+    $("modal-question-body").innerHTML = formatScienceText(game.activeQuestion.question);
+    $("modal-explanation-card").classList.add("hidden");
+    $("modal-explanation-content").innerHTML = "";
+
+    const submitBtn = $("btn-submit-answer");
+    submitBtn.disabled = true;
+    submitBtn.classList.remove("hidden");
+    $("btn-continue-turn").classList.add("hidden");
+
+    const list = $("modal-options-list");
+    list.innerHTML = "";
+    const letters = ["A", "B", "C", "D", "E", "F"];
+
+    game.activeQuestion.options.forEach(function (optText, idx) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-btn";
+      btn.innerHTML =
+        '<span class="opt-prefix">' + (letters[idx] || (idx + 1)) + '</span>' +
+        '<span>' + formatScienceText(optText) + '</span>';
+      btn.addEventListener("click", function () {
+        selectOption(idx);
       });
-    }
-  }
-}
+      list.appendChild(btn);
+    });
 
-// --- Spin Wheel Helper ---
-function spinWheel(winChancePercent, onComplete) {
-  const wheelEl = el.spinnerWheel;
-  const isWin = Math.random() * 100 < winChancePercent;
-  const [minAngle, maxAngle] = isWin ? SPINNER_WIN_RANGE : SPINNER_LOSE_RANGE;
-
-  // Pick random angle inside segment
-  const targetAngle = minAngle + Math.random() * (maxAngle - minAngle);
-
-  // Add 4-6 full spins
-  const fullSpins = 4 + Math.floor(Math.random() * 3);
-  const rotationMod = (360 - targetAngle) % 360;
-  const finalRotation = fullSpins * 360 + rotationMod;
-
-  // Reset wheel position without transition
-  wheelEl.classList.remove('spinning');
-  wheelEl.style.transform = 'rotate(0deg)';
-  void wheelEl.offsetWidth; // Force DOM reflow
-
-  // Trigger smooth spin
-  wheelEl.classList.add('spinning');
-  requestAnimationFrame(() => {
-    wheelEl.style.transform = `rotate(${finalRotation}deg)`;
-  });
-
-  setTimeout(() => {
-    onComplete(isWin);
-  }, 4100);
-}
-
-// --- Game Initialization ---
-function startGame() {
-  // Read players
-  const nameInputs = document.querySelectorAll('.player-name-input');
-  state.players = Array.from(nameInputs).map((input, idx) => ({
-    name: input.value.trim() || `Player ${idx + 1}`,
-    score: 0
-  }));
-  state.currentPlayerIndex = 0;
-
-  // Settings
-  state.gridSize = parseInt(el.gridSizeSlider.value, 10);
-  state.timeLimit = parseInt(el.timerSelect.value, 10);
-  state.heatMeterEnabled = isHeatMeterEnabled();
-  state.decoyCount = parseInt(el.decoySelect.value, 10);
-  state.spinnerMode = parseInt(el.spinnerSelect.value, 10);
-
-  // Reset board
-  state.revealedTiles = new Set();
-  state.availableQuestions = [...state.questionBank];
-
-  // Assign bomb & decoys
-  const indices = Array.from({ length: state.gridSize }, (_, i) => i);
-  // Fisher-Yates shuffle
-  for (let i = indices.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [indices[i], indices[j]] = [indices[j], indices[i]];
+    startTurnTimer();
+    $("question-modal").classList.remove("hidden");
   }
 
-  state.bombIndex = indices[0];
-  state.decoyIndices = new Set(indices.slice(1, 1 + state.decoyCount));
+  function selectOption(idx) {
+    if (game.answered) return;
+    game.selectedOptionIdx = idx;
 
-  // Toggle heat meter legend
-  if (state.heatMeterEnabled) {
-    el.heatLegend.classList.remove('hidden');
-  } else {
-    el.heatLegend.classList.add('hidden');
+    const buttons = $("modal-options-list").querySelectorAll(".option-btn");
+    buttons.forEach(function (btn, i) {
+      if (i === idx) btn.classList.add("selected");
+      else btn.classList.remove("selected");
+    });
+
+    $("btn-submit-answer").disabled = false;
   }
 
-  // Render game screen
-  renderGrid();
-  renderScoreboard();
-  updateTurnDisplay();
-  showScreen(el.gameScreen);
+  window.submitAnswer = function () {
+    if (game.selectedOptionIdx === null || game.answered) return;
+    clearInterval(game.activeTimerInterval);
+    game.answered = true;
 
-  startTurnTimer();
-}
+    const correctIdx = game.activeQuestion.correctIndex;
+    const isCorrect = (game.selectedOptionIdx === correctIdx);
+    game.lastAnswerCorrect = isCorrect;
 
-// --- Render Board Grid ---
-function renderGrid() {
-  el.tileGrid.innerHTML = '';
-  for (let i = 0; i < state.gridSize; i++) {
-    const tile = document.createElement('button');
-    tile.type = 'button';
-    tile.className = 'tile';
-    tile.dataset.index = i;
-    tile.textContent = `${i + 1}`;
-    tile.addEventListener('click', () => onTileClick(i));
-    el.tileGrid.appendChild(tile);
-  }
-}
-
-// --- Render Scoreboard ---
-function renderScoreboard() {
-  el.scoreboard.innerHTML = '';
-  state.players.forEach((player, idx) => {
-    const card = document.createElement('div');
-    card.className = 'player-card' + (idx === state.currentPlayerIndex ? ' active-player' : '');
-    card.innerHTML = `
-      <div class="player-name">${formatScienceText(player.name)}</div>
-      <div class="player-score">${player.score} pts</div>
-    `;
-    el.scoreboard.appendChild(card);
-  });
-}
-
-function updateTurnDisplay() {
-  const current = state.players[state.currentPlayerIndex];
-  el.currentTurnDisplay.textContent = `${current.name}'s Turn`;
-  renderScoreboard();
-}
-
-// --- Turn Timers ---
-function startTurnTimer() {
-  stopTurnTimer();
-  if (state.timeLimit === 0) {
-    el.globalTimerDisplay.classList.add('hidden');
-    el.modalTimer.classList.add('hidden');
-    return;
-  }
-
-  el.globalTimerDisplay.classList.remove('hidden');
-  el.modalTimer.classList.remove('hidden');
-  state.secondsRemaining = state.timeLimit;
-  updateTimerUI();
-
-  state.turnTimerId = setInterval(() => {
-    state.secondsRemaining--;
-    updateTimerUI();
-    if (state.secondsRemaining <= 0) {
-      stopTurnTimer();
-      handleTurnTimeout();
-    }
-  }, 1000);
-}
-
-function stopTurnTimer() {
-  if (state.turnTimerId) {
-    clearInterval(state.turnTimerId);
-    state.turnTimerId = null;
-  }
-}
-
-function updateTimerUI() {
-  el.timerValue.textContent = `${state.secondsRemaining}s`;
-  el.modalTimerValue.textContent = `${state.secondsRemaining}s`;
-  if (state.secondsRemaining <= 10) {
-    el.globalTimerDisplay.classList.add('low-time');
-    el.modalTimer.classList.add('low-time');
-  } else {
-    el.globalTimerDisplay.classList.remove('low-time');
-    el.modalTimer.classList.remove('low-time');
-  }
-}
-
-function handleTurnTimeout() {
-  // If question modal is open, force incorrect feedback
-  if (!el.questionModal.classList.contains('hidden')) {
-    revealAnswerFeedback(false, '⏰ Time ran out for this turn!');
-  } else {
-    showToast(`⏰ Time's up! Turn passes to next player.`, 3000);
-    passTurn();
-  }
-}
-
-// --- Tile Selection ---
-function onTileClick(tileIndex) {
-  if (state.revealedTiles.has(tileIndex)) return;
-
-  state.activeTileIndex = tileIndex;
-  openQuestionModal();
-}
-
-// --- Question Modal Logic ---
-function openQuestionModal() {
-  // Draw random question without repetition until pool is exhausted
-  if (state.availableQuestions.length === 0) {
-    state.availableQuestions = [...state.questionBank];
-  }
-  const qIdx = Math.floor(Math.random() * state.availableQuestions.length);
-  state.activeQuestion = state.availableQuestions.splice(qIdx, 1)[0];
-
-  // Render question text
-  el.questionText.innerHTML = formatScienceText(state.activeQuestion.question);
-
-  // Render options
-  el.optionsContainer.innerHTML = '';
-  state.activeQuestion.options.forEach((optText, optIdx) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'option-btn';
-    btn.innerHTML = formatScienceText(optText);
-    btn.addEventListener('click', () => selectOption(optIdx));
-    el.optionsContainer.appendChild(btn);
-  });
-
-  // Reset modal state
-  el.submitAnswerBtn.disabled = true;
-  el.submitAnswerBtn.classList.remove('hidden');
-  el.continueBtn.classList.add('hidden');
-  el.feedbackArea.classList.add('hidden');
-  el.feedbackText.textContent = '';
-  el.explanationText.textContent = '';
-
-  openOverlay(el.questionModal);
-}
-
-let selectedOption = null;
-function selectOption(index) {
-  selectedOption = index;
-  const buttons = el.optionsContainer.querySelectorAll('.option-btn');
-  buttons.forEach((btn, idx) => {
-    if (idx === index) btn.classList.add('selected');
-    else btn.classList.remove('selected');
-  });
-  el.submitAnswerBtn.disabled = false;
-}
-
-function submitAnswer() {
-  if (selectedOption === null) return;
-  const isCorrect = selectedOption === state.activeQuestion.correctIndex;
-  revealAnswerFeedback(isCorrect);
-}
-
-function revealAnswerFeedback(isCorrect, overrideMessage = null) {
-  stopTurnTimer();
-
-  const buttons = el.optionsContainer.querySelectorAll('.option-btn');
-  buttons.forEach((btn, idx) => {
-    btn.disabled = true;
-    if (idx === state.activeQuestion.correctIndex) {
-      btn.classList.add('correct');
-    } else if (idx === selectedOption) {
-      btn.classList.add('incorrect');
-    }
-  });
-
-  el.submitAnswerBtn.classList.add('hidden');
-  el.continueBtn.classList.remove('hidden');
-  el.feedbackArea.classList.remove('hidden');
-
-  if (isCorrect) {
-    el.feedbackText.innerHTML = '✅ Correct!';
-    el.feedbackText.className = 'feedback-text correct';
-  } else {
-    el.feedbackText.innerHTML = overrideMessage || '❌ Incorrect!';
-    el.feedbackText.className = 'feedback-text incorrect';
-  }
-
-  if (state.activeQuestion.explanation) {
-    el.explanationText.innerHTML = formatScienceText(state.activeQuestion.explanation);
-    el.explanationText.classList.remove('hidden');
-  } else {
-    el.explanationText.classList.add('hidden');
-  }
-
-  el.continueBtn.onclick = () => {
-    closeOverlay(el.questionModal);
-    if (isCorrect) {
-      handleCorrectAnswer(state.activeTileIndex);
-    } else {
-      passTurn();
-    }
-  };
-}
-
-// --- Tile Resolution after Correct Answer ---
-function handleCorrectAnswer(tileIndex) {
-  const tileEl = el.tileGrid.querySelector(`[data-index="${tileIndex}"]`);
-  state.revealedTiles.add(tileIndex);
-  tileEl.disabled = true;
-
-  // 1. Tile is the REAL BOMB
-  if (tileIndex === state.bombIndex) {
-    tileEl.classList.add('bomb');
-    tileEl.innerHTML = '💣';
-
-    // Check Defuse Spinner twist
-    if (state.spinnerMode < 100) {
-      triggerDefuseSpinner();
-    } else {
-      // 100% win rate / twist OFF
-      declareWinner(state.players[state.currentPlayerIndex]);
-    }
-    return;
-  }
-
-  // 2. Tile is a DECOY BOMB (+1 bonus point = 2 total)
-  if (state.decoyIndices.has(tileIndex)) {
-    tileEl.classList.add('decoy');
-    tileEl.innerHTML = '💥';
-    state.players[state.currentPlayerIndex].score += 2;
-    showToast('💥 FALSE ALARM! That was a decoy bomb. +1 bonus point!', 4000);
-    passTurn();
-    return;
-  }
-
-  // 3. Tile is a SAFE TILE (+1 point)
-  tileEl.classList.add('safe');
-  state.players[state.currentPlayerIndex].score += 1;
-
-  if (state.heatMeterEnabled) {
-    const dist = calculateDistance(tileIndex, state.bombIndex);
-    const maxDist = getMaxPossibleDistance(state.gridSize);
-    const emoji = getHeatEmoji(dist / maxDist);
-    tileEl.innerHTML = emoji;
-  } else {
-    tileEl.innerHTML = '✓';
-  }
-
-  passTurn();
-}
-
-// --- Spinner Twist Modal ---
-function triggerDefuseSpinner() {
-  state.isSpinning = false;
-  el.spinnerWheel.classList.remove('spinning');
-  el.spinnerWheel.style.transform = 'rotate(0deg)';
-  el.spinBtn.disabled = false;
-  el.spinBtn.classList.remove('hidden');
-  el.spinnerResultArea.classList.add('hidden');
-  el.spinnerContinueBtn.classList.add('hidden');
-
-  openOverlay(el.spinnerModal);
-
-  el.spinBtn.onclick = () => {
-    if (state.isSpinning) return;
-    state.isSpinning = true;
-    el.spinBtn.disabled = true;
-
-    spinWheel(state.spinnerMode, isWin => {
-      el.spinnerResultArea.classList.remove('hidden');
-      el.spinnerContinueBtn.classList.remove('hidden');
-
-      if (isWin) {
-        el.spinnerResultText.innerHTML = '🎉 DEFUSED! You win the game!';
-        el.spinnerResultText.className = 'spinner-result-text success';
-        el.spinnerContinueBtn.onclick = () => {
-          closeOverlay(el.spinnerModal);
-          declareWinner(state.players[state.currentPlayerIndex]);
-        };
-      } else {
-        el.spinnerResultText.innerHTML = '💥 BOOM! Defuse failed! The bomb has relocated!';
-        el.spinnerResultText.className = 'spinner-result-text failure';
-        el.spinnerContinueBtn.onclick = () => {
-          closeOverlay(el.spinnerModal);
-          // Restore unrevealed tile state for the old bomb position
-          const oldBombTile = el.tileGrid.querySelector(`[data-index="${state.bombIndex}"]`);
-          oldBombTile.classList.remove('bomb');
-          oldBombTile.classList.add('safe');
-          oldBombTile.innerHTML = '✓';
-
-          relocateBomb();
-          passTurn();
-        };
+    const buttons = $("modal-options-list").querySelectorAll(".option-btn");
+    buttons.forEach(function (btn, idx) {
+      btn.disabled = true;
+      if (idx === correctIdx) {
+        btn.classList.add("correct");
+      } else if (idx === game.selectedOptionIdx && !isCorrect) {
+        btn.classList.add("incorrect");
       }
     });
-  };
-}
 
-// --- Turn Rotation ---
-function passTurn() {
-  state.currentPlayerIndex = (state.currentPlayerIndex + 1) % state.players.length;
-  updateTurnDisplay();
-  startTurnTimer();
-}
+    $("modal-explanation-content").innerHTML = formatScienceText(game.activeQuestion.explanation);
+    $("modal-explanation-card").classList.remove("hidden");
 
-// --- End Game & Winner Celebration ---
-function declareWinner(winner) {
-  stopTurnTimer();
-  showScreen(el.endScreen);
-  el.winnerText.innerHTML = `🏆 ${formatScienceText(winner.name)} Defused the Bomb & Wins!`;
+    $("btn-submit-answer").classList.add("hidden");
+    $("btn-continue-turn").classList.remove("hidden");
 
-  // Dynamic final scoreboard
-  let existingScores = document.getElementById('final-scores-dynamic');
-  if (existingScores) existingScores.remove();
-
-  const scoreList = document.createElement('div');
-  scoreList.id = 'final-scores-dynamic';
-  scoreList.className = 'final-scores';
-
-  const sorted = [...state.players].sort((a, b) => b.score - a.score);
-  sorted.forEach(p => {
-    const row = document.createElement('div');
-    row.className = 'final-score-row';
-    row.innerHTML = `<span>${formatScienceText(p.name)}</span><span>${p.score} pts</span>`;
-    scoreList.appendChild(row);
-  });
-  el.winnerText.insertAdjacentElement('afterend', scoreList);
-
-  triggerConfetti();
-}
-
-function triggerConfetti() {
-  el.confettiContainer.innerHTML = '';
-  const colors = ['#e74c3c', '#2ecc71', '#3498db', '#f1c40f', '#9b59b6'];
-  for (let i = 0; i < 80; i++) {
-    const piece = document.createElement('div');
-    piece.className = 'confetti-piece';
-    piece.style.left = `${Math.random() * 100}%`;
-    piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-    piece.style.animationDelay = `${Math.random() * 2}s`;
-    piece.style.animationDuration = `${2 + Math.random() * 2}s`;
-    el.confettiContainer.appendChild(piece);
-  }
-}
-
-// --- Restart / Reset Handlers ---
-function restartCurrentGame() {
-  stopTurnTimer();
-  state.players.forEach(p => (p.score = 0));
-  state.currentPlayerIndex = 0;
-  state.revealedTiles.clear();
-  state.availableQuestions = [...state.questionBank];
-
-  // Re-shuffle bomb & decoys
-  const indices = Array.from({ length: state.gridSize }, (_, i) => i);
-  for (let i = indices.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [indices[i], indices[j]] = [indices[j], indices[i]];
-  }
-  state.bombIndex = indices[0];
-  state.decoyIndices = new Set(indices.slice(1, 1 + state.decoyCount));
-
-  renderGrid();
-  updateTurnDisplay();
-  showScreen(el.gameScreen);
-  startTurnTimer();
-}
-
-function returnToSetup() {
-  stopTurnTimer();
-  showScreen(el.setupScreen);
-}
-
-// --- Wire Up Event Listeners ---
-function init() {
-  // Player count change
-  el.numPlayers.addEventListener('change', renderPlayerNameInputs);
-  renderPlayerNameInputs();
-
-  // Grid size slider display update
-  el.gridSizeSlider.addEventListener('input', e => {
-    el.gridSizeValue.textContent = e.target.value;
-  });
-
-  // Source radio toggle
-  const toggleSourceView = () => {
-    if (el.sourceRadioUrl.checked) {
-      el.urlInputGroup.classList.remove('hidden');
-      el.uploadInputGroup.classList.add('hidden');
-    } else {
-      el.urlInputGroup.classList.add('hidden');
-      el.uploadInputGroup.classList.remove('hidden');
+    if (isCorrect) {
+      game.scores[game.activeTeamIdx] += 1;
+      updateScoreboard();
     }
   };
-  el.sourceRadioUrl.addEventListener('change', toggleSourceView);
-  el.sourceRadioUpload.addEventListener('change', toggleSourceView);
 
-  // Load preset sample button
-  el.loadPresetBtn.addEventListener('click', () => {
-    el.jsonFilename.value = SAMPLE_QUESTION_FILENAME;
-    loadQuestionsFromGithub(SAMPLE_QUESTION_FILENAME);
-  });
+  function startTurnTimer() {
+    clearInterval(game.activeTimerInterval);
+    const pill = $("modal-timer-pill");
+    const barTimer = $("turn-timer-display");
+    const countSpan = $("timer-count");
 
-  // Load questions button (supports Enter key in input)
-  el.loadQuestionsBtn.addEventListener('click', () => {
-    if (el.sourceRadioUrl.checked) {
-      loadQuestionsFromGithub(el.jsonFilename.value);
-    } else {
-      if (el.jsonUpload.files && el.jsonUpload.files[0]) {
-        loadQuestionsFromDisk(el.jsonUpload.files[0]);
+    if (game.timerSeconds <= 0) {
+      pill.classList.add("hidden");
+      barTimer.classList.add("hidden");
+      return;
+    }
+
+    game.timeRemaining = game.timerSeconds;
+    countSpan.textContent = game.timeRemaining;
+    pill.textContent = game.timeRemaining + "s";
+    pill.classList.remove("hidden");
+    barTimer.classList.remove("hidden");
+
+    game.activeTimerInterval = setInterval(function () {
+      game.timeRemaining--;
+      countSpan.textContent = game.timeRemaining;
+      pill.textContent = game.timeRemaining + "s";
+
+      if (game.timeRemaining <= 0) {
+        clearInterval(game.activeTimerInterval);
+        handleTimerExpired();
+      }
+    }, 1000);
+  }
+
+  function handleTimerExpired() {
+    if (game.answered) return;
+    game.answered = true;
+    game.lastAnswerCorrect = false;
+
+    const correctIdx = game.activeQuestion.correctIndex;
+    const buttons = $("modal-options-list").querySelectorAll(".option-btn");
+    buttons.forEach(function (btn, idx) {
+      btn.disabled = true;
+      if (idx === correctIdx) btn.classList.add("correct");
+    });
+
+    $("modal-explanation-content").innerHTML =
+      "<strong>⏰ Time expired!</strong><br>" + formatScienceText(game.activeQuestion.explanation);
+    $("modal-explanation-card").classList.remove("hidden");
+
+    $("btn-submit-answer").classList.add("hidden");
+    $("btn-continue-turn").classList.remove("hidden");
+  }
+
+  window.continueTurn = function () {
+    $("question-modal").classList.add("hidden");
+    const tileIdx = game.currentTileIdx;
+    game.revealedMap[tileIdx] = true;
+
+    if (tileIdx === game.bombIndex) {
+      if (game.lastAnswerCorrect) {
+        triggerBombSpinner(tileIdx);
       } else {
-        setLoadStatus('❌ Please choose a .json file from your device.', true);
+        triggerMissedBomb(tileIdx);
+      }
+    } else if (game.decoyIndices.indexOf(tileIdx) !== -1) {
+      triggerDecoyOutcome(tileIdx);
+    } else {
+      triggerSafeOutcome(tileIdx);
+    }
+  };
+
+  function triggerSafeOutcome(tileIdx) {
+    if (game.lastAnswerCorrect) {
+      const heat = calculateHeat(tileIdx);
+      game.revealedTypes[tileIdx] = "safe";
+      game.heatStamps[tileIdx] = heat.emoji;
+    } else {
+      game.revealedTypes[tileIdx] = "missed";
+      game.heatStamps[tileIdx] = null;
+    }
+    renderBoard();
+    advanceTurn();
+  }
+
+  function triggerDecoyOutcome(tileIdx) {
+    game.revealedTypes[tileIdx] = "decoy";
+    const teamName = escapeHTML(game.teams[game.activeTeamIdx]);
+
+    if (game.lastAnswerCorrect) {
+      game.scores[game.activeTeamIdx] += 1;
+      updateScoreboard();
+      renderBoard();
+      showNoticeModal(
+        "🧨 Decoy Bomb!",
+        "<strong>" + teamName + "</strong> answered correctly and uncovered a Decoy Bomb!<br>+1 Bonus Point awarded (<strong>+2 pts total</strong> for this turn).",
+        "warning",
+        advanceTurn
+      );
+    } else {
+      renderBoard();
+      showNoticeModal(
+        "🧨 Decoy Bomb (Missed)",
+        "<strong>" + teamName + "</strong> uncovered a Decoy Bomb, but missed the question.<br>No bonus points awarded.",
+        "info",
+        advanceTurn
+      );
+    }
+  }
+
+  function triggerMissedBomb(tileIdx) {
+    game.revealedTypes[tileIdx] = "bomb-escaped";
+    const teamName = escapeHTML(game.teams[game.activeTeamIdx]);
+    const relocated = relocateBomb();
+    renderBoard();
+
+    if (relocated) {
+      showNoticeModal(
+        "💥 Bomb Escaped!",
+        "<strong>" + teamName + "</strong> hit the Real Bomb but missed the question — defusal failed automatically.<br>The bomb relocated to a new hidden tile and <strong>all heat sensors have been wiped!</strong>",
+        "error",
+        advanceTurn
+      );
+    } else {
+      showNoticeModal(
+        "💥 Bomb Detonated!",
+        "<strong>" + teamName + "</strong> hit the Real Bomb on the last available tile and missed the question. Game over!",
+        "error",
+        finishGame
+      );
+    }
+  }
+
+  function triggerBombSpinner(tileIdx) {
+    const outcomeBox = $("spinner-outcome-box");
+    const proceedBtn = $("btn-spinner-proceed");
+    const wheel = $("spinner-wheel");
+    const teamName = escapeHTML(game.teams[game.activeTeamIdx]);
+
+    outcomeBox.classList.add("hidden");
+    proceedBtn.classList.add("hidden");
+    wheel.classList.remove("spinning");
+
+    $("spinner-title").textContent = "💣 REAL BOMB ENCOUNTERED!";
+    $("spinner-subtitle").textContent =
+      game.teams[game.activeTeamIdx] + " answered correctly! Spinning for defusal (" + game.defuseChance + "% chance)...";
+    $("spinner-modal").classList.remove("hidden");
+
+    setTimeout(function () {
+      wheel.classList.add("spinning");
+    }, 80);
+
+    setTimeout(function () {
+      const roll = Math.random() * 100;
+      const defused = (roll <= game.defuseChance);
+
+      outcomeBox.classList.remove("hidden");
+      proceedBtn.classList.remove("hidden");
+
+      if (defused) {
+        game.revealedTypes[tileIdx] = "bomb-defused";
+        game.scores[game.activeTeamIdx] += 2;
+        updateScoreboard();
+
+        outcomeBox.className = "status-banner status-success";
+        outcomeBox.innerHTML =
+          "🎉 <strong>BOMB DEFUSED!</strong><br>" +
+          teamName + " earns +2 Defusal Bonus Points (+3 total) and ends the round!";
+
+        proceedBtn.onclick = function () {
+          $("spinner-modal").classList.add("hidden");
+          renderBoard();
+          finishGame();
+        };
+      } else {
+        game.revealedTypes[tileIdx] = "bomb-escaped";
+        const relocated = relocateBomb();
+
+        outcomeBox.className = "status-banner status-error";
+        outcomeBox.innerHTML = relocated
+          ? "💥 <strong>DEFUSAL FAILED!</strong><br>The bomb relocated to a new hidden tile! <strong>All proximity heat sensors have been wiped!</strong>"
+          : "💥 <strong>DEFUSAL FAILED!</strong><br>No hidden tiles remain for the bomb to relocate to. Game over!";
+
+        proceedBtn.onclick = function () {
+          $("spinner-modal").classList.add("hidden");
+          renderBoard();
+          if (relocated) advanceTurn();
+          else finishGame();
+        };
+      }
+    }, 2100);
+  }
+
+  function relocateBomb() {
+    const candidates = [];
+    for (let i = 0; i < game.tileCount; i++) {
+      if (!game.revealedMap[i] && game.decoyIndices.indexOf(i) === -1) {
+        candidates.push(i);
       }
     }
-  });
+    game.heatStamps.fill(null);
 
-  el.jsonFilename.addEventListener('keydown', e => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      loadQuestionsFromGithub(el.jsonFilename.value);
+    if (candidates.length > 0) {
+      game.bombIndex = candidates[Math.floor(Math.random() * candidates.length)];
+      return true;
     }
-  });
+    game.bombIndex = -1;
+    return false;
+  }
 
-  el.jsonUpload.addEventListener('change', () => {
-    if (el.jsonUpload.files && el.jsonUpload.files[0]) {
-      loadQuestionsFromDisk(el.jsonUpload.files[0]);
+  function advanceTurn() {
+    const allRevealed = game.revealedMap.every(function (v) { return v === true; });
+    if (allRevealed) {
+      finishGame();
+      return;
     }
-  });
+    game.activeTeamIdx = (game.activeTeamIdx + 1) % game.teams.length;
+    updateScoreboard();
+    updateTurnBanner();
+  }
 
-  // Start game button
-  el.startGameBtn.addEventListener('click', startGame);
+  function finishGame() {
+    clearInterval(game.activeTimerInterval);
+    const container = $("rankings-container");
+    container.innerHTML = "";
 
-  // Submit answer
-  el.submitAnswerBtn.addEventListener('click', submitAnswer);
+    const standings = game.teams.map(function (name, idx) {
+      return { name: name, score: game.scores[idx] };
+    }).sort(function (a, b) {
+      return b.score - a.score;
+    });
 
-  // Restart / Setup buttons
-  el.restartBtn.addEventListener('click', () => {
-    if (confirm('Restart current game with the same settings?')) {
-      restartCurrentGame();
-    }
-  });
+    standings.forEach(function (team, idx) {
+      const row = document.createElement("div");
+      row.className = "rank-row" + (idx === 0 ? " winner" : "");
+      row.innerHTML =
+        "<span>" + (idx === 0 ? "🏆 " : "#" + (idx + 1) + " ") + escapeHTML(team.name) + "</span>" +
+        "<span>" + team.score + " pts</span>";
+      container.appendChild(row);
+    });
 
-  el.playAgainBtn.addEventListener('click', restartCurrentGame);
-  el.newSettingsBtn.addEventListener('click', returnToSetup);
+    $("gameover-modal").classList.remove("hidden");
+  }
 
-  // Load default sample question set automatically on page load
-  loadQuestionsFromGithub(SAMPLE_QUESTION_FILENAME);
-}
-
-// Run when DOM is ready
-document.addEventListener('DOMContentLoaded', init);
+})();
