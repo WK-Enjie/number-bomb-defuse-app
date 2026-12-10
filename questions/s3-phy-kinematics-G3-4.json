@@ -28,9 +28,9 @@
     },
     {
       "question": "What is the acceleration of a ball at its highest point when thrown vertically upwards (negligible air resistance)?",
-      "options": ["0 m/s²", "10 m/s² downwards", "10 m/s² upwards", "Depends on its mass"],
+      "options": ["0 m/s^2", "10 m/s^2 downwards", "10 m/s^2 upwards", "Depends on its mass"],
       "correctIndex": 1,
-      "explanation": "Gravity acts constantly throughout the flight. Even when velocity is momentarily zero at the peak, acceleration remains 10 m/s² downwards."
+      "explanation": "Gravity acts constantly throughout the flight. Even when velocity is momentarily zero at the peak, acceleration remains 10 m/s^2 downwards."
     },
     {
       "question": "An object moves at 10 m/s to the right, then reverses to move at 10 m/s to the left. What is the change in its speed?",
@@ -60,7 +60,7 @@
       "question": "A person walks 3 m East and then 4 m North. What are the total distance and magnitude of displacement?",
       "options": ["Distance 7 m, Displacement 5 m", "Distance 5 m, Displacement 7 m", "Both are 7 m", "Both are 5 m"],
       "correctIndex": 0,
-      "explanation": "Distance is the total path (3 + 4 = 7 m). Displacement is the straight-line distance (√(3² + 4²) = 5 m)."
+      "explanation": "Distance is the total path (3 + 4 = 7 m). Displacement is the straight-line distance (sqrt(3^2 + 4^2) = 5 m)."
     },
     {
       "question": "Which of the following strictly defines acceleration?",
@@ -82,7 +82,7 @@
     },
     {
       "question": "A car travels North at speed v, then turns and travels South at speed v. What is the magnitude of its change in velocity?",
-      "options": ["0", "v", "2v", "v²"],
+      "options": ["0", "v", "2v", "v^2"],
       "correctIndex": 2,
       "explanation": "Taking North as positive (+v) and South as negative (-v), the change is (-v) - (+v) = -2v. The magnitude is 2v."
     },
@@ -108,7 +108,7 @@
       "question": "When a ball is thrown vertically upwards, what happens to its velocity and acceleration during the ascent?",
       "options": ["Velocity decreases, acceleration is constant", "Both decrease", "Velocity constant, acceleration decreases", "Both are constant"],
       "correctIndex": 0,
-      "explanation": "Gravity constantly pulls downwards, so acceleration is constant (10 m/s² downwards). This causes the upward velocity to steadily decrease."
+      "explanation": "Gravity constantly pulls downwards, so acceleration is constant (10 m/s^2 downwards). This causes the upward velocity to steadily decrease."
     },
     {
       "question": "Which of the following pairs contains one scalar and one vector quantity?",
@@ -123,7 +123,34 @@
       "explanation": "As the raindrop speeds up, air resistance increases until it exactly equals the raindrop's weight, resulting in zero net force and constant velocity."
     },
     {
-      "question": "A ball is dropped from rest. What is true about its motion after exactly 1 second (no air resistance, g = 10 m/s²)?",
-      "options": ["Velocity is 5 m/s, acceleration is 5 m/s²", "Velocity is 10 m/s, acceleration is 10 m/s²", "Velocity is 0, acceleration is 10 m/s²", "Velocity is 10 m/s, acceleration is 0"],
+      "question": "A ball is dropped from rest. What is true about its motion after exactly 1 second (no air resistance, g = 10 m/s^2)?",
+      "options": ["Velocity is 5 m/s, acceleration is 5 m/s^2", "Velocity is 10 m/s, acceleration is 10 m/s^2", "Velocity is 0, acceleration is 10 m/s^2", "Velocity is 10 m/s, acceleration is 0"],
       "correctIndex": 1,
-      "explanation": "After 1 second, velocity = u
+      "explanation": "After 1 second, velocity = u + at = 0 + (10)(1) = 10 m/s. Acceleration due to gravity remains constant at 10 m/s^2."
+    },
+    {
+      "question": "If air resistance is directly proportional to velocity, what happens to the object's acceleration as it falls faster?",
+      "options": ["It increases", "It remains constant", "It decreases", "It becomes negative immediately"],
+      "correctIndex": 2,
+      "explanation": "As velocity increases, air resistance increases. This reduces the net downward force (Weight - Air Resistance), which in turn decreases acceleration."
+    },
+    {
+      "question": "A skydiver is falling at a constant terminal velocity. What is the magnitude of the resultant force acting on them?",
+      "options": ["Equal to weight", "Equal to air resistance", "Maximum", "Zero"],
+      "correctIndex": 3,
+      "explanation": "Constant velocity means there is no acceleration. According to Newton's Second Law (F=ma), if acceleration is zero, the resultant force must be zero."
+    },
+    {
+      "question": "An object is projected horizontally off a cliff. What is its vertical acceleration during the flight (ignoring air resistance)?",
+      "options": ["Zero", "Depends on horizontal speed", "10 m/s^2 downwards", "Increases over time"],
+      "correctIndex": 2,
+      "explanation": "Horizontal and vertical motions are independent. The vertical acceleration is always due to gravity, which is a constant 10 m/s^2 downwards."
+    },
+    {
+      "question": "Why does a crumpled piece of paper fall faster than a flat sheet of paper of the exact same mass?",
+      "options": ["It has less mass", "Gravity pulls it harder", "It has a higher density", "It experiences less air resistance"],
+      "correctIndex": 3,
+      "explanation": "The crumpled paper has a smaller surface area, which reduces the air resistance it experiences, allowing it to accelerate more before reaching terminal velocity."
+    }
+  ]
+}
