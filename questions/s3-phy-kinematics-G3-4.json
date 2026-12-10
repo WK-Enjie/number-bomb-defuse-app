@@ -232,5 +232,4 @@
       ],
       "correctIndex": 1,
       "explanation": "After 1 second, velocity = u + at = 0 + (10)(1) = 10 m/s. Acceleration due to gravity remains constant at 10 m/s²."
-    },
-    {
+    }
