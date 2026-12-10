@@ -1,0 +1,236 @@
+{
+  "topic": "Physics: Kinematics, Free Fall & Air Resistance (Conceptual)",
+  "level": "Secondary 3 O-Level Physics",
+  "questions": [
+    {
+      "question": "As a falling object's velocity increases, what happens to the air resistance acting on it?",
+      "options": [
+        "Decreases",
+        "Remains constant",
+        "Becomes zero",
+        "Increases"
+      ],
+      "correctIndex": 3,
+      "explanation": "Air resistance is dependent on speed. As the object falls faster, it collides with more air molecules per second, increasing the resistive force."
+    },
+    {
+      "question": "What is true about the forces acting on an object falling at terminal velocity?",
+      "options": [
+        "Weight is zero",
+        "Air resistance equals weight",
+        "Air resistance exceeds weight",
+        "Net force is maximum"
+      ],
+      "correctIndex": 1,
+      "explanation": "At terminal velocity, the upward air resistance force has increased until it perfectly balances the downward weight, resulting in zero net force."
+    },
+    {
+      "question": "Why does a heavier skydiver reach a higher terminal velocity than a lighter skydiver of the same shape?",
+      "options": [
+        "Requires higher speed to balance greater weight",
+        "Has less air resistance",
+        "Experiences no air resistance",
+        "Has lower gravitational pull"
+      ],
+      "correctIndex": 0,
+      "explanation": "A heavier skydiver has a greater weight. A higher velocity is required to generate enough air resistance to balance this larger weight."
+    },
+    {
+      "question": "Immediately after a skydiver opens their parachute, what is the direction of the net force?",
+      "options": [
+        "Becomes zero",
+        "Acts downwards",
+        "Remains unchanged",
+        "Acts upwards"
+      ],
+      "correctIndex": 3,
+      "explanation": "The parachute drastically increases air resistance, making it momentarily greater than weight. This creates an upward net force, causing deceleration."
+    },
+    {
+      "question": "What is the acceleration of a ball at its highest point when thrown vertically upwards (negligible air resistance)?",
+      "options": [
+        "0 m/s²",
+        "10 m/s² downwards",
+        "10 m/s² upwards",
+        "Depends on its mass"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gravity acts constantly throughout the flight. Even when velocity is momentarily zero at the peak, acceleration remains 10 m/s² downwards."
+    },
+    {
+      "question": "An object moves at 10 m/s to the right, then reverses to move at 10 m/s to the left. What is the change in its speed?",
+      "options": [
+        "0 m/s",
+        "10 m/s",
+        "20 m/s",
+        "-20 m/s"
+      ],
+      "correctIndex": 0,
+      "explanation": "Speed is a scalar quantity (magnitude only). The initial speed is 10 m/s and the final speed is 10 m/s, so the change in speed is 0 m/s."
+    },
+    {
+      "question": "What does the velocity-time graph of an object falling from rest with air resistance look like?",
+      "options": [
+        "Straight line through origin",
+        "Curve with decreasing gradient",
+        "Horizontal line from start",
+        "Curve with increasing gradient"
+      ],
+      "correctIndex": 1,
+      "explanation": "The gradient represents acceleration. As air resistance increases, acceleration decreases, so the curve starts steep and gradually flattens out."
+    },
+    {
+      "question": "What is the net force on a falling object just before it reaches terminal velocity?",
+      "options": [
+        "Downwards and decreasing",
+        "Zero",
+        "Upwards and increasing",
+        "Constant downwards"
+      ],
+      "correctIndex": 0,
+      "explanation": "Weight is still greater than air resistance, so the net force is downwards. However, as air resistance grows, this net downward force decreases."
+    },
+    {
+      "question": "Why do a feather and a hammer fall at the same rate in a vacuum?",
+      "options": [
+        "The vacuum has weaker gravity",
+        "The hammer is lighter in a vacuum",
+        "Both experience the same acceleration",
+        "The feather has more mass in a vacuum"
+      ],
+      "correctIndex": 2,
+      "explanation": "In a vacuum, there is no air resistance. All objects near Earth's surface experience the same constant acceleration due to gravity, regardless of mass."
+    },
+    {
+      "question": "A person walks 3 m East and then 4 m North. What are the total distance and magnitude of displacement?",
+      "options": [
+        "Distance 7 m, Displacement 5 m",
+        "Distance 5 m, Displacement 7 m",
+        "Both are 7 m",
+        "Both are 5 m"
+      ],
+      "correctIndex": 0,
+      "explanation": "Distance is the total path (3 + 4 = 7 m). Displacement is the straight-line distance (√(3² + 4²) = 5 m)."
+    },
+    {
+      "question": "Which of the following strictly defines acceleration?",
+      "options": [
+        "Rate of change of distance",
+        "Total distance over time",
+        "Rate of change of velocity",
+        "Change in speed only"
+      ],
+      "correctIndex": 2,
+      "explanation": "Acceleration is a vector quantity defined specifically as the rate of change of velocity with respect to time."
+    },
+    {
+      "question": "Why does an object's velocity remain constant once it reaches terminal velocity?",
+      "options": [
+        "Gravity stops acting",
+        "Mass becomes zero",
+        "Air resistance becomes zero",
+        "Resultant force is zero"
+      ],
+      "correctIndex": 3,
+      "explanation": "According to Newton's First Law, an object maintains a constant velocity when the resultant (net) force acting on it is exactly zero."
+    },
+    {
+      "question": "In the absence of air resistance, how does the mass of an object affect its acceleration during free fall?",
+      "options": [
+        "Heavier falls faster",
+        "Acceleration is independent of mass",
+        "Lighter falls faster",
+        "Acceleration depends on shape"
+      ],
+      "correctIndex": 1,
+      "explanation": "Without air resistance, all objects experience the same gravitational acceleration (g), regardless of their mass or shape."
+    },
+    {
+      "question": "A car travels North at speed v, then turns and travels South at speed v. What is the magnitude of its change in velocity?",
+      "options": [
+        "0",
+        "v",
+        "2v",
+        "v²"
+      ],
+      "correctIndex": 2,
+      "explanation": "Taking North as positive (+v) and South as negative (-v), the change is (-v) - (+v) = -2v. The magnitude is 2v."
+    },
+    {
+      "question": "What does the gradient of a displacement-time graph represent?",
+      "options": [
+        "Acceleration",
+        "Velocity",
+        "Distance",
+        "Time"
+      ],
+      "correctIndex": 1,
+      "explanation": "The gradient is the change in displacement divided by the change in time, which is the definition of velocity."
+    },
+    {
+      "question": "What does the area under a velocity-time graph represent?",
+      "options": [
+        "Acceleration",
+        "Time",
+        "Force",
+        "Displacement"
+      ],
+      "correctIndex": 3,
+      "explanation": "The area under a velocity-time graph represents the total displacement (or distance, if motion is in one direction) travelled."
+    },
+    {
+      "question": "Two objects have the same shape and size but different masses. Falling through air, which reaches a higher terminal velocity?",
+      "options": [
+        "Heavier reaches higher terminal velocity",
+        "Lighter reaches higher terminal velocity",
+        "Both reach same terminal velocity",
+        "Neither reaches terminal velocity"
+      ],
+      "correctIndex": 0,
+      "explanation": "The heavier object has a greater weight, requiring a higher speed to generate enough air resistance to balance that weight."
+    },
+    {
+      "question": "When a ball is thrown vertically upwards, what happens to its velocity and acceleration during the ascent?",
+      "options": [
+        "Velocity decreases, acceleration is constant",
+        "Both decrease",
+        "Velocity constant, acceleration decreases",
+        "Both are constant"
+      ],
+      "correctIndex": 0,
+      "explanation": "Gravity constantly pulls downwards, so acceleration is constant (10 m/s² downwards). This causes the upward velocity to steadily decrease."
+    },
+    {
+      "question": "Which of the following pairs contains one scalar and one vector quantity?",
+      "options": [
+        "Speed and distance",
+        "Mass and time",
+        "Velocity and acceleration",
+        "Distance and displacement"
+      ],
+      "correctIndex": 3,
+      "explanation": "Distance is a scalar (magnitude only), while displacement is a vector (magnitude and specific direction). The other pairs contain either two scalars or two vectors."
+    },
+    {
+      "question": "Why does a falling raindrop eventually stop accelerating and fall at a constant speed?",
+      "options": [
+        "It runs out of gravity",
+        "Its mass decreases",
+        "Air resistance increases until it balances weight",
+        "It hits the ground"
+      ],
+      "correctIndex": 2,
+      "explanation": "As the raindrop speeds up, air resistance increases until it exactly equals the raindrop's weight, resulting in zero net force and constant velocity."
+    },
+    {
+      "question": "A ball is dropped from rest. What is true about its motion after exactly 1 second (no air resistance, g = 10 m/s²)?",
+      "options": [
+        "Velocity is 5 m/s, acceleration is 5 m/s²",
+        "Velocity is 10 m/s, acceleration is 10 m/s²",
+        "Velocity is 0, acceleration is 10 m/s²",
+        "Velocity is 10 m/s, acceleration is 0"
+      ],
+      "correctIndex": 1,
+      "explanation": "After 1 second, velocity = u + at = 0 + (10)(1) = 10 m/s. Acceleration due to gravity remains constant at 10 m/s²."
+    },
+    {
