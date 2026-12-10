@@ -1,0 +1,281 @@
+{
+  "topic": "Chemistry: Periodic Trends and Group Properties",
+  "level": "Secondary 3/4 Combined Science",
+  "questions": [
+    {
+      "question": "Why does atomic radius increase as you move down Group 1?",
+      "options": [
+        "More electron shells are added",
+        "Nuclear charge decreases",
+        "Atoms gain more protons only",
+        "Electrons are pulled closer to the nucleus"
+      ],
+      "correctIndex": 0,
+      "explanation": "As you go down a group, each element has an additional principal energy level (electron shell), making the atom larger."
+    },
+    {
+      "question": "Why does atomic radius decrease as you move across Period 3 from left to right?",
+      "options": [
+        "New electron shells are added",
+        "Nuclear charge increases, pulling electrons closer",
+        "The number of neutrons decreases",
+        "Electrons repel each other more strongly"
+      ],
+      "correctIndex": 1,
+      "explanation": "Across a period, protons are added to the nucleus, increasing the positive charge and pulling the same number of electron shells closer."
+    },
+    {
+      "question": "Why does the reactivity of alkali metals increase down Group 1?",
+      "options": [
+        "They have more protons",
+        "Their melting points increase",
+        "The outer electron is further from the nucleus and more readily lost",
+        "They become more dense"
+      ],
+      "correctIndex": 2,
+      "explanation": "The outermost electron is further from the attractive force of the nucleus, meaning it is more readily lost during a chemical reaction."
+    },
+    {
+      "question": "Why does the reactivity of halogens decrease down Group 17?",
+      "options": [
+        "They become less dense",
+        "Their boiling points decrease",
+        "They have fewer electron shells",
+        "It is harder to gain an outer electron"
+      ],
+      "correctIndex": 3,
+      "explanation": "As atomic radius increases down the group, the nucleus has less pull on incoming electrons, making it harder to gain one."
+    },
+    {
+      "question": "What is the physical state and color of bromine at room temperature?",
+      "options": [
+        "Red-brown liquid",
+        "Pale green gas",
+        "Grey solid",
+        "Colorless gas"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bromine is the only non-metal that is a liquid at room temperature, and it has a distinctive red-brown color."
+    },
+    {
+      "question": "What is observed when chlorine water is added to aqueous potassium bromide?",
+      "options": [
+        "No visible change",
+        "The solution turns orange-brown",
+        "A white precipitate forms",
+        "The solution turns purple"
+      ],
+      "correctIndex": 1,
+      "explanation": "Chlorine is more reactive than bromine and displaces it, forming aqueous bromine, which is orange-brown."
+    },
+    {
+      "question": "Which of the following is a characteristic property of transition metals?",
+      "options": [
+        "They are highly reactive with water",
+        "They are all gases at room temperature",
+        "They form colored compounds",
+        "They have low melting points"
+      ],
+      "correctIndex": 2,
+      "explanation": "Transition metals are known for forming colored compounds, having variable oxidation states, and acting as catalysts."
+    },
+    {
+      "question": "Why are noble gases generally unreactive?",
+      "options": [
+        "They have high melting points",
+        "They are all diatomic molecules",
+        "They are very dense",
+        "They have a full outer electron shell"
+      ],
+      "correctIndex": 3,
+      "explanation": "Noble gases have a stable, full outer shell of electrons, so they do not need to gain, lose, or share electrons."
+    },
+    {
+      "question": "What are the products when sodium reacts with cold water?",
+      "options": [
+        "Sodium hydroxide and hydrogen gas",
+        "Sodium oxide and oxygen gas",
+        "Sodium chloride and hydrogen gas",
+        "Sodium hydroxide and oxygen gas"
+      ],
+      "correctIndex": 0,
+      "explanation": "Alkali metals react with water to produce an alkaline metal hydroxide and hydrogen gas."
+    },
+    {
+      "question": "How does the melting point change as you move down Group 1 (alkali metals)?",
+      "options": [
+        "It remains constant",
+        "It decreases",
+        "It increases",
+        "It fluctuates randomly"
+      ],
+      "correctIndex": 1,
+      "explanation": "The metallic bonds become weaker as the atoms get larger, so less energy is needed to melt them."
+    },
+    {
+      "question": "How does the melting point change as you move down Group 17 (halogens)?",
+      "options": [
+        "It remains constant",
+        "It decreases",
+        "It increases",
+        "It fluctuates randomly"
+      ],
+      "correctIndex": 2,
+      "explanation": "The intermolecular forces between the larger halogen molecules become stronger, requiring more energy to melt."
+    },
+    {
+      "question": "Which of the following substances is a good conductor of electricity?",
+      "options": [
+        "Solid sulfur",
+        "Solid iodine",
+        "Argon gas",
+        "Solid copper metal"
+      ],
+      "correctIndex": 3,
+      "explanation": "Copper is a transition metal with delocalized electrons that can move freely and conduct electricity."
+    },
+    {
+      "question": "Will iodine displace bromine from an aqueous solution of potassium bromide?",
+      "options": [
+        "No, iodine is less reactive than bromine",
+        "Yes, iodine is more reactive",
+        "Yes, but only when heated",
+        "No, because they are both halogens"
+      ],
+      "correctIndex": 0,
+      "explanation": "A halogen can only displace a less reactive halogen below it in Group 17. Iodine is below bromine, so no reaction occurs."
+    },
+    {
+      "question": "Which transition metal is commonly used as a catalyst in the Haber process to make ammonia?",
+      "options": [
+        "Copper",
+        "Iron",
+        "Zinc",
+        "Nickel"
+      ],
+      "correctIndex": 1,
+      "explanation": "Iron is the specific transition metal catalyst used to speed up the reaction between nitrogen and hydrogen."
+    },
+    {
+      "question": "Which noble gas is commonly used in light bulbs to prevent the tungsten filament from oxidizing?",
+      "options": [
+        "Helium",
+        "Neon",
+        "Argon",
+        "Krypton"
+      ],
+      "correctIndex": 2,
+      "explanation": "Argon is unreactive and relatively cheap, making it ideal for creating an inert atmosphere in light bulbs."
+    },
+    {
+      "question": "Why is potassium stored under oil in the laboratory?",
+      "options": [
+        "To keep it shiny",
+        "To prevent it from evaporating",
+        "To make it easier to cut",
+        "To prevent reaction with air and moisture"
+      ],
+      "correctIndex": 3,
+      "explanation": "Potassium is highly reactive with both oxygen and water vapor in the air, so oil acts as a protective barrier."
+    },
+    {
+      "question": "Which of the following atoms has the largest atomic radius?",
+      "options": [
+        "Potassium",
+        "Sodium",
+        "Chlorine",
+        "Argon"
+      ],
+      "correctIndex": 0,
+      "explanation": "Potassium is at the bottom left of this selection (Period 4, Group 1), giving it the most electron shells and largest radius."
+    },
+    {
+      "question": "What is the color of chlorine gas at room temperature?",
+      "options": [
+        "Purple",
+        "Pale green",
+        "Red-brown",
+        "Colorless"
+      ],
+      "correctIndex": 1,
+      "explanation": "Chlorine is a pale green, toxic gas at room temperature."
+    },
+    {
+      "question": "What is unique about the oxidation states of transition metals compared to Group 1 metals?",
+      "options": [
+        "They only have an oxidation state of +1",
+        "They cannot form ions",
+        "They can have variable oxidation states",
+        "They always have an oxidation state of zero"
+      ],
+      "correctIndex": 2,
+      "explanation": "Unlike Group 1 metals which strictly form +1 ions, transition metals can form ions with different charges (e.g., Fe²⁺ and Fe³⁺)."
+    },
+    {
+      "question": "Which equation represents a valid halogen displacement reaction?",
+      "options": [
+        "Br₂ + 2NaCl → 2NaBr + Cl₂",
+        "I₂ + 2KBr → 2KI + Br₂",
+        "Cl₂ + 2NaF → 2NaCl + F₂",
+        "Cl₂ + 2NaBr → 2NaCl + Br₂"
+      ],
+      "correctIndex": 3,
+      "explanation": "Chlorine is more reactive than bromine, so it can displace bromine from its salt. The other options show less reactive halogens trying to displace more reactive ones."
+    },
+    {
+      "question": "How does the density of alkali metals generally change as you move down Group 1?",
+      "options": [
+        "It generally increases",
+        "It generally decreases",
+        "It remains exactly the same",
+        "It drops to zero"
+      ],
+      "correctIndex": 0,
+      "explanation": "Although atomic size increases, the mass of the nucleus increases at a faster rate, leading to a general increase in density."
+    },
+    {
+      "question": "What is the molecular structure of neon gas?",
+      "options": [
+        "Diatomic",
+        "Monoatomic",
+        "Giant covalent",
+        "Giant ionic"
+      ],
+      "correctIndex": 1,
+      "explanation": "Noble gases exist as single, uncombined atoms (monoatomic) because their outer electron shells are already full."
+    },
+    {
+      "question": "Do solid halogens (like solid iodine) conduct electricity?",
+      "options": [
+        "Yes, very well",
+        "Yes, but only when melted",
+        "No, they are non-metals",
+        "Yes, but only in water"
+      ],
+      "correctIndex": 2,
+      "explanation": "Halogens are non-metals and do not have free-moving electrons or ions in their solid state, so they cannot conduct electricity."
+    },
+    {
+      "question": "Which of the following alkali metals reacts most violently with water?",
+      "options": [
+        "Lithium",
+        "Sodium",
+        "Magnesium",
+        "Potassium"
+      ],
+      "correctIndex": 3,
+      "explanation": "Reactivity increases down Group 1. Potassium is lower than lithium and sodium, so it reacts most violently. (Magnesium is not an alkali metal)."
+    },
+    {
+      "question": "Elements in the same group of the Periodic Table have similar chemical properties because they have the same...",
+      "options": [
+        "Number of valence electrons",
+        "Number of electron shells",
+        "Atomic mass",
+        "Number of protons"
+      ],
+      "correctIndex": 0,
+      "explanation": "The number of electrons in the outermost shell determines how an element will bond and react chemically."
+    }
+  ]
+}

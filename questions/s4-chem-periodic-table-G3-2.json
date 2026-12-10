@@ -1,0 +1,246 @@
+{
+  "topic": "Chemistry: Periodic Trends and Group Properties (Application)",
+  "level": "Secondary 3/4 Combined Science",
+  "questions": [
+    {
+      "question": "The ions O²⁻, F⁻, Na⁺, and Mg²⁺ all have 10 electrons. Which ion has the largest atomic radius?",
+      "options": ["O²⁻", "F⁻", "Na⁺", "Mg²⁺"],
+      "correctIndex": 0,
+      "explanation": "They are isoelectronic. O²⁻ has the fewest protons (8), so the nucleus has the weakest pull on the 10 electrons, making it the largest."
+    },
+    {
+      "question": "Based on Group 1 trends, how would rubidium (below potassium) react with water?",
+      "options": [
+        "Slower than potassium",
+        "More vigorously than potassium",
+        "It would not react at all",
+        "It would form an acidic solution"
+      ],
+      "correctIndex": 1,
+      "explanation": "Reactivity increases down Group 1 because the outer electron is more readily lost. Rubidium will react more violently than potassium."
+    },
+    {
+      "question": "Halogen X displaces bromine from aqueous potassium bromide, but does not displace fluorine from potassium fluoride. What is X?",
+      "options": ["Fluorine", "Iodine", "Chlorine", "Astatine"],
+      "correctIndex": 2,
+      "explanation": "X must be more reactive than bromine (to displace it) but less reactive than fluorine. Chlorine fits this position in Group 17."
+    },
+    {
+      "question": "Why do the melting and boiling points of halogens increase down Group 17?",
+      "options": [
+        "The covalent bonds become stronger",
+        "The atoms become more metallic",
+        "The number of protons decreases",
+        "Intermolecular forces become stronger"
+      ],
+      "correctIndex": 3,
+      "explanation": "As halogen molecules get larger, their electron clouds become more polarizable, leading to stronger intermolecular forces that require more energy to overcome."
+    },
+    {
+      "question": "Element M forms a blue aqueous solution, has a high melting point, and acts as a catalyst. What is M most likely to be?",
+      "options": ["Copper", "Sodium", "Sulfur", "Argon"],
+      "correctIndex": 0,
+      "explanation": "These are classic properties of a transition metal. Copper specifically forms characteristic blue solutions (e.g., Cu²⁺ ions)."
+    },
+    {
+      "question": "Why is argon gas used to create a shield during the welding of metals?",
+      "options": [
+        "It is highly flammable",
+        "It is chemically inert",
+        "It reacts to form a strong alloy",
+        "It has a very high density"
+      ],
+      "correctIndex": 1,
+      "explanation": "Argon is a noble gas with a full outer shell, making it unreactive. It prevents the hot metal from reacting with oxygen in the air."
+    },
+    {
+      "question": "Why does solid sodium chloride not conduct electricity, but molten sodium chloride does?",
+      "options": [
+        "Solid has no ions",
+        "Molten has free-moving electrons",
+        "Ions are fixed in solid, but free to move when molten",
+        "Solid sodium chloride is a metal"
+      ],
+      "correctIndex": 2,
+      "explanation": "In the solid state, ions are locked in a rigid lattice. When molten, the lattice breaks down, allowing ions to move and carry charge."
+    },
+    {
+      "question": "Why does atomic radius decrease across Period 3 from sodium to argon?",
+      "options": [
+        "New electron shells are added",
+        "Nuclear charge increases, pulling electrons closer",
+        "The number of neutrons decreases",
+        "Electrons repel each other more strongly"
+      ],
+      "correctIndex": 1,
+      "explanation": "Protons are added to the nucleus across the period, increasing the positive nuclear charge, which pulls the same number of electron shells closer."
+    },
+    {
+      "question": "Why does the reactivity of alkali metals increase down Group 1?",
+      "options": [
+        "The outer electron is further from the nucleus and more readily lost",
+        "They have more protons",
+        "Their melting points increase",
+        "They become more dense"
+      ],
+      "correctIndex": 0,
+      "explanation": "The outermost electron is further from the attractive force of the nucleus and shielded by inner shells, so it is more readily lost."
+    },
+    {
+      "question": "Chlorine gas is bubbled through aqueous potassium iodide. What is the observed color change?",
+      "options": [
+        "Purple to colorless",
+        "Colorless to brown",
+        "Green to yellow",
+        "No visible change"
+      ],
+      "correctIndex": 1,
+      "explanation": "Chlorine displaces iodine because it is more reactive. The formation of aqueous iodine turns the colorless solution brown."
+    },
+    {
+      "question": "Why are noble gases generally unreactive under normal conditions?",
+      "options": [
+        "They have high melting points",
+        "They are all diatomic molecules",
+        "They have a stable, full outer electron shell",
+        "They are very dense"
+      ],
+      "correctIndex": 2,
+      "explanation": "Noble gases have a complete outer shell of electrons (an octet, or duplet for helium), so they do not need to gain, lose, or share electrons."
+    },
+    {
+      "question": "Why are alkali metals like sodium and potassium stored under oil in the laboratory?",
+      "options": [
+        "To keep them shiny",
+        "To prevent them from evaporating",
+        "To make them easier to cut",
+        "To prevent reaction with air and moisture"
+      ],
+      "correctIndex": 3,
+      "explanation": "Alkali metals are highly reactive with both oxygen and water vapor in the air. Oil acts as a protective, impermeable barrier."
+    },
+    {
+      "question": "Which of the following is a unique characteristic of transition metals compared to Group 1 metals?",
+      "options": [
+        "They can have variable oxidation states",
+        "They only form +1 ions",
+        "They cannot form compounds",
+        "They always have an oxidation state of zero"
+      ],
+      "correctIndex": 0,
+      "explanation": "Unlike Group 1 metals which strictly form +1 ions, transition metals can form ions with different charges (e.g., Fe²⁺ and Fe³⁺)."
+    },
+    {
+      "question": "Why is iodine a solid at room temperature while chlorine is a gas?",
+      "options": [
+        "Iodine has stronger covalent bonds",
+        "Iodine molecules have stronger intermolecular forces",
+        "Chlorine is a metal",
+        "Iodine has fewer electrons"
+      ],
+      "correctIndex": 1,
+      "explanation": "Iodine molecules are much larger than chlorine molecules, resulting in stronger intermolecular forces that hold them together as a solid."
+    },
+    {
+      "question": "A student drops a small piece of sodium into water containing universal indicator. What is observed?",
+      "options": [
+        "It sinks and the solution turns red",
+        "It floats, fizzes, and the solution turns blue/purple",
+        "It floats, fizzes, and the solution turns yellow",
+        "It sinks and the solution stays green"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sodium is less dense than water (floats), reacts to produce hydrogen gas (fizzes), and forms sodium hydroxide, an alkali (turns indicator blue/purple)."
+    },
+    {
+      "question": "How does the density of alkali metals generally change as you move down Group 1?",
+      "options": [
+        "It generally decreases",
+        "It remains exactly the same",
+        "It drops to zero",
+        "It generally increases"
+      ],
+      "correctIndex": 3,
+      "explanation": "Although atomic size increases, the mass of the nucleus increases at a faster rate, leading to a general increase in density down the group."
+    },
+    {
+      "question": "An unknown element is soft, has a low melting point, reacts violently with water, and forms a +1 ion. Which group does it belong to?",
+      "options": ["Group 1", "Group 7", "Group 0", "Transition metals"],
+      "correctIndex": 0,
+      "explanation": "These are the defining physical and chemical properties of the alkali metals in Group 1."
+    },
+    {
+      "question": "Why does solid iodine not conduct electricity?",
+      "options": [
+        "It is a metal",
+        "It has no free-moving charged particles",
+        "It is a liquid at room temperature",
+        "It reacts with the electrodes"
+      ],
+      "correctIndex": 1,
+      "explanation": "Iodine is a simple molecular non-metal. It has no free-moving electrons or ions to carry an electrical current."
+    },
+    {
+      "question": "Why is a neutral sodium atom (Na) larger than a sodium ion (Na⁺)?",
+      "options": [
+        "Na⁺ has more protons",
+        "Na has an extra, fully occupied electron shell",
+        "Na⁺ has more neutrons",
+        "Na has a higher nuclear charge"
+      ],
+      "correctIndex": 1,
+      "explanation": "When Na loses its outermost electron to become Na⁺, it loses an entire electron shell, making the ion significantly smaller."
+    },
+    {
+      "question": "Which halogen will react most vigorously and explosively with hydrogen gas?",
+      "options": ["Iodine", "Bromine", "Chlorine", "Fluorine"],
+      "correctIndex": 3,
+      "explanation": "Reactivity of halogens increases up Group 17. Fluorine is the most reactive and reacts explosively with hydrogen even in the dark."
+    },
+    {
+      "question": "Vanadium(V) oxide is used in the Contact Process. What type of element is vanadium?",
+      "options": ["Alkali metal", "Halogen", "Noble gas", "Transition metal"],
+      "correctIndex": 3,
+      "explanation": "Vanadium is a transition metal, which are frequently used as catalysts in industrial chemical processes."
+    },
+    {
+      "question": "Why do lithium, sodium, and potassium float on the surface of water?",
+      "options": [
+        "They are less dense than water",
+        "They are more dense than water",
+        "They are gases",
+        "They are magnetic"
+      ],
+      "correctIndex": 0,
+      "explanation": "All Group 1 alkali metals have a density lower than that of water (1 g/cm³), causing them to float."
+    },
+    {
+      "question": "Bromine water is added to aqueous potassium chloride. What is the expected observation?",
+      "options": [
+        "The solution turns brown",
+        "A white precipitate forms",
+        "No visible change",
+        "The solution turns purple"
+      ],
+      "correctIndex": 2,
+      "explanation": "Bromine is less reactive than chlorine, so it cannot displace chloride ions. Therefore, no reaction occurs."
+    },
+    {
+      "question": "Which element in Period 3 has the smallest atomic radius?",
+      "options": ["Sodium", "Magnesium", "Phosphorus", "Chlorine"],
+      "correctIndex": 3,
+      "explanation": "Atomic radius decreases across a period due to increasing nuclear charge pulling the same number of electron shells closer. Chlorine is furthest right."
+    },
+    {
+      "question": "An unknown metal chloride forms a green precipitate with aqueous sodium hydroxide. What is a likely property of this metal?",
+      "options": [
+        "It is a Group 1 alkali metal",
+        "It is a noble gas",
+        "It is a halogen",
+        "It is a transition metal"
+      ],
+      "correctIndex": 3,
+      "explanation": "Forming a colored precipitate (like green for Fe²⁺ or Ni²⁺) is a characteristic property of transition metal compounds."
+    }
+  ]
+}
