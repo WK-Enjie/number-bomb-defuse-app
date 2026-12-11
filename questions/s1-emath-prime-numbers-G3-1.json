@@ -1,0 +1,186 @@
+{
+  "topic": "Mathematics: Prime Factorisation (Expanded Form)",
+  "level": "Primary 6 / Secondary 1 Mathematics",
+  "questions": [
+    {
+      "question": "Express 12 as a product of prime numbers.",
+      "options": ["2 × 2 × 3", "2 × 6", "2 × 2 × 2", "3 × 4"],
+      "correctIndex": 0,
+      "explanation": "12 = 2 × 6, but 6 is not prime. The correct prime factorisation is 2 × 2 × 3."
+    },
+    {
+      "question": "Express 18 as a product of prime numbers.",
+      "options": ["2 × 9", "2 × 3 × 3", "2 × 2 × 3", "3 × 6"],
+      "correctIndex": 1,
+      "explanation": "18 = 2 × 9, but 9 is not prime. The correct prime factorisation is 2 × 3 × 3."
+    },
+    {
+      "question": "Express 20 as a product of prime numbers.",
+      "options": ["2 × 10", "4 × 5", "2 × 2 × 5", "2 × 2 × 2"],
+      "correctIndex": 2,
+      "explanation": "20 = 2 × 10, but 10 is not prime. The correct prime factorisation is 2 × 2 × 5."
+    },
+    {
+      "question": "Express 24 as a product of prime numbers.",
+      "options": ["2 × 3 × 4", "2 × 2 × 2 × 2", "3 × 8", "2 × 2 × 2 × 3"],
+      "correctIndex": 3,
+      "explanation": "Options with 4 or 8 are incorrect because they contain composite numbers. The correct prime factorisation is 2 × 2 × 2 × 3."
+    },
+    {
+      "question": "Express 28 as a product of prime numbers.",
+      "options": ["2 × 2 × 7", "2 × 14", "4 × 7", "2 × 2 × 2"],
+      "correctIndex": 0,
+      "explanation": "14 and 4 are not prime numbers. The correct prime factorisation of 28 is 2 × 2 × 7."
+    },
+    {
+      "question": "Express 30 as a product of prime numbers.",
+      "options": ["2 × 15", "2 × 3 × 5", "2 × 3 × 3", "5 × 6"],
+      "correctIndex": 1,
+      "explanation": "15 and 6 are not prime numbers. The correct prime factorisation of 30 is 2 × 3 × 5."
+    },
+    {
+      "question": "Express 36 as a product of prime numbers.",
+      "options": ["2 × 18", "4 × 9", "2 × 2 × 3 × 3", "2 × 2 × 2 × 3"],
+      "correctIndex": 2,
+      "explanation": "18, 4, and 9 are not prime numbers. The correct prime factorisation of 36 is 2 × 2 × 3 × 3."
+    },
+    {
+      "question": "Express 40 as a product of prime numbers.",
+      "options": ["2 × 4 × 5", "2 × 2 × 2 × 2", "5 × 8", "2 × 2 × 2 × 5"],
+      "correctIndex": 3,
+      "explanation": "4 and 8 are not prime numbers. The correct prime factorisation of 40 is 2 × 2 × 2 × 5."
+    },
+    {
+      "question": "Express 42 as a product of prime numbers.",
+      "options": ["2 × 3 × 7", "2 × 21", "2 × 3 × 3", "6 × 7"],
+      "correctIndex": 0,
+      "explanation": "21 and 6 are not prime numbers. The correct prime factorisation of 42 is 2 × 3 × 7."
+    },
+    {
+      "question": "Express 45 as a product of prime numbers.",
+      "options": ["3 × 15", "3 × 3 × 5", "3 × 3 × 3", "5 × 9"],
+      "correctIndex": 1,
+      "explanation": "15 and 9 are not prime numbers. The correct prime factorisation of 45 is 3 × 3 × 5."
+    },
+    {
+      "question": "Express 48 as a product of prime numbers.",
+      "options": ["2 × 4 × 6", "3 × 16", "2 × 2 × 2 × 2 × 3", "2 × 2 × 2 × 3 × 3"],
+      "correctIndex": 2,
+      "explanation": "4, 6, and 16 are not prime numbers. The correct prime factorisation of 48 is 2 × 2 × 2 × 2 × 3."
+    },
+    {
+      "question": "Express 50 as a product of prime numbers.",
+      "options": ["2 × 25", "2 × 2 × 5", "5 × 10", "2 × 5 × 5"],
+      "correctIndex": 3,
+      "explanation": "25 and 10 are not prime numbers. The correct prime factorisation of 50 is 2 × 5 × 5."
+    },
+    {
+      "question": "Express 54 as a product of prime numbers.",
+      "options": ["2 × 3 × 3 × 3", "2 × 27", "2 × 3 × 3", "3 × 18"],
+      "correctIndex": 0,
+      "explanation": "27 and 18 are not prime numbers. The correct prime factorisation of 54 is 2 × 3 × 3 × 3."
+    },
+    {
+      "question": "Express 56 as a product of prime numbers.",
+      "options": ["2 × 28", "2 × 2 × 2 × 7", "2 × 2 × 7", "4 × 14"],
+      "correctIndex": 1,
+      "explanation": "28, 4, and 14 are not prime numbers. The correct prime factorisation of 56 is 2 × 2 × 2 × 7."
+    },
+    {
+      "question": "Express 60 as a product of prime numbers.",
+      "options": ["2 × 30", "3 × 4 × 5", "2 × 2 × 3 × 5", "2 × 2 × 2 × 5"],
+      "correctIndex": 2,
+      "explanation": "30 and 4 are not prime numbers. The correct prime factorisation of 60 is 2 × 2 × 3 × 5."
+    },
+    {
+      "question": "Express 63 as a product of prime numbers.",
+      "options": ["3 × 21", "3 × 3 × 3", "7 × 9", "3 × 3 × 7"],
+      "correctIndex": 3,
+      "explanation": "21 and 9 are not prime numbers. The correct prime factorisation of 63 is 3 × 3 × 7."
+    },
+    {
+      "question": "Express 70 as a product of prime numbers.",
+      "options": ["2 × 5 × 7", "2 × 35", "2 × 5 × 5", "5 × 14"],
+      "correctIndex": 0,
+      "explanation": "35 and 14 are not prime numbers. The correct prime factorisation of 70 is 2 × 5 × 7."
+    },
+    {
+      "question": "Express 72 as a product of prime numbers.",
+      "options": ["2 × 36", "2 × 2 × 2 × 3 × 3", "2 × 2 × 2 × 2 × 3", "6 × 12"],
+      "correctIndex": 1,
+      "explanation": "36, 6, and 12 are not prime numbers. The correct prime factorisation of 72 is 2 × 2 × 2 × 3 × 3."
+    },
+    {
+      "question": "Express 75 as a product of prime numbers.",
+      "options": ["3 × 25", "5 × 15", "3 × 5 × 5", "3 × 3 × 5"],
+      "correctIndex": 2,
+      "explanation": "25 and 15 are not prime numbers. The correct prime factorisation of 75 is 3 × 5 × 5."
+    },
+    {
+      "question": "Express 80 as a product of prime numbers.",
+      "options": ["2 × 40", "2 × 2 × 2 × 2 × 2", "4 × 20", "2 × 2 × 2 × 2 × 5"],
+      "correctIndex": 3,
+      "explanation": "40, 4, and 20 are not prime numbers. The correct prime factorisation of 80 is 2 × 2 × 2 × 2 × 5."
+    },
+    {
+      "question": "Express 84 as a product of prime numbers.",
+      "options": ["2 × 2 × 3 × 7", "2 × 42", "2 × 2 × 2 × 7", "3 × 4 × 7"],
+      "correctIndex": 0,
+      "explanation": "42 and 4 are not prime numbers. The correct prime factorisation of 84 is 2 × 2 × 3 × 7."
+    },
+    {
+      "question": "Express 90 as a product of prime numbers.",
+      "options": ["2 × 45", "2 × 3 × 3 × 5", "2 × 3 × 5", "3 × 3 × 10"],
+      "correctIndex": 1,
+      "explanation": "45 and 10 are not prime numbers. The correct prime factorisation of 90 is 2 × 3 × 3 × 5."
+    },
+    {
+      "question": "Express 96 as a product of prime numbers.",
+      "options": ["2 × 48", "3 × 32", "2 × 2 × 2 × 2 × 2 × 3", "2 × 2 × 2 × 2 × 3 × 3"],
+      "correctIndex": 2,
+      "explanation": "48 and 32 are not prime numbers. The correct prime factorisation of 96 is 2 × 2 × 2 × 2 × 2 × 3."
+    },
+    {
+      "question": "Express 98 as a product of prime numbers.",
+      "options": ["2 × 49", "2 × 2 × 7", "7 × 14", "2 × 7 × 7"],
+      "correctIndex": 3,
+      "explanation": "49 and 14 are not prime numbers. The correct prime factorisation of 98 is 2 × 7 × 7."
+    },
+    {
+      "question": "Express 100 as a product of prime numbers.",
+      "options": ["2 × 2 × 5 × 5", "2 × 50", "2 × 2 × 5", "4 × 25"],
+      "correctIndex": 0,
+      "explanation": "50, 4, and 25 are not prime numbers. The correct prime factorisation of 100 is 2 × 2 × 5 × 5."
+    },
+    {
+      "question": "Express 105 as a product of prime numbers.",
+      "options": ["3 × 35", "3 × 5 × 7", "3 × 5 × 5", "5 × 21"],
+      "correctIndex": 1,
+      "explanation": "35 and 21 are not prime numbers. The correct prime factorisation of 105 is 3 × 5 × 7."
+    },
+    {
+      "question": "Express 108 as a product of prime numbers.",
+      "options": ["2 × 54", "3 × 36", "2 × 2 × 3 × 3 × 3", "2 × 2 × 3 × 3"],
+      "correctIndex": 2,
+      "explanation": "54 and 36 are not prime numbers. The correct prime factorisation of 108 is 2 × 2 × 3 × 3 × 3."
+    },
+    {
+      "question": "Express 120 as a product of prime numbers.",
+      "options": ["2 × 60", "2 × 2 × 3 × 5", "3 × 4 × 10", "2 × 2 × 2 × 3 × 5"],
+      "correctIndex": 3,
+      "explanation": "60, 4, and 10 are not prime numbers. The correct prime factorisation of 120 is 2 × 2 × 2 × 3 × 5."
+    },
+    {
+      "question": "Express 126 as a product of prime numbers.",
+      "options": ["2 × 63", "3 × 3 × 14", "2 × 3 × 3 × 7", "2 × 3 × 7"],
+      "correctIndex": 2,
+      "explanation": "63 and 14 are not prime numbers. The correct prime factorisation of 126 is 2 × 3 × 3 × 7."
+    },
+    {
+      "question": "Express 140 as a product of prime numbers.",
+      "options": ["2 × 70", "2 × 2 × 5 × 7", "2 × 2 × 5", "4 × 5 × 7"],
+      "correctIndex": 1,
+      "explanation": "70 and 4 are not prime numbers. The correct prime factorisation of 140 is 2 × 2 × 5 × 7."
+    }
+  ]
+}
