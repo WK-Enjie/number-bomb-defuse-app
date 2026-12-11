@@ -1,0 +1,162 @@
+{
+  "topic": "Chemistry: Qualitative Analysis (Cations & Anions)",
+  "level": "Secondary 3/4 Pure Chemistry (O-Level 6092)",
+  "questions": [
+    {
+      "question": "What is observed when aqueous sodium hydroxide is added dropwise, then in excess, to a solution containing Al³⁺ ions?",
+      "options": ["White ppt, soluble in excess", "White ppt, insoluble in excess", "Green ppt, soluble in excess", "Blue ppt, insoluble in excess"],
+      "correctIndex": 0,
+      "explanation": "Aluminium ions form a white precipitate of Al(OH)₃ which dissolves in excess NaOH to form a colorless solution."
+    },
+    {
+      "question": "Which cation forms a light blue precipitate with aqueous ammonia that dissolves in excess to form a dark blue solution?",
+      "options": ["Fe²⁺", "Cu²⁺", "Zn²⁺", "Fe³⁺"],
+      "correctIndex": 1,
+      "explanation": "Copper(II) ions form a light blue Cu(OH)₂ precipitate, which dissolves in excess NH₃ to form a dark blue solution."
+    },
+    {
+      "question": "Which reagents are used to test for the presence of sulfate (SO₄²⁻) ions?",
+      "options": ["Aqueous silver nitrate and dilute nitric acid", "Aqueous sodium hydroxide and heat", "Acidified aqueous barium nitrate", "Dilute hydrochloric acid and limewater"],
+      "correctIndex": 2,
+      "explanation": "Acidified barium nitrate (or barium chloride) is used to test for sulfate ions, forming a white BaSO₄ precipitate."
+    },
+    {
+      "question": "What is the observation when acidified aqueous silver nitrate is added to a solution containing chloride (Cl⁻) ions?",
+      "options": ["Cream precipitate", "Yellow precipitate", "No visible change", "White precipitate"],
+      "correctIndex": 3,
+      "explanation": "Chloride ions react with silver ions to form a white precipitate of silver chloride (AgCl)."
+    },
+    {
+      "question": "What is the formula of the precipitate formed when aqueous sodium hydroxide is added to a solution of iron(II) ions?",
+      "options": ["Fe(OH)₂", "Fe(OH)₃", "Fe₂O₃", "FeO"],
+      "correctIndex": 0,
+      "explanation": "Iron(II) ions react with hydroxide ions to form a green precipitate of iron(II) hydroxide, Fe(OH)₂."
+    },
+    {
+      "question": "Which gas is evolved when aqueous sodium hydroxide is added to a solution containing ammonium (NH₄⁺) ions and the mixture is warmed?",
+      "options": ["Hydrogen", "Ammonia", "Carbon dioxide", "Oxygen"],
+      "correctIndex": 1,
+      "explanation": "Ammonium ions react with hydroxide ions upon heating to produce ammonia gas (NH₃) and water."
+    },
+    {
+      "question": "What is the observation when dilute nitric acid is added to a solid containing carbonate (CO₃²⁻) ions, and the gas is bubbled into limewater?",
+      "options": ["No effervescence, limewater stays clear", "Effervescence, gas turns limewater colorless", "Effervescence, gas turns limewater milky", "White precipitate forms in the test tube"],
+      "correctIndex": 2,
+      "explanation": "Carbonates react with acids to produce carbon dioxide gas (effervescence), which turns limewater milky."
+    },
+    {
+      "question": "How can you distinguish between aqueous solutions of Zn²⁺ and Al³⁺ ions using aqueous ammonia?",
+      "options": ["Zn²⁺ forms no ppt; Al³⁺ forms a white ppt", "Both form ppts soluble in excess", "Zn²⁺ forms a blue ppt; Al³⁺ forms a white ppt", "Zn²⁺ forms a white ppt soluble in excess; Al³⁺ forms a white ppt insoluble in excess"],
+      "correctIndex": 3,
+      "explanation": "Zn²⁺ forms a white Zn(OH)₂ precipitate that dissolves in excess NH₃. Al³⁺ forms a white Al(OH)₃ precipitate that remains insoluble in excess NH₃."
+    },
+    {
+      "question": "What is the observation when acidified aqueous silver nitrate is added to a solution containing iodide (I⁻) ions?",
+      "options": ["Yellow precipitate", "White precipitate", "Cream precipitate", "Green precipitate"],
+      "correctIndex": 0,
+      "explanation": "Iodide ions react with silver ions to form a yellow precipitate of silver iodide (AgI)."
+    },
+    {
+      "question": "What is the color of the precipitate formed when aqueous sodium hydroxide is added to a solution containing Fe³⁺ ions?",
+      "options": ["Green", "Red-brown", "Blue", "White"],
+      "correctIndex": 1,
+      "explanation": "Iron(III) ions react with hydroxide ions to form a characteristic red-brown precipitate of iron(III) hydroxide, Fe(OH)₃."
+    },
+    {
+      "question": "In the test for nitrate (NO₃⁻) ions, aqueous sodium hydroxide and aluminum foil are added, and the mixture is warmed. What gas is produced?",
+      "options": ["Nitrogen dioxide", "Hydrogen", "Ammonia", "Oxygen"],
+      "correctIndex": 2,
+      "explanation": "Aluminum reduces nitrate ions in an alkaline medium to produce ammonia gas, which turns damp red litmus paper blue."
+    },
+    {
+      "question": "Which cation forms a white precipitate with aqueous sodium hydroxide that is soluble in excess, and also forms a white precipitate with aqueous ammonia that is insoluble in excess?",
+      "options": ["Al³⁺", "Zn²⁺", "Ca²⁺", "Pb²⁺"],
+      "correctIndex": 3,
+      "explanation": "Lead(II) ions form a white Pb(OH)₂ precipitate with NaOH (soluble in excess) and with NH₃ (insoluble in excess)."
+    },
+    {
+      "question": "Which reagent is used to confirm the presence of halide ions (Cl⁻, Br⁻, I⁻)?",
+      "options": ["Acidified aqueous silver nitrate", "Acidified aqueous barium nitrate", "Aqueous sodium hydroxide", "Dilute hydrochloric acid"],
+      "correctIndex": 0,
+      "explanation": "Acidified aqueous silver nitrate is the standard reagent used to test for the presence of halide ions."
+    },
+    {
+      "question": "What is observed when a few drops of aqueous sodium hydroxide are added to a solution containing Ca²⁺ ions?",
+      "options": ["White precipitate, soluble in excess", "White precipitate, insoluble in excess", "Blue precipitate, insoluble in excess", "No visible change"],
+      "correctIndex": 1,
+      "explanation": "Calcium ions form a white precipitate of Ca(OH)₂ which is insoluble in excess aqueous sodium hydroxide."
+    },
+    {
+      "question": "What is the observation when acidified barium nitrate is added to a solution containing sulfate (SO₄²⁻) ions?",
+      "options": ["Cream precipitate", "Yellow precipitate", "White precipitate", "Effervescence"],
+      "correctIndex": 2,
+      "explanation": "Barium ions react with sulfate ions to form an insoluble white precipitate of barium sulfate (BaSO₄)."
+    },
+    {
+      "question": "What is the formula of the precipitate formed when aqueous sodium hydroxide is added to a solution of copper(II) ions?",
+      "options": ["CuO", "Cu₂O", "CuSO₄", "Cu(OH)₂"],
+      "correctIndex": 3,
+      "explanation": "Copper(II) ions react with hydroxide ions to form a light blue precipitate of copper(II) hydroxide, Cu(OH)₂."
+    },
+    {
+      "question": "Which ionic equation represents the formation of the precipitate in the test for chloride ions?",
+      "options": ["Ag⁺(aq) + Cl⁻(aq) → AgCl(s)", "Ba²⁺(aq) + SO₄²⁻(aq) → BaSO₄(s)", "Ag⁺(aq) + I⁻(aq) → AgI(s)", "Ca²⁺(aq) + CO₃²⁻(aq) → CaCO₃(s)"],
+      "correctIndex": 0,
+      "explanation": "The test for chloride ions relies on the reaction between aqueous silver ions and chloride ions to form solid silver chloride."
+    },
+    {
+      "question": "How is the gas produced from the ammonium (NH₄⁺) ion test identified?",
+      "options": ["It turns limewater milky", "It turns damp red litmus paper blue", "It relights a glowing splint", "It produces a 'pop' sound with a lit splint"],
+      "correctIndex": 1,
+      "explanation": "Ammonia gas is alkaline and will turn damp red litmus paper blue."
+    },
+    {
+      "question": "What is the formula of the gas produced when dilute acid reacts with a carbonate (CO₃²⁻) compound?",
+      "options": ["CO", "H₂", "CO₂", "O₂"],
+      "correctIndex": 2,
+      "explanation": "Carbonates react with acids to produce carbon dioxide (CO₂) gas, water, and a salt."
+    },
+    {
+      "question": "What is observed when aqueous ammonia is added dropwise, then in excess, to a solution containing Zn²⁺ ions?",
+      "options": ["White ppt, insoluble in excess", "Blue ppt, soluble in excess", "Green ppt, insoluble in excess", "White ppt, soluble in excess"],
+      "correctIndex": 3,
+      "explanation": "Zinc ions form a white Zn(OH)₂ precipitate that dissolves in excess aqueous ammonia to form a colorless solution."
+    },
+    {
+      "question": "Why is dilute nitric acid added before testing for halide ions with aqueous silver nitrate?",
+      "options": ["To remove carbonate or hydroxide ions that could form a false positive", "To oxidize the halide ions", "To increase the temperature of the solution", "To dissolve the silver precipitate"],
+      "correctIndex": 0,
+      "explanation": "Acidification removes CO₃²⁻ or OH⁻ ions, which would otherwise form white precipitates with silver nitrate, causing a false positive."
+    },
+    {
+      "question": "A green precipitate of Fe(OH)₂ turns red-brown on standing in air. What is the formula of the red-brown substance formed?",
+      "options": ["Fe₂O₃", "Fe(OH)₃", "FeO", "FeCl₃"],
+      "correctIndex": 1,
+      "explanation": "Iron(II) hydroxide is oxidized by oxygen in the air to form iron(III) hydroxide, Fe(OH)₃, which is red-brown."
+    },
+    {
+      "question": "In the nitrate test, aluminum reduces nitrate ions to ammonia. What is the formula of the nitrate ion?",
+      "options": ["NO₂⁻", "N³⁻", "NO₃⁻", "NH₄⁺"],
+      "correctIndex": 2,
+      "explanation": "The nitrate ion has the chemical formula NO₃⁻."
+    },
+    {
+      "question": "How can you distinguish between Ca²⁺ and Mg²⁺ ions using aqueous ammonia?",
+      "options": ["Ca²⁺ forms a white ppt; Mg²⁺ forms no ppt", "Both form blue ppts", "Both form no ppts", "Ca²⁺ forms no ppt; Mg²⁺ forms a white ppt insoluble in excess"],
+      "correctIndex": 3,
+      "explanation": "Calcium ions do not form a precipitate with aqueous ammonia, whereas magnesium ions form a white Mg(OH)₂ precipitate insoluble in excess."
+    },
+    {
+      "question": "Which ionic equation represents the positive test for sulfate (SO₄²⁻) ions?",
+      "options": ["Ba²⁺(aq) + SO₄²⁻(aq) → BaSO₄(s)", "Ag⁺(aq) + Cl⁻(aq) → AgCl(s)", "Ca²⁺(aq) + CO₃²⁻(aq) → CaCO₃(s)", "2H⁺(aq) + CO₃²⁻(aq) → H₂O(l) + CO₂(g)"],
+      "correctIndex": 0,
+      "explanation": "The confirmatory test for sulfate ions is the formation of an insoluble white precipitate of barium sulfate."
+    },
+    {
+      "question": "What is observed when excess aqueous ammonia is added to a solution containing Cu²⁺ ions?",
+      "options": ["Light blue ppt remains", "Light blue ppt dissolves to give a dark blue solution", "White ppt dissolves to give a colorless solution", "Red-brown ppt forms"],
+      "correctIndex": 1,
+      "explanation": "The light blue Cu(OH)₂ precipitate dissolves in excess ammonia to form a soluble, dark blue solution."
+    }
+  ]
+}
