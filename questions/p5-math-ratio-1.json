@@ -131,8 +131,8 @@
     {
       "question": "John spent 2/7 of his money. What is the ratio of the money he spent to the money he has left?",
       "options": ["2 : 7", "5 : 7", "2 : 5", "5 : 2"],
-      "correctIndex": 1,
-      "explanation": "Wait, spent is 2 units, total is 7 units. Left is 7 - 2 = 5 units. Ratio of spent to left is 2 : 5. (Corrected index to 2, let me fix the index mapping)."
+      "correctIndex": 2,
+      "explanation": "Money spent is 2 units out of 7 total units. Money left = 7 - 2 = 5 units. The ratio of money spent to money left is 2 : 5."
     },
     {
       "question": "The length of Ribbon A is 1.5 times the length of Ribbon B. What is the ratio of the length of Ribbon A to Ribbon B?",
