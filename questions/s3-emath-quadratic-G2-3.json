@@ -1,0 +1,162 @@
+{
+  "topic": "Algebra: Completing the Square & Perfect Square Expansion",
+  "level": "Secondary 3 E-Math (G2)",
+  "questions": [
+    {
+      "question": "Express x^2 + 6x + 5 in the form (x + p)^2 + q.",
+      "options": ["(x + 3)^2 - 4", "(x + 3)^2 + 5", "(x + 6)^2 - 31", "(x - 3)^2 - 4"],
+      "correctIndex": 0,
+      "explanation": "Half of 6 is 3. (x + 3)^2 = x^2 + 6x + 9. To get back to +5, we subtract 4. Answer: (x + 3)^2 - 4."
+    },
+    {
+      "question": "Express x^2 - 8x + 10 in the form (x + p)^2 + q.",
+      "options": ["(x - 4)^2 + 10", "(x - 8)^2 - 54", "(x - 4)^2 - 6", "(x + 4)^2 - 6"],
+      "correctIndex": 2,
+      "explanation": "Half of -8 is -4. (x - 4)^2 = x^2 - 8x + 16. To get back to +10, we subtract 6. Answer: (x - 4)^2 - 6."
+    },
+    {
+      "question": "Express x^2 + 10x - 7 in the form (x + p)^2 + q.",
+      "options": ["(x + 5)^2 - 7", "(x + 5)^2 - 32", "(x + 10)^2 - 107", "(x - 5)^2 - 32"],
+      "correctIndex": 1,
+      "explanation": "Half of 10 is 5. (x + 5)^2 = x^2 + 10x + 25. To get back to -7, we subtract 32. Answer: (x + 5)^2 - 32."
+    },
+    {
+      "question": "Express x^2 - 4x + 1 in the form (x + p)^2 + q.",
+      "options": ["(x - 2)^2 + 3", "(x - 4)^2 + 1", "(x + 2)^2 - 3", "(x - 2)^2 - 3"],
+      "correctIndex": 3,
+      "explanation": "Half of -4 is -2. (x - 2)^2 = x^2 - 4x + 4. To get back to +1, we subtract 3. Answer: (x - 2)^2 - 3."
+    },
+    {
+      "question": "Express x^2 + 14x + 5 in the form (x + p)^2 + q.",
+      "options": ["(x + 7)^2 - 44", "(x + 7)^2 + 5", "(x + 14)^2 - 191", "(x - 7)^2 - 44"],
+      "correctIndex": 0,
+      "explanation": "Half of 14 is 7. (x + 7)^2 = x^2 + 14x + 49. To get back to +5, we subtract 44. Answer: (x + 7)^2 - 44."
+    },
+    {
+      "question": "Express x^2 - 12x + 20 in the form (x + p)^2 + q.",
+      "options": ["(x - 6)^2 + 20", "(x - 12)^2 - 124", "(x - 6)^2 - 16", "(x + 6)^2 - 16"],
+      "correctIndex": 2,
+      "explanation": "Half of -12 is -6. (x - 6)^2 = x^2 - 12x + 36. To get back to +20, we subtract 16. Answer: (x - 6)^2 - 16."
+    },
+    {
+      "question": "Express x^2 + 2x - 15 in the form (x + p)^2 + q.",
+      "options": ["(x + 1)^2 - 15", "(x + 1)^2 - 16", "(x + 2)^2 - 19", "(x - 1)^2 - 16"],
+      "correctIndex": 1,
+      "explanation": "Half of 2 is 1. (x + 1)^2 = x^2 + 2x + 1. To get back to -15, we subtract 16. Answer: (x + 1)^2 - 16."
+    },
+    {
+      "question": "Express x^2 - 10x + 18 in the form (x + p)^2 + q.",
+      "options": ["(x - 5)^2 + 18", "(x - 10)^2 - 82", "(x + 5)^2 - 7", "(x - 5)^2 - 7"],
+      "correctIndex": 3,
+      "explanation": "Half of -10 is -5. (x - 5)^2 = x^2 - 10x + 25. To get back to +18, we subtract 7. Answer: (x - 5)^2 - 7."
+    },
+    {
+      "question": "Express x^2 + 16x + 60 in the form (x + p)^2 + q.",
+      "options": ["(x + 8)^2 - 4", "(x + 8)^2 + 60", "(x + 16)^2 - 196", "(x - 8)^2 - 4"],
+      "correctIndex": 0,
+      "explanation": "Half of 16 is 8. (x + 8)^2 = x^2 + 16x + 64. To get back to +60, we subtract 4. Answer: (x + 8)^2 - 4."
+    },
+    {
+      "question": "Express x^2 - 14x + 40 in the form (x + p)^2 + q.",
+      "options": ["(x - 7)^2 + 40", "(x - 14)^2 - 156", "(x - 7)^2 - 9", "(x + 7)^2 - 9"],
+      "correctIndex": 2,
+      "explanation": "Half of -14 is -7. (x - 7)^2 = x^2 - 14x + 49. To get back to +40, we subtract 9. Answer: (x - 7)^2 - 9."
+    },
+    {
+      "question": "Express x^2 + 12x + 30 in the form (x + p)^2 + q.",
+      "options": ["(x + 6)^2 + 30", "(x + 6)^2 - 6", "(x + 12)^2 - 114", "(x - 6)^2 - 6"],
+      "correctIndex": 1,
+      "explanation": "Half of 12 is 6. (x + 6)^2 = x^2 + 12x + 36. To get back to +30, we subtract 6. Answer: (x + 6)^2 - 6."
+    },
+    {
+      "question": "Express x^2 - 20x + 90 in the form (x + p)^2 + q.",
+      "options": ["(x - 10)^2 + 90", "(x - 20)^2 - 310", "(x + 10)^2 - 10", "(x - 10)^2 - 10"],
+      "correctIndex": 3,
+      "explanation": "Half of -20 is -10. (x - 10)^2 = x^2 - 20x + 100. To get back to +90, we subtract 10. Answer: (x - 10)^2 - 10."
+    },
+    {
+      "question": "Express x^2 + 18x + 70 in the form (x + p)^2 + q.",
+      "options": ["(x + 9)^2 - 11", "(x + 9)^2 + 70", "(x + 18)^2 - 254", "(x - 9)^2 - 11"],
+      "correctIndex": 0,
+      "explanation": "Half of 18 is 9. (x + 9)^2 = x^2 + 18x + 81. To get back to +70, we subtract 11. Answer: (x + 9)^2 - 11."
+    },
+    {
+      "question": "Expand (x + 4)^2 - 10.",
+      "options": ["x^2 + 16x + 6", "x^2 + 8x + 6", "x^2 + 8x - 10", "x^2 + 4x + 6"],
+      "correctIndex": 1,
+      "explanation": "Using (a+b)^2 = a^2 + 2ab + b^2: (x + 4)^2 = x^2 + 8x + 16. Subtract 10 to get x^2 + 8x + 6."
+    },
+    {
+      "question": "Expand (x - 6)^2 + 5.",
+      "options": ["x^2 - 12x + 31", "x^2 - 6x + 41", "x^2 + 12x + 41", "x^2 - 12x + 41"],
+      "correctIndex": 3,
+      "explanation": "Using (a-b)^2 = a^2 - 2ab + b^2: (x - 6)^2 = x^2 - 12x + 36. Add 5 to get x^2 - 12x + 41."
+    },
+    {
+      "question": "Expand (x + 7)^2 - 20.",
+      "options": ["x^2 + 14x - 20", "x^2 + 7x + 29", "x^2 + 49x - 20", "x^2 + 14x + 29"],
+      "correctIndex": 3,
+      "explanation": "(x + 7)^2 = x^2 + 14x + 49. Subtract 20 to get x^2 + 14x + 29."
+    },
+    {
+      "question": "Expand (x - 3)^2 + 15.",
+      "options": ["x^2 - 3x + 24", "x^2 - 6x + 24", "x^2 - 6x + 15", "x^2 + 6x + 24"],
+      "correctIndex": 1,
+      "explanation": "(x - 3)^2 = x^2 - 6x + 9. Add 15 to get x^2 - 6x + 24."
+    },
+    {
+      "question": "Expand (x + 5)^2 - 30.",
+      "options": ["x^2 + 25x - 30", "x^2 + 5x - 5", "x^2 + 10x - 30", "x^2 + 10x - 5"],
+      "correctIndex": 3,
+      "explanation": "(x + 5)^2 = x^2 + 10x + 25. Subtract 30 to get x^2 + 10x - 5."
+    },
+    {
+      "question": "Expand (x - 8)^2 + 10.",
+      "options": ["x^2 - 16x + 54", "x^2 - 8x + 74", "x^2 + 16x + 74", "x^2 - 16x + 74"],
+      "correctIndex": 3,
+      "explanation": "(x - 8)^2 = x^2 - 16x + 64. Add 10 to get x^2 - 16x + 74."
+    },
+    {
+      "question": "Expand (x + 9)^2 - 50.",
+      "options": ["x^2 + 81x - 50", "x^2 + 18x + 31", "x^2 + 9x + 31", "x^2 + 18x - 50"],
+      "correctIndex": 1,
+      "explanation": "(x + 9)^2 = x^2 + 18x + 81. Subtract 50 to get x^2 + 18x + 31."
+    },
+    {
+      "question": "Expand (x - 10)^2 + 25.",
+      "options": ["x^2 - 20x + 100", "x^2 - 10x + 125", "x^2 - 20x + 125", "x^2 + 20x + 125"],
+      "correctIndex": 2,
+      "explanation": "(x - 10)^2 = x^2 - 20x + 100. Add 25 to get x^2 - 20x + 125."
+    },
+    {
+      "question": "A student expands (x - 5)^2 + 4 as x^2 - 25 + 4 = x^2 - 21. What is the correct expansion?",
+      "options": ["x^2 - 10x + 29", "x^2 - 5x + 29", "x^2 - 10x + 21", "x^2 - 25x + 29"],
+      "correctIndex": 0,
+      "explanation": "The student forgot the middle term (-10x) and incorrectly squared -5 as -25 instead of +25. Correct: x^2 - 10x + 25 + 4 = x^2 - 10x + 29."
+    },
+    {
+      "question": "A student expands (x + 6)^2 - 10 as x^2 + 36 - 10 = x^2 + 26. What is the correct expansion?",
+      "options": ["x^2 + 12x + 36", "x^2 + 12x + 26", "x^2 + 6x + 26", "x^2 + 12x - 26"],
+      "correctIndex": 1,
+      "explanation": "The student forgot the middle term (+12x). Correct: x^2 + 12x + 36 - 10 = x^2 + 12x + 26."
+    },
+    {
+      "question": "Which of the following expansions is correct?",
+      "options": ["(x + 3)^2 = x^2 + 9", "(x - 4)^2 = x^2 - 8x + 16", "(x + 5)^2 = x^2 + 25", "(x - 2)^2 = x^2 - 4"],
+      "correctIndex": 1,
+      "explanation": "The other options are missing the middle term (2ab). (x - 4)^2 correctly expands to x^2 - 2(4)x + 4^2 = x^2 - 8x + 16."
+    },
+    {
+      "question": "Which of the following is the correct expansion of (x - 9)^2 + 15?",
+      "options": ["x^2 - 18x + 96", "x^2 - 18x + 66", "x^2 - 9x + 96", "x^2 + 18x + 96"],
+      "correctIndex": 0,
+      "explanation": "(x - 9)^2 = x^2 - 18x + 81. Add 15 to get x^2 - 18x + 96."
+    },
+    {
+      "question": "A student writes (x + 8)^2 - 20 = x^2 + 16x + 64 - 20 = x^2 + 16x + 44. Is the student correct?",
+      "options": ["No, the middle term should be 8x", "No, the constant term should be +84", "Yes, the expansion is completely correct", "No, the squared term should be x^2 + 64"],
+      "correctIndex": 2,
+      "explanation": "The student correctly applied the identity (a+b)^2 = a^2 + 2ab + b^2 to get x^2 + 16x + 64, and then correctly subtracted 20 to get x^2 + 16x + 44."
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "topic": "Chemistry: Experimental Techniques, Gas Collection & Separation",
+  "level": "Secondary 3 Pure Chemistry",
+  "questions": [
+    {
+      "question": "Ammonia gas is highly soluble in water and less dense than air. Which method is best for collecting it?",
+      "options": ["Over water", "Upward delivery", "Downward delivery", "In a gas syringe only"],
+      "correctIndex": 1,
+      "explanation": "Because ammonia is less dense than air, it rises and can be collected by upward delivery (downward displacement of air). It cannot be collected over water due to its high solubility."
+    },
+    {
+      "question": "Carbon dioxide is denser than air and soluble in water. How should it be collected?",
+      "options": ["Over water", "Upward delivery", "Downward delivery", "By condensation"],
+      "correctIndex": 2,
+      "explanation": "Downward delivery (upward displacement of air) is used for gases denser than air. It cannot be collected over water because it dissolves in water."
+    },
+    {
+      "question": "Hydrogen gas is insoluble in water and less dense than air. Which two methods can be used to collect it?",
+      "options": ["Over water or upward delivery", "Over water or downward delivery", "Downward delivery only", "Upward delivery only"],
+      "correctIndex": 0,
+      "explanation": "Because it is insoluble, it can be collected over water. Because it is less dense than air, it can also be collected by upward delivery."
+    },
+    {
+      "question": "Chlorine gas is soluble in water and denser than air. How is it safely collected in the lab?",
+      "options": ["Over water", "Upward delivery", "Downward delivery", "By freezing"],
+      "correctIndex": 2,
+      "explanation": "Downward delivery is used because chlorine is denser than air. It cannot be collected over water as it dissolves and reacts with it."
+    },
+    {
+      "question": "Oxygen gas is slightly soluble in water and denser than air. What is the best way to collect pure oxygen?",
+      "options": ["Over water", "Upward delivery", "Downward delivery", "In a sealed bag"],
+      "correctIndex": 0,
+      "explanation": "Collecting over water is ideal for gases that are insoluble or only slightly soluble in water, yielding a pure sample free from air contamination."
+    },
+    {
+      "question": "Nitrogen dioxide (NO₂) is denser than air and highly soluble in water. How should it be collected?",
+      "options": ["Over water", "Downward delivery", "Upward delivery", "By condensation"],
+      "correctIndex": 1,
+      "explanation": "Downward delivery is used because NO₂ is denser than air. It cannot be collected over water due to its high solubility."
+    },
+    {
+      "question": "Which drying agent is suitable for drying ammonia gas?",
+      "options": ["Concentrated sulfuric acid", "Phosphorus(V) oxide", "Anhydrous copper(II) sulfate", "Calcium oxide (quicklime)"],
+      "correctIndex": 3,
+      "explanation": "Ammonia is a basic gas and will react with acidic drying agents like concentrated H₂SO₄. Calcium oxide is basic and suitable for drying ammonia."
+    },
+    {
+      "question": "Which drying agent can be used to dry carbon dioxide gas?",
+      "options": ["Calcium oxide", "Concentrated sulfuric acid", "Sodium hydroxide pellets", "Potassium hydroxide"],
+      "correctIndex": 1,
+      "explanation": "Carbon dioxide is an acidic gas. It reacts with basic drying agents like CaO or NaOH, but it can be safely dried using concentrated sulfuric acid."
+    },
+    {
+      "question": "What is the purpose of passing a gas through a U-tube containing anhydrous calcium chloride?",
+      "options": ["To remove acidic impurities", "To cool the gas", "To remove unreacted gases", "To remove water vapor"],
+      "correctIndex": 3,
+      "explanation": "Anhydrous calcium chloride is a common drying agent used to absorb and remove water vapor from a gas."
+    },
+    {
+      "question": "How is the Rf value of a substance in paper chromatography calculated?",
+      "options": ["Distance moved by substance / Distance moved by solvent front", "Distance moved by solvent front / Distance moved by substance", "Distance moved by substance × Distance moved by solvent", "Distance moved by solvent - Distance moved by substance"],
+      "correctIndex": 0,
+      "explanation": "The Rf value is the ratio of the distance traveled by the substance to the distance traveled by the solvent front."
+    },
+    {
+      "question": "In a chromatography experiment, a dye spot travels 4 cm while the solvent front travels 10 cm. What is the Rf value?",
+      "options": ["2.50", "0.40", "4.00", "0.25"],
+      "correctIndex": 1,
+      "explanation": "Rf value = distance moved by substance / distance moved by solvent front = 4 / 10 = 0.40."
+    },
+    {
+      "question": "Why must the baseline in paper chromatography be drawn in pencil and not ink?",
+      "options": ["Pencil is cheaper than ink", "Ink is too thick to travel up the paper", "Graphite is insoluble in the solvent, while ink would dissolve", "Ink reacts with the chromatography paper"],
+      "correctIndex": 2,
+      "explanation": "Pencil graphite is insoluble in the chromatography solvent, ensuring the baseline stays in place. Ink would dissolve and travel up the paper, contaminating the results."
+    },
+    {
+      "question": "If two different substances produce spots with the exact same Rf value in the same solvent, what can be inferred?",
+      "options": ["They are definitely different substances", "The experiment was flawed", "They are likely the same substance", "One is an impurity of the other"],
+      "correctIndex": 2,
+      "explanation": "Substances with the same Rf value in the same solvent are likely the same substance, as they have the same affinity for the stationary and mobile phases."
+    },
+    {
+      "question": "Simple distillation is most suitable for separating which of the following?",
+      "options": ["A solvent from a solution (e.g., pure water from salt water)", "Two miscible liquids with close boiling points", "An insoluble solid from a liquid", "Two immiscible liquids"],
+      "correctIndex": 0,
+      "explanation": "Simple distillation is used to separate a volatile solvent from a non-volatile solute, or liquids with very different boiling points."
+    },
+    {
+      "question": "Fractional distillation is used to separate ethanol and water because they are...",
+      "options": ["Immiscible liquids", "An insoluble solid and a liquid", "Miscible liquids with different boiling points", "Miscible liquids with the same boiling point"],
+      "correctIndex": 2,
+      "explanation": "Fractional distillation separates miscible liquids based on their different boiling points, using a fractionating column."
+    },
+    {
+      "question": "What is the function of the fractionating column in fractional distillation?",
+      "options": ["To cool the vapor into a liquid", "To provide multiple surfaces for repeated condensation and vaporization", "To measure the temperature of the liquid", "To prevent the liquid from boiling too rapidly"],
+      "correctIndex": 1,
+      "explanation": "The fractionating column provides a large surface area for repeated condensation and vaporization, allowing for better separation of liquids with close boiling points."
+    },
+    {
+      "question": "Where should the bulb of the thermometer be placed during a distillation experiment?",
+      "options": ["Dipped into the boiling liquid", "At the bottom of the distillation flask", "Outside the apparatus", "At the sidearm of the distillation flask"],
+      "correctIndex": 3,
+      "explanation": "The thermometer bulb must be at the sidearm to accurately measure the boiling point of the vapor that is about to enter the condenser."
+    },
+    {
+      "question": "Which method is best for obtaining pure copper(II) sulfate crystals from an aqueous copper(II) sulfate solution?",
+      "options": ["Crystallisation", "Simple distillation", "Filtration", "Sublimation"],
+      "correctIndex": 0,
+      "explanation": "Crystallisation involves evaporating the solution to the point of saturation and then cooling it, allowing pure crystals to form."
+    },
+    {
+      "question": "Why is a saturated solution cooled during the crystallisation process?",
+      "options": ["To increase the solubility of the solute", "To evaporate the remaining solvent quickly", "To prevent the solute from decomposing", "Because solubility decreases with temperature, causing crystals to form"],
+      "correctIndex": 3,
+      "explanation": "For most solids, solubility decreases as temperature drops. Cooling a saturated solution forces the excess solute to come out of solution as crystals."
+    },
+    {
+      "question": "Which technique is best for separating a mixture of sand and solid iodine?",
+      "options": ["Filtration", "Crystallisation", "Sublimation", "Fractional distillation"],
+      "correctIndex": 2,
+      "explanation": "Iodine sublimes (changes directly from solid to gas) when heated, while sand does not. The iodine vapor can then be cooled and collected separately."
+    },
+    {
+      "question": "Sublimation is defined as the direct change of state from...",
+      "options": ["Liquid to gas", "Solid to liquid", "Gas to solid", "Solid to gas"],
+      "correctIndex": 3,
+      "explanation": "Sublimation is the process where a solid changes directly into a gas without passing through the liquid state."
+    },
+    {
+      "question": "A separating funnel is used to separate...",
+      "options": ["Immiscible liquids", "Miscible liquids", "A soluble solid from a liquid", "Gases of different densities"],
+      "correctIndex": 0,
+      "explanation": "A separating funnel separates immiscible liquids (like oil and water) based on their density differences."
+    },
+    {
+      "question": "When using a separating funnel, which liquid is drained off first?",
+      "options": ["The less dense liquid", "The denser liquid", "The liquid with the higher boiling point", "Both are drained simultaneously"],
+      "correctIndex": 1,
+      "explanation": "The denser liquid settles at the bottom of the funnel and is drained off first through the tap."
+    },
+    {
+      "question": "Which of the following is a characteristic of a pure substance?",
+      "options": ["It melts over a wide range of temperatures", "It has a sharp, fixed melting point and boiling point", "Its boiling point is always lower than that of its impure form", "It cannot be separated by physical methods"],
+      "correctIndex": 1,
+      "explanation": "A pure substance has specific, sharp, and fixed melting and boiling points."
+    },
+    {
+      "question": "How does the presence of an impurity affect the melting point of a substance?",
+      "options": ["It raises the melting point and makes it sharp", "It has no effect on the melting point", "It changes the substance into a gas", "It lowers the melting point and causes it to melt over a range"],
+      "correctIndex": 3,
+      "explanation": "Impurities disrupt the crystal lattice, lowering the melting point and causing the substance to melt over a range of temperatures rather than sharply."
+    },
+    {
+      "question": "A liquid boils at a constant temperature of 100°C at 1 atm pressure. This suggests the liquid is...",
+      "options": ["A mixture of two liquids", "Impure water", "A solution of salt in water", "Pure water"],
+      "correctIndex": 3,
+      "explanation": "Boiling at a constant, specific temperature (100°C at 1 atm) is a strong indicator that the liquid is a pure substance, specifically pure water."
+    }
+  ]
+}
