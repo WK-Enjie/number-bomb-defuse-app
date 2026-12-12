@@ -1,0 +1,156 @@
+{
+  "topic": "Mathematics: Primary 6 Word Problems (Cost Combinations, Equal Total Cost & Dimensions)",
+  "level": "Primary 6 Mathematics",
+  "questions": [
+    {
+      "question": "3 pens and 4 erasers cost $26. 1 pen and 1 eraser cost $7.50. Find the cost of 1 pen.",
+      "options": ["$4.00", "$3.50", "$4.50", "$5.00"],
+      "correctIndex": 0,
+      "explanation": "Cost of 3 pens and 3 erasers = 3 × $7.50 = $22.50. Cost of 1 eraser = $26 - $22.50 = $3.50. Cost of 1 pen = $7.50 - $3.50 = $4.00."
+    },
+    {
+      "question": "4 books and 5 files cost $58. 1 book and 1 file cost $13. Find the cost of 1 file.",
+      "options": ["$5", "$8", "$6", "$7"],
+      "correctIndex": 2,
+      "explanation": "Cost of 4 books and 4 files = 4 × $13 = $52. Cost of 1 file = $58 - $52 = $6."
+    },
+    {
+      "question": "2 shirts and 3 pants cost $110. 1 shirt and 1 pant cost $45. Find the cost of 1 shirt.",
+      "options": ["$20", "$30", "$35", "$25"],
+      "correctIndex": 3,
+      "explanation": "Cost of 2 shirts and 2 pants = 2 × $45 = $90. Cost of 1 pant = $110 - $90 = $20. Cost of 1 shirt = $45 - $20 = $25."
+    },
+    {
+      "question": "5 apples and 4 oranges cost $14. 1 apple and 1 orange cost $3.10. Find the cost of 1 apple.",
+      "options": ["$1.20", "$1.40", "$1.50", "$1.60"],
+      "correctIndex": 3,
+      "explanation": "Cost of 4 apples and 4 oranges = 4 × $3.10 = $12.40. Cost of 1 apple = $14 - $12.40 = $1.60."
+    },
+    {
+      "question": "6 markers and 2 highlighters cost $20. 1 marker and 1 highlighter cost $4. Find the cost of 1 marker.",
+      "options": ["$3", "$2", "$4", "$5"],
+      "correctIndex": 0,
+      "explanation": "Cost of 2 markers and 2 highlighters = 2 × $4 = $8. Cost of 4 markers = $20 - $8 = $12. Cost of 1 marker = $12 ÷ 4 = $3."
+    },
+    {
+      "question": "3 boxes of chocolates and 2 boxes of cookies cost $45. 1 box of chocolates and 1 box of cookies cost $17.50. Find the cost of 1 box of chocolates.",
+      "options": ["$8", "$9", "$10", "$11"],
+      "correctIndex": 2,
+      "explanation": "Cost of 2 boxes of chocolates and 2 boxes of cookies = 2 × $17.50 = $35. Cost of 1 box of chocolates = $45 - $35 = $10."
+    },
+    {
+      "question": "4 notebooks and 5 pencils cost $18. 2 notebooks and 2 pencils cost $8. Find the cost of 1 pencil.",
+      "options": ["$1", "$2", "$3", "$4"],
+      "correctIndex": 1,
+      "explanation": "Cost of 4 notebooks and 4 pencils = 2 × $8 = $16. Cost of 1 pencil = $18 - $16 = $2."
+    },
+    {
+      "question": "7 adult tickets and 3 child tickets cost $115. 1 adult ticket and 1 child ticket cost $25. Find the cost of 1 child ticket.",
+      "options": ["$10", "$12", "$20", "$15"],
+      "correctIndex": 3,
+      "explanation": "Cost of 3 adult and 3 child tickets = 3 × $25 = $75. Cost of 4 adult tickets = $115 - $75 = $40. 1 adult ticket = $10. 1 child ticket = $25 - $10 = $15."
+    },
+    {
+      "question": "Tom spent an equal amount of money to buy 10 apples or 8 oranges. Each apple costs $0.40 less than an orange. Find the cost of an orange.",
+      "options": ["$1.60", "$2.00", "$2.40", "$2.80"],
+      "correctIndex": 1,
+      "explanation": "Let the cost of an orange be 1 unit. 10 units - 10 × $0.40 = 8 units. 2 units = $4.00. 1 unit (cost of an orange) = $2.00."
+    },
+    {
+      "question": "Mary bought 15 pens or 12 notebooks with the same amount of money. Each pen costs $0.50 less than a notebook. Find the total amount of money she had.",
+      "options": ["$24", "$28", "$30", "$36"],
+      "correctIndex": 2,
+      "explanation": "15 × (Cost of notebook - $0.50) = 12 × Cost of notebook. 3 × Cost of notebook = $7.50. Cost of notebook = $2.50. Total money = 12 × $2.50 = $30."
+    },
+    {
+      "question": "John can buy 20 sweets or 16 chocolates with the same amount of money. Each sweet costs $0.30 less than a chocolate. Find the cost of a chocolate.",
+      "options": ["$1.20", "$1.80", "$2.00", "$1.50"],
+      "correctIndex": 3,
+      "explanation": "20 × (Cost of chocolate - $0.30) = 16 × Cost of chocolate. 4 × Cost of chocolate = $6.00. Cost of chocolate = $1.50."
+    },
+    {
+      "question": "Ali spent the same amount of money to buy 12 files or 9 folders. Each file costs $1.50 less than a folder. Find the cost of a folder.",
+      "options": ["$4.50", "$5.00", "$6.00", "$7.50"],
+      "correctIndex": 2,
+      "explanation": "12 × (Cost of folder - $1.50) = 9 × Cost of folder. 3 × Cost of folder = $18.00. Cost of folder = $6.00."
+    },
+    {
+      "question": "A shopkeeper bought 24 boxes of apples or 18 boxes of oranges with the same amount of money. Each box of apples costs $2 less than a box of oranges. Find the total cost of the apples.",
+      "options": ["$144", "$108", "$120", "$192"],
+      "correctIndex": 0,
+      "explanation": "24 × (Cost of oranges - $2) = 18 × Cost of oranges. 6 × Cost of oranges = $48. Cost of oranges = $8. Cost of apples = $8 - $2 = $6. Total cost of apples = 24 × $6 = $144."
+    },
+    {
+      "question": "Peter can buy 18 storybooks or 15 comic books with his money. Each storybook costs $1.20 less than a comic book. How much money does Peter have?",
+      "options": ["$96", "$120", "$129.60", "$108"],
+      "correctIndex": 3,
+      "explanation": "18 × (Cost of comic - $1.20) = 15 × Cost of comic. 3 × Cost of comic = $21.60. Cost of comic = $7.20. Total money = 15 × $7.20 = $108."
+    },
+    {
+      "question": "Mrs Tan bought 16 kg of rice or 12 kg of flour with the same amount of money. Each kg of rice costs $0.80 less than flour. Find the cost of 1 kg of flour.",
+      "options": ["$2.40", "$3.20", "$2.80", "$3.60"],
+      "correctIndex": 1,
+      "explanation": "16 × (Cost of flour - $0.80) = 12 × Cost of flour. 4 × Cost of flour = $12.80. Cost of flour = $3.20."
+    },
+    {
+      "question": "David spent an equal amount of money on 14 identical pens and 7 identical markers. Each marker costs $2.10 more than a pen. Find the cost of a pen.",
+      "options": ["$1.50", "$2.80", "$4.20", "$2.10"],
+      "correctIndex": 3,
+      "explanation": "14 × Cost of pen = 7 × (Cost of pen + $2.10). 7 × Cost of pen = $14.70. Cost of pen = $2.10."
+    },
+    {
+      "question": "A mother can buy 20 identical buns or 16 identical tarts with the same amount of money. Each bun costs $0.50 less than a tart. Find the total cost of the tarts.",
+      "options": ["$40", "$32", "$36", "$50"],
+      "correctIndex": 0,
+      "explanation": "20 × (Cost of tart - $0.50) = 16 × Cost of tart. 4 × Cost of tart = $10. Cost of tart = $2.50. Total cost of tarts = 16 × $2.50 = $40."
+    },
+    {
+      "question": "A person is given 40 square cards, each measuring 1 cm by 1 cm. He uses all the cards to form a rectangle. Which of the following CANNOT be the dimensions of the rectangle?",
+      "options": ["1 cm by 40 cm", "6 cm by 8 cm", "2 cm by 20 cm", "4 cm by 10 cm"],
+      "correctIndex": 1,
+      "explanation": "The area of the rectangle must be exactly 40 cm². 6 cm × 8 cm = 48 cm², which is incorrect. The valid dimensions are 1×40, 2×20, 4×10, and 5×8."
+    },
+    {
+      "question": "Using 40 square tiles of 1 m by 1 m, a rectangular garden is formed. If the length of the garden is 8 m, what is its perimeter?",
+      "options": ["26 m", "13 m", "34 m", "40 m"],
+      "correctIndex": 0,
+      "explanation": "Area = 40 m². Length = 8 m. Width = 40 ÷ 8 = 5 m. Perimeter = 2 × (8 + 5) = 26 m."
+    },
+    {
+      "question": "40 identical square blocks, each 2 cm by 2 cm, are arranged to form a large rectangle. What is the area of the large rectangle?",
+      "options": ["40 cm²", "160 cm²", "80 cm²", "320 cm²"],
+      "correctIndex": 1,
+      "explanation": "Area of 1 block = 2 × 2 = 4 cm². Total area of 40 blocks = 40 × 4 = 160 cm²."
+    },
+    {
+      "question": "A box is formed by stacking 40 identical cubic dice, each with an edge of 1 cm. If the base of the box is 4 cm by 5 cm, what is the height of the box?",
+      "options": ["1 cm", "2 cm", "4 cm", "5 cm"],
+      "correctIndex": 1,
+      "explanation": "Volume of 1 die = 1 cm³. Total volume = 40 cm³. Base area = 4 × 5 = 20 cm². Height = 40 ÷ 20 = 2 cm."
+    },
+    {
+      "question": "40 square pieces of paper, each 3 cm by 3 cm, are used to form a rectangular board. If the width of the board is 12 cm, what is the length of the board?",
+      "options": ["20 cm", "24 cm", "30 cm", "36 cm"],
+      "correctIndex": 2,
+      "explanation": "Area of 1 piece = 3 × 3 = 9 cm². Total area = 40 × 9 = 360 cm². Length = 360 ÷ 12 = 30 cm."
+    },
+    {
+      "question": "A rectangular tank is made using 44 identical square glass panels, each 10 cm by 10 cm. If the tank has no top and the base is made of 4 panels (20 cm by 20 cm), what is the height of the tank?",
+      "options": ["30 cm", "40 cm", "50 cm", "60 cm"],
+      "correctIndex": 2,
+      "explanation": "Total panels = 44. Base uses 4 panels. Remaining panels for the 4 sides = 44 - 4 = 40 panels. The base is 20 cm by 20 cm, so each side is 20 cm wide (which is 2 panels wide). The 4 sides together require 4 × 2 = 8 panels per layer of height. Total layers of height = 40 panels ÷ 8 panels/layer = 5 layers. Height = 5 layers × 10 cm/layer = 50 cm."
+    },
+    {
+      "question": "40 identical cubes, each of edge 2 cm, are packed into a rectangular box. If the box is 4 cm long and 4 cm wide, what is the height of the box?",
+      "options": ["10 cm", "16 cm", "24 cm", "20 cm"],
+      "correctIndex": 3,
+      "explanation": "Volume of 1 cube = 2 × 2 × 2 = 8 cm³. Total volume = 40 × 8 = 320 cm³. Base area = 4 × 4 = 16 cm². Height = 320 ÷ 16 = 20 cm."
+    },
+    {
+      "question": "A student has 40 square tiles. He wants to arrange them into a rectangle such that the perimeter is minimized. What should be the dimensions of the rectangle?",
+      "options": ["5 cm by 8 cm", "1 cm by 40 cm", "2 cm by 20 cm", "4 cm by 10 cm"],
+      "correctIndex": 0,
+      "explanation": "The possible dimensions for an area of 40 are 1×40 (P=82), 2×20 (P=44), 4×10 (P=28), and 5×8 (P=26). The dimensions 5 cm by 8 cm give the minimum perimeter of 26 cm."
+    }
+  ]
+}
