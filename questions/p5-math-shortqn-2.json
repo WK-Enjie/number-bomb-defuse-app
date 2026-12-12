@@ -1,150 +1,150 @@
 {
-  topic: "Mathematics: Multi-Step Conversions, Fractions & Word Problems",
-  level: "Primary 5 Mathematics",
-  questions: [
+  "topic": "Mathematics: Multi-Step Conversions, Fractions & Word Problems",
+  "level": "Primary 5 Mathematics",
+  "questions": [
     {
-      question: "Convert 4.05 km into meters.",
-      options: ["450 m", "4050 m", "405 m", "4500 m"],
-      correctIndex: 1,
-      explanation: "1 km = 1000 m. To convert kilometers to meters, multiply by 1000. 4.05 × 1000 = 4050 m."
+      "question": "Convert 4.05 km into meters.",
+      "options": ["450 m", "4050 m", "405 m", "4500 m"],
+      "correctIndex": 1,
+      "explanation": "1 km = 1000 m. To convert kilometers to meters, multiply by 1000. 4.05 × 1000 = 4050 m."
     },
     {
-      question: "Express 2 kg 45 g as a decimal in kilograms.",
-      options: ["2.45 kg", "2.405 kg", "2.045 kg", "24.5 kg"],
-      correctIndex: 2,
-      explanation: "1 kg = 1000 g, so 45 g = 45/1000 kg = 0.045 kg. Adding this to 2 kg gives 2.045 kg."
+      "question": "Express 2 kg 45 g as a decimal in kilograms.",
+      "options": ["2.45 kg", "2.405 kg", "2.045 kg", "24.5 kg"],
+      "correctIndex": 2,
+      "explanation": "1 kg = 1000 g, so 45 g = 45/1000 kg = 0.045 kg. Adding this to 2 kg gives 2.045 kg."
     },
     {
-      question: "Convert 3.5 liters into milliliters.",
-      options: ["3500 ml", "350 ml", "35 ml", "3050 ml"],
-      correctIndex: 0,
-      explanation: "1 liter = 1000 ml. To convert liters to milliliters, multiply by 1000. 3.5 × 1000 = 3500 ml."
+      "question": "Convert 3.5 liters into milliliters.",
+      "options": ["3500 ml", "350 ml", "35 ml", "3050 ml"],
+      "correctIndex": 0,
+      "explanation": "1 liter = 1000 ml. To convert liters to milliliters, multiply by 1000. 3.5 × 1000 = 3500 ml."
     },
     {
-      question: "Find the duration from 10:45 AM to 2:15 PM on the same day.",
-      options: ["3 h 15 min", "2 h 30 min", "4 h 30 min", "3 h 30 min"],
-      correctIndex: 3,
-      explanation: "From 10:45 AM to 12:00 PM is 1 hour 15 minutes. From 12:00 PM to 2:00 PM is 2 hours. From 2:00 PM to 2:15 PM is 15 minutes. Total = 3 hours 30 minutes."
+      "question": "Find the duration from 10:45 AM to 2:15 PM on the same day.",
+      "options": ["3 h 15 min", "2 h 30 min", "4 h 30 min", "3 h 30 min"],
+      "correctIndex": 3,
+      "explanation": "From 10:45 AM to 12:00 PM is 1 hour 15 minutes. From 12:00 PM to 2:00 PM is 2 hours. From 2:00 PM to 2:15 PM is 15 minutes. Total = 3 hours 30 minutes."
     },
     {
-      question: "Tom spent 1/3 of his money on a book and 1/4 of the remainder on a pen. He had $30 left. How much money did he have at first?",
-      options: ["$40", "$60", "$50", "$45"],
-      correctIndex: 1,
-      explanation: "After spending 1/3, the remainder is 2/3. He spent 1/4 of the remainder: 1/4 × 2/3 = 2/12 = 1/6. Total spent = 1/3 + 1/6 = 1/2. The fraction left is 1/2. Since 1/2 = $30, the total is $60."
+      "question": "Tom spent 1/3 of his money on a book and 1/4 of the remainder on a pen. He had $30 left. How much money did he have at first?",
+      "options": ["$40", "$60", "$50", "$45"],
+      "correctIndex": 1,
+      "explanation": "After spending 1/3, the remainder is 2/3. He spent 1/4 of the remainder: 1/4 × 2/3 = 2/12 = 1/6. Total spent = 1/3 + 1/6 = 1/2. The fraction left is 1/2. Since 1/2 = $30, the total is $60."
     },
     {
-      question: "Calculate the value of 0.25 × 4.",
-      options: ["10", "0.1", "100", "1"],
-      correctIndex: 3,
-      explanation: "0.25 is the same as the fraction 1/4. Multiplying 1/4 by 4 gives exactly 1."
+      "question": "Calculate the value of 0.25 × 4.",
+      "options": ["10", "0.1", "100", "1"],
+      "correctIndex": 3,
+      "explanation": "0.25 is the same as the fraction 1/4. Multiplying 1/4 by 4 gives exactly 1."
     },
     {
-      question: "There are 40 apples in a basket. 2/5 of them are red. How many apples are NOT red?",
-      options: ["24", "20", "16", "8"],
-      correctIndex: 0,
-      explanation: "First, find the number of red apples: 2/5 × 40 = 16. Then subtract from the total: 40 - 16 = 24 apples are not red."
+      "question": "There are 40 apples in a basket. 2/5 of them are red. How many apples are NOT red?",
+      "options": ["24", "20", "16", "8"],
+      "correctIndex": 0,
+      "explanation": "First, find the number of red apples: 2/5 × 40 = 16. Then subtract from the total: 40 - 16 = 24 apples are not red."
     },
     {
-      question: "A rectangle has an area of 48 cm² and a width of 6 cm. What is its perimeter?",
-      options: ["14 cm", "24 cm", "28 cm", "16 cm"],
-      correctIndex: 2,
-      explanation: "Length = Area ÷ Width = 48 ÷ 6 = 8 cm. Perimeter = 2 × (Length + Width) = 2 × (8 + 6) = 2 × 14 = 28 cm."
+      "question": "A rectangle has an area of 48 cm² and a width of 6 cm. What is its perimeter?",
+      "options": ["14 cm", "24 cm", "28 cm", "16 cm"],
+      "correctIndex": 2,
+      "explanation": "Length = Area ÷ Width = 48 ÷ 6 = 8 cm. Perimeter = 2 × (Length + Width) = 2 × (8 + 6) = 2 × 14 = 28 cm."
     },
     {
-      question: "A tank holds 5 liters of water. 1.25 liters and 750 ml are poured out. How much water is left in liters?",
-      options: ["3.25 L", "3 L", "2.75 L", "3.75 L"],
-      correctIndex: 1,
-      explanation: "Convert 750 ml to liters: 750 ÷ 1000 = 0.75 L. Total poured out = 1.25 + 0.75 = 2.0 L. Water left = 5 - 2 = 3 L."
+      "question": "A tank holds 5 liters of water. 1.25 liters and 750 ml are poured out. How much water is left in liters?",
+      "options": ["3.25 L", "3 L", "2.75 L", "3.75 L"],
+      "correctIndex": 1,
+      "explanation": "Convert 750 ml to liters: 750 ÷ 1000 = 0.75 L. Total poured out = 1.25 + 0.75 = 2.0 L. Water left = 5 - 2 = 3 L."
     },
     {
-      question: "4 identical bags of rice weigh 10 kg in total. What is the mass of 1 bag of rice and 1.5 kg of sugar?",
-      options: ["3.5 kg", "4.5 kg", "5 kg", "4 kg"],
-      correctIndex: 3,
-      explanation: "Mass of 1 bag of rice = 10 ÷ 4 = 2.5 kg. Adding the sugar: 2.5 + 1.5 = 4 kg."
+      "question": "4 identical bags of rice weigh 10 kg in total. What is the mass of 1 bag of rice and 1.5 kg of sugar?",
+      "options": ["3.5 kg", "4.5 kg", "5 kg", "4 kg"],
+      "correctIndex": 3,
+      "explanation": "Mass of 1 bag of rice = 10 ÷ 4 = 2.5 kg. Adding the sugar: 2.5 + 1.5 = 4 kg."
     },
     {
-      question: "Calculate the sum of 1 1/4 and 2 1/2.",
-      options: ["3 3/4", "3 1/4", "3 1/2", "4 1/4"],
-      correctIndex: 0,
-      explanation: "Add the whole numbers: 1 + 2 = 3. Add the fractions: 1/4 + 1/2 = 1/4 + 2/4 = 3/4. The total is 3 3/4."
+      "question": "Calculate the sum of 1 1/4 and 2 1/2.",
+      "options": ["3 3/4", "3 1/4", "3 1/2", "4 1/4"],
+      "correctIndex": 0,
+      "explanation": "Add the whole numbers: 1 + 2 = 3. Add the fractions: 1/4 + 1/2 = 1/4 + 2/4 = 3/4. The total is 3 3/4."
     },
     {
-      question: "A movie starts at 19:30 and lasts for 2 hours 15 minutes. What time does it end?",
-      options: ["21:15", "22:45", "21:45", "22:15"],
-      correctIndex: 2,
-      explanation: "Add 2 hours to 19:30 to get 21:30. Then add the remaining 15 minutes: 21:30 + 15 minutes = 21:45."
+      "question": "A movie starts at 19:30 and lasts for 2 hours 15 minutes. What time does it end?",
+      "options": ["21:15", "22:45", "21:45", "22:15"],
+      "correctIndex": 2,
+      "explanation": "Add 2 hours to 19:30 to get 21:30. Then add the remaining 15 minutes: 21:30 + 15 minutes = 21:45."
     },
     {
-      question: "5 identical pens cost $12.50. How much do 8 such pens cost?",
-      options: ["$16.00", "$20.00", "$24.00", "$15.00"],
-      correctIndex: 1,
-      explanation: "Cost of 1 pen = $12.50 ÷ 5 = $2.50. Cost of 8 pens = $2.50 × 8 = $20.00."
+      "question": "5 identical pens cost $12.50. How much do 8 such pens cost?",
+      "options": ["$16.00", "$20.00", "$24.00", "$15.00"],
+      "correctIndex": 1,
+      "explanation": "Cost of 1 pen = $12.50 ÷ 5 = $2.50. Cost of 8 pens = $2.50 × 8 = $20.00."
     },
     {
-      question: "Sarah read 1/5 of a book on Monday and 1/2 of the remainder on Tuesday. She had 60 pages left. How many pages are in the book?",
-      options: ["120", "100", "180", "150"],
-      correctIndex: 3,
-      explanation: "Remainder after Monday = 4/5. She read 1/2 of the remainder on Tuesday, leaving the other 1/2 of the remainder. 1/2 of 4/5 = 2/5. So 2/5 of the book = 60 pages. 1/5 = 30 pages. Total = 5 × 30 = 150 pages."
+      "question": "Sarah read 1/5 of a book on Monday and 1/2 of the remainder on Tuesday. She had 60 pages left. How many pages are in the book?",
+      "options": ["120", "100", "180", "150"],
+      "correctIndex": 3,
+      "explanation": "Remainder after Monday = 4/5. She read 1/2 of the remainder on Tuesday, leaving the other 1/2 of the remainder. 1/2 of 4/5 = 2/5. So 2/5 of the book = 60 pages. 1/5 = 30 pages. Total = 5 × 30 = 150 pages."
     },
     {
-      question: "Express 3405 m in kilometers and meters.",
-      options: ["3 km 405 m", "34 km 5 m", "3 km 45 m", "3 km 40 m"],
-      correctIndex: 0,
-      explanation: "1000 m = 1 km. 3405 m = 3000 m + 405 m. Therefore, it is 3 km and 405 m."
+      "question": "Express 3405 m in kilometers and meters.",
+      "options": ["3 km 405 m", "34 km 5 m", "3 km 45 m", "3 km 40 m"],
+      "correctIndex": 0,
+      "explanation": "1000 m = 1 km. 3405 m = 3000 m + 405 m. Therefore, it is 3 km and 405 m."
     },
     {
-      question: "The perimeter of a square is 36 cm. What is its area?",
-      options: ["64 cm²", "144 cm²", "81 cm²", "36 cm²"],
-      correctIndex: 2,
-      explanation: "A square has 4 equal sides. Length of one side = 36 ÷ 4 = 9 cm. Area = side × side = 9 × 9 = 81 cm²."
+      "question": "The perimeter of a square is 36 cm. What is its area?",
+      "options": ["64 cm²", "144 cm²", "81 cm²", "36 cm²"],
+      "correctIndex": 2,
+      "explanation": "A square has 4 equal sides. Length of one side = 36 ÷ 4 = 9 cm. Area = side × side = 9 × 9 = 81 cm²."
     },
     {
-      question: "Which of the following fractions is the largest?",
-      options: ["5/8", "3/4", "7/12", "1/2"],
-      correctIndex: 1,
-      explanation: "Convert to a common denominator of 24: 3/4 = 18/24, 5/8 = 15/24, 7/12 = 14/24, 1/2 = 12/24. The largest numerator is 18, so 3/4 is the largest."
+      "question": "Which of the following fractions is the largest?",
+      "options": ["5/8", "3/4", "7/12", "1/2"],
+      "correctIndex": 1,
+      "explanation": "Convert to a common denominator of 24: 3/4 = 18/24, 5/8 = 15/24, 7/12 = 14/24, 1/2 = 12/24. The largest numerator is 18, so 3/4 is the largest."
     },
     {
-      question: "Ali bought 3 books at $4.50 each. He paid with a $20 note. How much change did he receive?",
-      options: ["$5.50", "$7.50", "$6.00", "$6.50"],
-      correctIndex: 3,
-      explanation: "Total cost of books = 3 × $4.50 = $13.50. Change = $20.00 - $13.50 = $6.50."
+      "question": "Ali bought 3 books at $4.50 each. He paid with a $20 note. How much change did he receive?",
+      "options": ["$5.50", "$7.50", "$6.00", "$6.50"],
+      "correctIndex": 3,
+      "explanation": "Total cost of books = 3 × $4.50 = $13.50. Change = $20.00 - $13.50 = $6.50."
     },
     {
-      question: "Jug A contains 1.5 liters of water and Jug B contains 850 ml. What is the total volume in milliliters?",
-      options: ["2350 ml", "1000 ml", "235 ml", "1350 ml"],
-      correctIndex: 0,
-      explanation: "Convert Jug A to ml: 1.5 × 1000 = 1500 ml. Total volume = 1500 + 850 = 2350 ml."
+      "question": "Jug A contains 1.5 liters of water and Jug B contains 850 ml. What is the total volume in milliliters?",
+      "options": ["2350 ml", "1000 ml", "235 ml", "1350 ml"],
+      "correctIndex": 0,
+      "explanation": "Convert Jug A to ml: 1.5 × 1000 = 1500 ml. Total volume = 1500 + 850 = 2350 ml."
     },
     {
-      question: "Find the highest common factor (HCF) of 12 and 18.",
-      options: ["2", "3", "6", "9"],
-      correctIndex: 2,
-      explanation: "Factors of 12: 1, 2, 3, 4, 6, 12. Factors of 18: 1, 2, 3, 6, 9, 18. The common factors are 1, 2, 3, and 6. The highest is 6."
+      "question": "Find the highest common factor (HCF) of 12 and 18.",
+      "options": ["2", "3", "6", "9"],
+      "correctIndex": 2,
+      "explanation": "Factors of 12: 1, 2, 3, 4, 6, 12. Factors of 18: 1, 2, 3, 6, 9, 18. The common factors are 1, 2, 3, and 6. The highest is 6."
     },
     {
-      question: "Ali had 40 marbles and Ben had 20 marbles. Ali gave Ben some marbles so that they had an equal number. How many marbles did Ali give?",
-      options: ["20", "10", "15", "30"],
-      correctIndex: 1,
-      explanation: "Total marbles = 40 + 20 = 60. For them to be equal, each must have 60 ÷ 2 = 30 marbles. Ali started with 40, so he gave away 40 - 30 = 10 marbles."
+      "question": "Ali had 40 marbles and Ben had 20 marbles. Ali gave Ben some marbles so that they had an equal number. How many marbles did Ali give?",
+      "options": ["20", "10", "15", "30"],
+      "correctIndex": 1,
+      "explanation": "Total marbles = 40 + 20 = 60. For them to be equal, each must have 60 ÷ 2 = 30 marbles. Ali started with 40, so he gave away 40 - 30 = 10 marbles."
     },
     {
-      question: "Calculate the value of 4.8 ÷ 6.",
-      options: ["8", "0.08", "80", "0.8"],
-      correctIndex: 3,
-      explanation: "Think of 4.8 as 48 tenths. 48 ÷ 6 = 8. Therefore, 48 tenths ÷ 6 = 8 tenths, which is 0.8."
+      "question": "Calculate the value of 4.8 ÷ 6.",
+      "options": ["8", "0.08", "80", "0.8"],
+      "correctIndex": 3,
+      "explanation": "Think of 4.8 as 48 tenths. 48 ÷ 6 = 8. Therefore, 48 tenths ÷ 6 = 8 tenths, which is 0.8."
     },
     {
-      question: "A rectangular room is 5 m by 4 m. A rectangular carpet measuring 3 m by 2 m is placed in the center. What is the area of the uncovered floor?",
-      options: ["14 m²", "26 m²", "10 m²", "12 m²"],
-      correctIndex: 0,
-      explanation: "Area of room = 5 × 4 = 20 m². Area of carpet = 3 × 2 = 6 m². Uncovered area = 20 - 6 = 14 m²."
+      "question": "A rectangular room is 5 m by 4 m. A rectangular carpet measuring 3 m by 2 m is placed in the center. What is the area of the uncovered floor?",
+      "options": ["14 m²", "26 m²", "10 m²", "12 m²"],
+      "correctIndex": 0,
+      "explanation": "Area of room = 5 × 4 = 20 m². Area of carpet = 3 × 2 = 6 m². Uncovered area = 20 - 6 = 14 m²."
     },
     {
-      question: "A machine produces 120 toys in 4 hours. At the same rate, how many toys will it produce in 7 hours?",
-      options: ["180", "240", "210", "280"],
-      correctIndex: 2,
-      explanation: "Toys produced per hour = 120 ÷ 4 = 30 toys. Toys produced in 7 hours = 30 × 7 = 210 toys."
+      "question": "A machine produces 120 toys in 4 hours. At the same rate, how many toys will it produce in 7 hours?",
+      "options": ["180", "240", "210", "280"],
+      "correctIndex": 2,
+      "explanation": "Toys produced per hour = 120 ÷ 4 = 30 toys. Toys produced in 7 hours = 30 × 7 = 210 toys."
     }
   ]
 }
