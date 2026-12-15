@@ -1,0 +1,292 @@
+{
+  "topic": "Mathematics: Set Language & Notation",
+  "level": "Secondary 4 E-Maths",
+  "questions": [
+    {
+      "question": "If A = {1, 2, 3, 4, 5}, which symbol correctly completes the statement: 3 ___ A?",
+      "options": [
+        "∈",
+        "∉",
+        "⊂",
+        "⊃"
+      ],
+      "correctIndex": 0,
+      "explanation": "The symbol ∈ means 'is an element of'. Since 3 is listed in set A, we write 3 ∈ A."
+    },
+    {
+      "question": "Let P = {2, 4, 6, 8} and Q = {1, 2, 3, 4, 5, 6, 7, 8}. Which statement is true?",
+      "options": [
+        "P ∈ Q",
+        "P ⊂ Q",
+        "Q ⊂ P",
+        "Q ∈ P"
+      ],
+      "correctIndex": 1,
+      "explanation": "Every element of P is also in Q, and P ≠ Q, so P is a proper subset of Q. We write P ⊂ Q."
+    },
+    {
+      "question": "If A = {a, b, c} and B = {c, d, e}, what is A ∩ B?",
+      "options": [
+        "{a, b, c, d, e}",
+        "{a, b, d, e}",
+        "{c}",
+        "∅"
+      ],
+      "correctIndex": 2,
+      "explanation": "The intersection A ∩ B contains only the elements common to both sets. The only common element is c."
+    },
+    {
+      "question": "If X = {1, 3, 5} and Y = {2, 4, 6}, what is X ∪ Y?",
+      "options": [
+        "∅",
+        "{1, 3, 5}",
+        "{2, 4, 6}",
+        "{1, 2, 3, 4, 5, 6}"
+      ],
+      "correctIndex": 3,
+      "explanation": "The union X ∪ Y contains all elements from both sets, without repetition: {1, 2, 3, 4, 5, 6}."
+    },
+    {
+      "question": "Given n(A) = 15, n(B) = 12, and n(A ∩ B) = 5, find n(A ∪ B).",
+      "options": [
+        "22",
+        "27",
+        "32",
+        "17"
+      ],
+      "correctIndex": 0,
+      "explanation": "Using a Venn diagram, the overlap is 5. Elements in A only = 15 - 5 = 10, and elements in B only = 12 - 5 = 7. Total in A ∪ B = 10 + 5 + 7 = 22."
+    },
+    {
+      "question": "Which of the following denotes 'A is a proper subset of B'?",
+      "options": [
+        "A ∈ B",
+        "A ⊂ B",
+        "A ∩ B",
+        "A ∪ B"
+      ],
+      "correctIndex": 1,
+      "explanation": "The symbol ⊂ means 'is a proper subset of'. A ⊂ B means every element of A is in B, and A ≠ B."
+    },
+    {
+      "question": "Let ξ = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}, A = {2, 4, 6, 8}, B = {1, 3, 5, 7, 9}. What is A ∩ B?",
+      "options": [
+        "{1, 2, 3, 4, 5, 6, 7, 8, 9}",
+        "{10}",
+        "{2, 4, 6, 8}",
+        "∅"
+      ],
+      "correctIndex": 3,
+      "explanation": "A contains only even numbers and B contains only odd numbers. They share no common elements, so A ∩ B = ∅."
+    },
+    {
+      "question": "If A = {x : x is a positive even number less than 10}, how many elements does A have?",
+      "options": [
+        "3",
+        "5",
+        "10",
+        "4"
+      ],
+      "correctIndex": 3,
+      "explanation": "The positive even numbers less than 10 are 2, 4, 6, and 8. So n(A) = 4."
+    },
+    {
+      "question": "Given n(A) = 20, n(B) = 15, and n(A ∪ B) = 30, find n(A ∩ B).",
+      "options": [
+        "5",
+        "10",
+        "35",
+        "15"
+      ],
+      "correctIndex": 0,
+      "explanation": "Adding n(A) and n(B) gives 20 + 15 = 35, which counts the overlapping region twice. Subtracting the total union gives the overlap: 35 - 30 = 5."
+    },
+    {
+      "question": "If A = {1, 2, 3}, which of the following statements is FALSE?",
+      "options": [
+        "{1} ⊂ A",
+        "∅ ⊂ A",
+        "{1, 2, 3} ⊂ A",
+        "1 ∈ A"
+      ],
+      "correctIndex": 2,
+      "explanation": "{1, 2, 3} = A, so {1, 2, 3} is NOT a proper subset of A. A proper subset must be strictly smaller than the set."
+    },
+    {
+      "question": "Let P = {1, 2, 3, 4, 5} and Q = {3, 4, 5, 6, 7}. Find n(P ∪ Q).",
+      "options": [
+        "5",
+        "10",
+        "3",
+        "7"
+      ],
+      "correctIndex": 3,
+      "explanation": "P ∪ Q = {1, 2, 3, 4, 5, 6, 7}. There are 7 elements, so n(P ∪ Q) = 7."
+    },
+    {
+      "question": "If A ∩ B = ∅, which of the following must be true?",
+      "options": [
+        "A ⊂ B",
+        "A = B",
+        "A ∪ B = ∅",
+        "A and B have no common elements"
+      ],
+      "correctIndex": 3,
+      "explanation": "A ∩ B = ∅ means the intersection is the empty set, which means A and B share no common elements (they are disjoint sets)."
+    },
+    {
+      "question": "In a class of 40 students, 25 play basketball, 20 play soccer, and 8 play both. How many students play neither?",
+      "options": [
+        "3",
+        "5",
+        "8",
+        "12"
+      ],
+      "correctIndex": 0,
+      "explanation": "On a Venn diagram, 8 students are in the overlap. Basketball only = 25 - 8 = 17, and soccer only = 20 - 8 = 12. Students playing at least one sport = 17 + 8 + 12 = 37. Students playing neither = 40 - 37 = 3."
+    },
+    {
+      "question": "If A = {a, b, c, d}, how many proper subsets does A have?",
+      "options": [
+        "16",
+        "15",
+        "8",
+        "14"
+      ],
+      "correctIndex": 1,
+      "explanation": "The total number of subsets is 2^n = 2^4 = 16. The number of proper subsets excludes the set itself, so 16 - 1 = 15."
+    },
+    {
+      "question": "Let A = {x : x is a factor of 12} and B = {x : x is a factor of 18}. Find A ∩ B.",
+      "options": [
+        "{1, 2, 3, 4, 6, 12}",
+        "{1, 2, 3, 6, 9, 18}",
+        "{1, 2, 3, 4, 6, 9, 12, 18}",
+        "{1, 2, 3, 6}"
+      ],
+      "correctIndex": 3,
+      "explanation": "A = {1, 2, 3, 4, 6, 12} and B = {1, 2, 3, 6, 9, 18}. The common factors are {1, 2, 3, 6}."
+    },
+    {
+      "question": "Which of the following correctly reads the statement: x ∈ A?",
+      "options": [
+        "x is a subset of A",
+        "x is a proper subset of A",
+        "A is an element of x",
+        "x is an element of A"
+      ],
+      "correctIndex": 3,
+      "explanation": "The symbol ∈ means 'is an element of'. So x ∈ A is read as 'x is an element of A'."
+    },
+    {
+      "question": "Given A = {1, 2, 3, 4, 5, 6} and B = {2, 4, 6, 8, 10}, find n(A ∩ B).",
+      "options": [
+        "3",
+        "6",
+        "5",
+        "2"
+      ],
+      "correctIndex": 0,
+      "explanation": "A ∩ B = {2, 4, 6}. There are 3 common elements, so n(A ∩ B) = 3."
+    },
+    {
+      "question": "In a group of 50 people, 30 like tea, 25 like coffee, and 10 like both. How many people like tea but not coffee?",
+      "options": [
+        "10",
+        "20",
+        "15",
+        "25"
+      ],
+      "correctIndex": 1,
+      "explanation": "People who like tea but not coffee = n(Tea) - n(Tea ∩ Coffee) = 30 - 10 = 20."
+    },
+    {
+      "question": "If A ⊂ B, n(A) = 7, and n(B) = 12, find n(A ∪ B).",
+      "options": [
+        "5",
+        "19",
+        "12",
+        "7"
+      ],
+      "correctIndex": 2,
+      "explanation": "Since A ⊂ B, every element of A is already in B. Therefore A ∪ B = B, and n(A ∪ B) = n(B) = 12."
+    },
+    {
+      "question": "Let A = {1, 2, 3, 4, 5} and B = {4, 5, 6, 7, 8}. Find n(A ∪ B) - n(A ∩ B).",
+      "options": [
+        "8",
+        "5",
+        "3",
+        "6"
+      ],
+      "correctIndex": 3,
+      "explanation": "A ∪ B = {1, 2, 3, 4, 5, 6, 7, 8}, so n(A ∪ B) = 8. A ∩ B = {4, 5}, so n(A ∩ B) = 2. 8 - 2 = 6."
+    },
+    {
+      "question": "Which of the following statements is always true?",
+      "options": [
+        "∅ ⊂ A for any non-empty set A",
+        "{∅} = ∅",
+        "∅ = {0}",
+        "∅ ∈ {1, 2, 3}"
+      ],
+      "correctIndex": 0,
+      "explanation": "The empty set is a proper subset of every non-empty set. So ∅ ⊂ A is true for any non-empty set A. (Note: ∅ ⊂ ∅ is false since a proper subset must be strictly smaller.)"
+    },
+    {
+      "question": "If n(ξ) = 30, n(A) = 18, n(B) = 14, and n(A ∩ B) = 6, find n((A ∪ B)').",
+      "options": [
+        "4",
+        "6",
+        "8",
+        "12"
+      ],
+      "correctIndex": 0,
+      "explanation": "On a Venn diagram, A only = 18 - 6 = 12, B only = 14 - 6 = 8, and the overlap is 6. So n(A ∪ B) = 12 + 6 + 8 = 26. The region outside both circles is n((A ∪ B)') = 30 - 26 = 4."
+    },
+    {
+      "question": "Let A = {x : x is a prime number less than 15}. What is n(A)?",
+      "options": [
+        "5",
+        "7",
+        "8",
+        "6"
+      ],
+      "correctIndex": 3,
+      "explanation": "The prime numbers less than 15 are 2, 3, 5, 7, 11, and 13. So n(A) = 6."
+    },
+    {
+      "question": "If A = {a, b, c} and B = {b, c, d}, which of the following represents (A ∪ B) ∩ (A ∩ B)?",
+      "options": [
+        "{a, b, c, d}",
+        "{b}",
+        "{a, d}",
+        "{b, c}"
+      ],
+      "correctIndex": 3,
+      "explanation": "A ∪ B = {a, b, c, d} and A ∩ B = {b, c}. The intersection of these two is {b, c}, since {b, c} is contained within {a, b, c, d}."
+    },
+    {
+      "question": "In a survey of 60 students, 35 like Maths, 28 like Science, and 15 like both. How many students like at least one of the two subjects?",
+      "options": [
+        "33",
+        "63",
+        "43",
+        "48"
+      ],
+      "correctIndex": 3,
+      "explanation": "On a Venn diagram, 15 like both, 35 - 15 = 20 like Maths only, and 28 - 15 = 13 like Science only. Total liking at least one subject = 20 + 15 + 13 = 48."
+    },
+    {
+      "question": "If A ∩ B = A and A ≠ B, which of the following must be true?",
+      "options": [
+        "B ⊂ A",
+        "A ⊂ B",
+        "A = B",
+        "A ∩ B = ∅"
+      ],
+      "correctIndex": 1,
+      "explanation": "If A ∩ B = A, then every element of A is also in B. Combined with A ≠ B, this means A is a proper subset of B, written as A ⊂ B."
+    }
+  ]
+}

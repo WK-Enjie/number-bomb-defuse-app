@@ -1,0 +1,162 @@
+{
+  "topic": "Mathematics: Set Language & Notation (Application & Interpretation)",
+  "level": "Secondary 4 E-Maths",
+  "questions": [
+    {
+      "question": "In a class, set A = {students who play basketball} and set B = {students who play soccer}. What does A ∩ B' represent in this context?",
+      "options": ["Students who play basketball but not soccer", "Students who play soccer but not basketball", "Students who play both sports", "Students who play neither sport"],
+      "correctIndex": 0,
+      "explanation": "A ∩ B' means elements in A but not in B. So it represents students who play basketball but do not play soccer."
+    },
+    {
+      "question": "In a survey, F = {people who like fish} and M = {people who like meat}. What does (F ∪ M)' represent?",
+      "options": ["People who like fish but not meat", "People who like both fish and meat", "People who like meat but not fish", "People who like neither fish nor meat"],
+      "correctIndex": 3,
+      "explanation": "F ∪ M represents people who like fish or meat or both. The complement (F ∪ M)' represents people outside this group, i.e., those who like neither."
+    },
+    {
+      "question": "Set P = {multiples of 3} and Q = {multiples of 6} within the universal set of positive integers. Which statement is true?",
+      "options": ["P ⊂ Q", "Q ⊂ P", "P ∩ Q = ∅", "P ∪ Q = ∅"],
+      "correctIndex": 1,
+      "explanation": "Every multiple of 6 is also a multiple of 3, but not every multiple of 3 is a multiple of 6. Therefore Q ⊂ P."
+    },
+    {
+      "question": "In a school of 200 students, 120 study French, 90 study Spanish, and 40 study both. How many students study French but not Spanish?",
+      "options": ["40", "90", "80", "120"],
+      "correctIndex": 2,
+      "explanation": "Students studying French but not Spanish = n(F) - n(F ∩ S) = 120 - 40 = 80."
+    },
+    {
+      "question": "All squares are rectangles. Let S = {squares} and R = {rectangles}. Which notation correctly represents this relationship?",
+      "options": ["R ⊂ S", "S ∈ R", "S ⊂ R", "R ∈ S"],
+      "correctIndex": 2,
+      "explanation": "Since every square is a rectangle, every element of S is also in R. This is written as S ⊂ R."
+    },
+    {
+      "question": "Given n(ξ) = 50, n(A) = 30, n(B) = 25, and n(A ∩ B) = 10. Find n(A ∩ B').",
+      "options": ["10", "15", "20", "25"],
+      "correctIndex": 2,
+      "explanation": "n(A ∩ B') represents elements in A only. n(A ∩ B') = n(A) - n(A ∩ B) = 30 - 10 = 20."
+    },
+    {
+      "question": "Let C = {cars manufactured in Japan}. Which statement correctly uses the symbol ∈?",
+      "options": ["Toyota ∈ C", "{Toyota} ∈ C", "C ∈ Honda", "{Honda, Toyota} ∈ C"],
+      "correctIndex": 0,
+      "explanation": "∈ means 'is an element of'. Toyota (a single car brand) is an element of set C. Sets use ⊂, not ∈."
+    },
+    {
+      "question": "In a group of 80 people, 45 like tea, 38 like coffee, and 15 like neither. How many people like both tea and coffee?",
+      "options": ["15", "18", "20", "23"],
+      "correctIndex": 1,
+      "explanation": "n(T ∪ C) = 80 - 15 = 65. Using the formula: n(T ∩ C) = n(T) + n(C) - n(T ∪ C) = 45 + 38 - 65 = 18."
+    },
+    {
+      "question": "Let E = {even numbers} and O = {odd numbers} within the universal set of integers. What is E ∩ O?",
+      "options": ["{0}", "{2}", "∅", "{1}"],
+      "correctIndex": 2,
+      "explanation": "No integer can be both even and odd at the same time. The sets have no common elements, so E ∩ O = ∅."
+    },
+    {
+      "question": "In a class, 28 students take Art, 22 take Music, and x take both. If 40 students take at least one subject, find x.",
+      "options": ["8", "12", "50", "10"],
+      "correctIndex": 3,
+      "explanation": "n(A ∪ M) = n(A) + n(M) - n(A ∩ M). So 40 = 28 + 22 - x, giving x = 50 - 40 = 10."
+    },
+    {
+      "question": "Let T = {triangles} and I = {isosceles triangles}. Which statement is correct?",
+      "options": ["I ⊂ T", "T ⊂ I", "T ∈ I", "I ∈ T"],
+      "correctIndex": 0,
+      "explanation": "Every isosceles triangle is a triangle, but not every triangle is isosceles. So I ⊂ T."
+    },
+    {
+      "question": "n(ξ) = 60, n(A) = 35, n(B) = 28, n(A ∪ B) = 50. Find n(A' ∩ B).",
+      "options": ["10", "15", "22", "25"],
+      "correctIndex": 1,
+      "explanation": "First find n(A ∩ B) = 35 + 28 - 50 = 13. Then n(A' ∩ B) = n(B) - n(A ∩ B) = 28 - 13 = 15."
+    },
+    {
+      "question": "In a company, E = {engineers} and M = {managers}. The statement E ⊂ M means:",
+      "options": ["All managers are engineers", "No engineers are managers", "Some managers are not engineers", "All engineers are managers"],
+      "correctIndex": 3,
+      "explanation": "E ⊂ M means every element of E is also in M. In context, every engineer is also a manager."
+    },
+    {
+      "question": "n(ξ) = 100, n(A) = 45, n(B) = 35, n(A ∩ B) = 15. Find n(A ∪ B)'.",
+      "options": ["15", "35", "25", "65"],
+      "correctIndex": 1,
+      "explanation": "n(A ∪ B) = 45 + 35 - 15 = 65. The complement n(A ∪ B)' = n(ξ) - n(A ∪ B) = 100 - 65 = 35."
+    },
+    {
+      "question": "Let F = {fruits in a basket}. If apple ∈ F, which statement must be true?",
+      "options": ["Apple is a subset of F", "{apple} is an element of F", "F is an element of apple", "Apple is an element of F"],
+      "correctIndex": 3,
+      "explanation": "∈ means 'is an element of'. Since apple is one of the fruits in the basket, apple ∈ F."
+    },
+    {
+      "question": "In a school, n(ξ) = 500, n(S) = 280 (science club), n(D) = 220 (drama club), n(S ∩ D) = 80. Find the number of students in neither club.",
+      "options": ["60", "80", "100", "120"],
+      "correctIndex": 1,
+      "explanation": "n(S ∪ D) = 280 + 220 - 80 = 420. Students in neither club = n(ξ) - n(S ∪ D) = 500 - 420 = 80."
+    },
+    {
+      "question": "If A ∩ B = ∅ in a survey about food preferences, this means:",
+      "options": ["No one likes both foods", "Everyone likes both foods", "No one likes either food", "Everyone likes at least one food"],
+      "correctIndex": 0,
+      "explanation": "A ∩ B = ∅ means the intersection is empty. In context, no person likes both foods."
+    },
+    {
+      "question": "In a class of 40 students, 3/5 like Math and 1/2 like Science. If 5 students like neither, how many like both?",
+      "options": ["5", "9", "7", "11"],
+      "correctIndex": 1,
+      "explanation": "n(M) = 24, n(S) = 20, n(neither) = 5, so n(M ∪ S) = 35. n(M ∩ S) = 24 + 20 - 35 = 9."
+    },
+    {
+      "question": "Let B = {books in a library}. What does the statement 'novel ∉ B' mean in context?",
+      "options": ["A novel is an element of B", "The library does not contain any novel", "All books are novels", "A novel is not in the library"],
+      "correctIndex": 3,
+      "explanation": "∉ means 'is not an element of'. So 'novel ∉ B' means a novel is not one of the books in the library."
+    },
+    {
+      "question": "In a survey of 100 people, 60 like chocolate, 45 like vanilla, and 20 like both. How many like only chocolate?",
+      "options": ["20", "25", "40", "45"],
+      "correctIndex": 2,
+      "explanation": "People who like only chocolate = n(Chocolate) - n(Chocolate ∩ Vanilla) = 60 - 20 = 40."
+    },
+    {
+      "question": "Let N = {natural numbers} and W = {whole numbers}. Which is correct?",
+      "options": ["W ⊂ N", "N ⊂ W", "N ∈ W", "W ∈ N"],
+      "correctIndex": 1,
+      "explanation": "Whole numbers include 0, which is not a natural number. Every natural number is a whole number, so N ⊂ W."
+    },
+    {
+      "question": "n(ξ) = 40, n(A) = 20, n(B) = 15, n(A ∩ B) = 8. Find n(only B).",
+      "options": ["7", "8", "12", "15"],
+      "correctIndex": 0,
+      "explanation": "n(only B) = n(B) - n(A ∩ B) = 15 - 8 = 7."
+    },
+    {
+      "question": "In a school, S = {students who play sports}, M = {students who play musical instruments}. What does n(S ∩ M') represent?",
+      "options": ["Number who play both", "Number who play sports but not musical instruments", "Number who play musical instruments but not sports", "Number who play neither"],
+      "correctIndex": 1,
+      "explanation": "S ∩ M' means elements in S but not in M. So it represents students who play sports but do not play musical instruments."
+    },
+    {
+      "question": "n(ξ) = 80, n(A) = 40, n(B) = 30, n(A ∪ B) = 60. Find n(A ∩ B).",
+      "options": ["5", "10", "15", "20"],
+      "correctIndex": 1,
+      "explanation": "Using the formula: n(A ∩ B) = n(A) + n(B) - n(A ∪ B) = 40 + 30 - 60 = 10."
+    },
+    {
+      "question": "Let V = {vehicles in a carpark}. What does V = {cars} ∪ {motorcycles} ∪ {bicycles} mean?",
+      "options": ["The carpark only contains cars", "No vehicles are motorcycles", "All bicycles are cars", "Every vehicle is a car, motorcycle, or bicycle"],
+      "correctIndex": 3,
+      "explanation": "The union of these three sets equals V, meaning every vehicle in the carpark belongs to at least one of these categories."
+    },
+    {
+      "question": "In a class, 35 students passed Math, 28 passed Science, and 20 passed both. If every student passed at least one subject, how many students are in the class?",
+      "options": ["43", "53", "63", "83"],
+      "correctIndex": 0,
+      "explanation": "Since every student passed at least one subject, n(M ∪ S) = n(ξ). n(M ∪ S) = 35 + 28 - 20 = 43."
+    }
+  ]
+}
