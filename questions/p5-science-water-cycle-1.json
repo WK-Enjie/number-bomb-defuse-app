@@ -1,0 +1,162 @@
+{
+  "topic": "Science: 3 States of Water & The Water Cycle",
+  "level": "Primary 5 Science",
+  "questions": [
+    {
+      "question": "What is the state of pure water at a temperature of -5°C?",
+      "options": ["Solid (Ice)", "Liquid (Water)", "Gas (Water vapour)", "A mixture of solid and liquid"],
+      "correctIndex": 0,
+      "explanation": "Pure water freezes at 0°C. At any temperature below 0°C, water exists in the solid state as ice."
+    },
+    {
+      "question": "What is the state of pure water at a temperature of 50°C?",
+      "options": ["Solid (Ice)", "Liquid (Water)", "Gas (Water vapour)", "A mixture of liquid and gas"],
+      "correctIndex": 1,
+      "explanation": "Pure water is a liquid at temperatures between its melting point (0°C) and boiling point (100°C)."
+    },
+    {
+      "question": "What is the state of pure water at a temperature of 120°C?",
+      "options": ["Solid (Ice)", "Liquid (Water)", "Gas (Water vapour)", "A mixture of solid and liquid"],
+      "correctIndex": 2,
+      "explanation": "Pure water boils at 100°C. At any temperature above 100°C, water exists in the gaseous state as water vapour."
+    },
+    {
+      "question": "At what temperature does pure water freeze and melt?",
+      "options": ["-10°C", "100°C", "50°C", "0°C"],
+      "correctIndex": 3,
+      "explanation": "The melting point and freezing point of pure water is 0°C. At this temperature, it can exist as both solid and liquid."
+    },
+    {
+      "question": "Substance X has a melting point of 10°C and a boiling point of 80°C. What is its most probable state at 25°C?",
+      "options": ["Solid", "Liquid", "Gas", "A mixture of solid and gas"],
+      "correctIndex": 1,
+      "explanation": "Since 25°C is above its melting point (10°C) but below its boiling point (80°C), Substance X will be in the liquid state."
+    },
+    {
+      "question": "Substance Y has a melting point of -20°C and a boiling point of 60°C. What is its most probable state at 70°C?",
+      "options": ["Solid", "Liquid", "Gas", "A mixture of liquid and gas"],
+      "correctIndex": 2,
+      "explanation": "Since 70°C is above its boiling point (60°C), Substance Y will have boiled and exist in the gaseous state."
+    },
+    {
+      "question": "At exactly 0°C, pure water can exist as...",
+      "options": ["Solid only", "Liquid only", "Both solid and liquid", "Gas only"],
+      "correctIndex": 2,
+      "explanation": "At the melting/freezing point (0°C), water is in the process of changing state, so both solid (ice) and liquid (water) can coexist."
+    },
+    {
+      "question": "What is the definition of condensation?",
+      "options": ["The change of state from solid to liquid", "The change of state from liquid to gas", "The change of state from solid to gas", "The change of state from gas to liquid"],
+      "correctIndex": 3,
+      "explanation": "Condensation occurs when a gas loses heat and changes into a liquid."
+    },
+    {
+      "question": "What is the definition of evaporation?",
+      "options": ["The change of state from liquid to gas at any temperature, occurring only at the surface", "The change of state from liquid to gas at a fixed temperature throughout the liquid", "The change of state from solid to liquid", "The change of state from gas to liquid"],
+      "correctIndex": 0,
+      "explanation": "Evaporation is the process where a liquid gains heat and changes to a gas at any temperature, and it only happens at the surface of the liquid."
+    },
+    {
+      "question": "What is the main difference between boiling and evaporation?",
+      "options": ["Boiling occurs at any temperature, while evaporation occurs only at 100°C", "Boiling occurs at a fixed temperature throughout the liquid, while evaporation occurs at any temperature only at the surface", "Boiling requires losing heat, while evaporation requires gaining heat", "There is no difference; they are the same process"],
+      "correctIndex": 1,
+      "explanation": "Boiling happens at a specific boiling point throughout the entire liquid, whereas evaporation can happen at any temperature and only at the liquid's surface."
+    },
+    {
+      "question": "What is the definition of freezing?",
+      "options": ["The change of state from gas to liquid", "The change of state from liquid to gas", "The change of state from liquid to solid", "The change of state from solid to liquid"],
+      "correctIndex": 2,
+      "explanation": "Freezing occurs when a liquid loses heat and changes into a solid."
+    },
+    {
+      "question": "Water droplets form on the outside of a cold glass of iced water. Where did this water come from?",
+      "options": ["Water vapour in the surrounding air", "Water leaking from inside the glass", "The ice melting and seeping through the glass", "The glass producing water"],
+      "correctIndex": 0,
+      "explanation": "Warmer water vapour in the surrounding air comes into contact with the cold outer surface of the glass, loses heat, and condenses into liquid water droplets."
+    },
+    {
+      "question": "Water droplets form on the inside of a lid covering a hot bowl of soup. Where did this water come from?",
+      "options": ["Water vapour in the surrounding room air", "Water vapour from the hot soup", "The lid leaking water", "The soup boiling over"],
+      "correctIndex": 1,
+      "explanation": "Hot water vapour from the soup rises, hits the cooler inner surface of the lid, loses heat, and condenses into water droplets."
+    },
+    {
+      "question": "Cup A is hot tea with droplets inside the lid. Cup B is room temperature water with no droplets. Cup C is an iced drink with droplets on the outside. Arrange the water temperatures from highest to lowest.",
+      "options": ["Cup C, Cup B, Cup A", "Cup B, Cup A, Cup C", "Cup A, Cup B, Cup C", "Cup A, Cup C, Cup B"],
+      "correctIndex": 2,
+      "explanation": "Cup A is hot (highest temp), Cup B is room temperature (medium temp), and Cup C is iced (lowest temp). Therefore, the order is A, B, C."
+    },
+    {
+      "question": "Why do water droplets form on the bathroom mirror after a hot shower?",
+      "options": ["Water from the shower splashed onto the mirror", "The mirror is leaking water", "The mirror produces water when heated", "Warm water vapour loses heat to the cooler mirror and condenses"],
+      "correctIndex": 3,
+      "explanation": "The hot shower produces warm water vapour. When this vapour touches the cooler surface of the mirror, it loses heat and condenses into liquid water droplets."
+    },
+    {
+      "question": "What is the main source of energy that drives the water cycle?",
+      "options": ["The Sun", "The Moon", "Wind", "Ocean currents"],
+      "correctIndex": 0,
+      "explanation": "The Sun provides the heat energy needed for evaporation, which is the first major step in the water cycle."
+    },
+    {
+      "question": "How are clouds formed in the water cycle?",
+      "options": ["Water boils and turns into steam in the sky", "Water vapour rises, loses heat to the cooler upper atmosphere, and condenses into tiny water droplets", "Ice in the sky melts directly into clouds", "Wind pushes ocean water up into the sky"],
+      "correctIndex": 1,
+      "explanation": "As warm water vapour rises higher into the atmosphere, it encounters cooler temperatures, loses heat, and condenses into tiny liquid water droplets that form clouds."
+    },
+    {
+      "question": "What process in the water cycle returns water from the atmosphere back to the Earth's surface?",
+      "options": ["Evaporation", "Condensation", "Precipitation", "Transpiration"],
+      "correctIndex": 2,
+      "explanation": "Precipitation (such as rain, snow, or hail) is the process where water falls from clouds back to the Earth's surface."
+    },
+    {
+      "question": "Why is the water cycle important for life on Earth?",
+      "options": ["It makes water taste better", "It cools down the Earth's core", "It creates wind patterns", "It ensures a continuous supply of fresh water on Earth"],
+      "correctIndex": 3,
+      "explanation": "The water cycle continuously recycles and redistributes water, ensuring that there is a constant supply of fresh water for plants, animals, and humans."
+    },
+    {
+      "question": "Which of the following is a good way to conserve water at home?",
+      "options": ["Using the washing machine only with full loads", "Leaving the tap running while washing dishes", "Watering the garden in the middle of a hot day", "Taking long, hot baths every day"],
+      "correctIndex": 0,
+      "explanation": "Using the washing machine only with full loads maximizes the efficiency of water usage, preventing unnecessary water waste."
+    },
+    {
+      "question": "Why is it important to conserve water even though the water cycle constantly recycles water?",
+      "options": ["The water cycle is slowing down", "Only a small percentage of Earth's water is fresh and accessible for human use", "Recycled water is always dirty", "The Sun is running out of energy"],
+      "correctIndex": 1,
+      "explanation": "Although the total amount of water on Earth is constant, only about 3% is fresh water, and an even smaller fraction is easily accessible for drinking and agriculture."
+    },
+    {
+      "question": "Which of the following daily actions wastes the most water?",
+      "options": ["Taking shorter showers", "Using a bucket to wash the car", "Leaving the tap running while brushing teeth", "Collecting rainwater for plants"],
+      "correctIndex": 2,
+      "explanation": "Leaving the tap running continuously wastes a significant amount of clean, treated water that could easily be saved by turning it off."
+    },
+    {
+      "question": "What is the main purpose of treating water at a waterworks before it reaches our homes?",
+      "options": ["To make the water taste sweet", "To change the water into a gas", "To add colour to the water", "To remove harmful microbes and make it safe for drinking"],
+      "correctIndex": 3,
+      "explanation": "Water treatment plants filter and chemically treat water to remove dirt, pollutants, and harmful microbes, ensuring it is safe for human consumption."
+    },
+    {
+      "question": "A student leaves an open bowl of water in the hot sun. After a day, the water level has dropped. What process occurred, and did the water need to reach 100°C?",
+      "options": ["Boiling, Yes", "Condensation, No", "Freezing, Yes", "Evaporation, No"],
+      "correctIndex": 3,
+      "explanation": "The water level dropped due to evaporation. Evaporation can occur at any temperature, so the water did not need to reach its boiling point of 100°C."
+    },
+    {
+      "question": "Two identical wet towels are hung to dry in the same room. One is spread out flat, and the other is bunched up. Which towel dries faster and why?",
+      "options": ["The bunched-up towel, because it holds more water", "The flat towel, because it has a larger exposed surface area for faster evaporation", "The bunched-up towel, because it traps heat better", "They will dry at the exact same rate"],
+      "correctIndex": 1,
+      "explanation": "The flat towel has a larger exposed surface area, allowing more water molecules to gain heat from the surroundings and evaporate at a faster rate."
+    },
+    {
+      "question": "When boiling water in a kettle, a 'white mist' is seen coming out of the spout. What is this 'white mist'?",
+      "options": ["Hot water vapour (gas)", "Smoke from the heating element", "Tiny liquid water droplets formed by condensation", "Steam that is a pure gas"],
+      "correctIndex": 2,
+      "explanation": "Water vapour is invisible. The 'white mist' is actually tiny liquid water droplets formed when the hot, invisible water vapour meets the cooler surrounding air and condenses."
+    }
+  ]
+}

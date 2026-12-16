@@ -1,0 +1,162 @@
+{
+  "topic": "Mathematics: Quadratic Equations (Formula, Identities & Factorisation)",
+  "level": "Secondary 3 E-Maths (G2)",
+  "questions": [
+    {
+      "question": "For the quadratic equation 2x² + 5x - 3 = 0, what are the values of a, b, and c to substitute into the quadratic formula?",
+      "options": ["a = 2, b = 5, c = -3", "a = 2, b = -5, c = 3", "a = 2, b = 5, c = 3", "a = -2, b = 5, c = -3"],
+      "correctIndex": 0,
+      "explanation": "In ax² + bx + c = 0, we compare: a = 2 (coefficient of x²), b = 5 (coefficient of x), c = -3 (constant term)."
+    },
+    {
+      "question": "For the equation x² - 4x + 1 = 0, which substitution into the quadratic formula x = (-b ± √(b² - 4ac)) / 2a is correct?",
+      "options": ["x = (-4 ± √(16 - 4)) / 2", "x = (4 ± √(16 - 4)) / 2", "x = (4 ± √(16 + 4)) / 2", "x = (-4 ± √(-16 - 4)) / 2"],
+      "correctIndex": 1,
+      "explanation": "a = 1, b = -4, c = 1. So -b = 4, b² = 16, 4ac = 4. Substituting: x = (4 ± √(16 - 4)) / 2."
+    },
+    {
+      "question": "For the equation 4x² - 3x - 2 = 0, what are the correct values of a, b, and c to substitute into the quadratic formula?",
+      "options": ["a = 4, b = 3, c = 2", "a = -4, b = -3, c = -2", "a = 4, b = -3, c = -2", "a = 4, b = -3, c = 2"],
+      "correctIndex": 2,
+      "explanation": "Comparing with ax² + bx + c = 0: a = 4 (coefficient of x²), b = -3 (coefficient of x), c = -2 (constant term)."
+    },
+    {
+      "question": "For the equation 2x² - 7x + 3 = 0, which is the correct substitution into the quadratic formula?",
+      "options": ["x = (-7 ± √(49 - 24)) / 4", "x = (7 ± √(49 + 24)) / 4", "x = (7 ± √(49 - 12)) / 2", "x = (7 ± √(49 - 24)) / 4"],
+      "correctIndex": 3,
+      "explanation": "a = 2, b = -7, c = 3. So -b = 7, b² = 49, 4ac = 24. x = (7 ± √(49 - 24)) / 4."
+    },
+    {
+      "question": "A student wants to solve x² + 6x + 2 = 0 using the quadratic formula. What is the value of b² - 4ac?",
+      "options": ["28", "44", "40", "32"],
+      "correctIndex": 0,
+      "explanation": "a = 1, b = 6, c = 2. b² - 4ac = 36 - 4(1)(2) = 36 - 8 = 28."
+    },
+    {
+      "question": "Using the quadratic formula, solve x² - 5x + 2 = 0.",
+      "options": ["x = (-5 ± √17) / 2", "x = (5 ± √17) / 2", "x = (5 ± √33) / 2", "x = (5 ± √21) / 2"],
+      "correctIndex": 1,
+      "explanation": "a = 1, b = -5, c = 2. x = (5 ± √(25 - 8)) / 2 = (5 ± √17) / 2."
+    },
+    {
+      "question": "For the equation -x² + 4x - 1 = 0, what are the correct values of a, b, and c?",
+      "options": ["a = 1, b = 4, c = 1", "a = 1, b = -4, c = 1", "a = -1, b = 4, c = -1", "a = -1, b = -4, c = -1"],
+      "correctIndex": 2,
+      "explanation": "Comparing with ax² + bx + c = 0: a = -1, b = 4, c = -1."
+    },
+    {
+      "question": "Using the quadratic formula, solve 2x² + 3x - 2 = 0.",
+      "options": ["x = -1/2 or x = 2", "x = 1/2 or x = -2", "x = -1/2 or x = -2", "x = 1/2 or x = 2"],
+      "correctIndex": 3,
+      "explanation": "a = 2, b = 3, c = -2. x = (-3 ± √(9 + 16)) / 4 = (-3 ± 5) / 4. So x = 2/4 = 1/2 or x = -8/4 = -2."
+    },
+    {
+      "question": "Using the quadratic formula, solve 3x² + 4x - 4 = 0.",
+      "options": ["x = 2/3 or x = -2", "x = -2/3 or x = 2", "x = 4/3 or x = -1", "x = -4/3 or x = 1"],
+      "correctIndex": 0,
+      "explanation": "a = 3, b = 4, c = -4. x = (-4 ± √(16 + 48)) / 6 = (-4 ± 8) / 6. So x = 4/6 = 2/3 or x = -12/6 = -2."
+    },
+    {
+      "question": "Expand (x + 3)² using the identity (a + b)² = a² + 2ab + b².",
+      "options": ["x² + 3x + 9", "x² + 6x + 9", "x² + 9x + 6", "x² + 6x + 6"],
+      "correctIndex": 1,
+      "explanation": "Here a = x, b = 3. (x + 3)² = x² + 2(x)(3) + 3² = x² + 6x + 9."
+    },
+    {
+      "question": "Expand (2x - 5)² using the identity (a - b)² = a² - 2ab + b².",
+      "options": ["4x² - 10x + 25", "4x² + 20x + 25", "2x² - 20x + 25", "4x² - 20x + 25"],
+      "correctIndex": 3,
+      "explanation": "Here a = 2x, b = 5. (2x - 5)² = (2x)² - 2(2x)(5) + 5² = 4x² - 20x + 25."
+    },
+    {
+      "question": "Expand (3x + 4)².",
+      "options": ["9x² + 24x + 16", "9x² + 12x + 16", "3x² + 24x + 16", "9x² + 24x + 8"],
+      "correctIndex": 0,
+      "explanation": "a = 3x, b = 4. (3x + 4)² = 9x² + 2(3x)(4) + 16 = 9x² + 24x + 16."
+    },
+    {
+      "question": "In the expansion of (x + 7)², what are the values of a and b that you substitute into the identity?",
+      "options": ["a = x², b = 7", "a = 7, b = x", "a = x, b = 7", "a = x, b = 49"],
+      "correctIndex": 2,
+      "explanation": "In (a + b)², a is the first term (x) and b is the second term (7). So a = x, b = 7."
+    },
+    {
+      "question": "Expand (4x - 1)².",
+      "options": ["16x² - 4x + 1", "16x² - 8x + 1", "4x² - 8x + 1", "16x² + 8x + 1"],
+      "correctIndex": 1,
+      "explanation": "a = 4x, b = 1. (4x - 1)² = 16x² - 2(4x)(1) + 1 = 16x² - 8x + 1."
+    },
+    {
+      "question": "Expand (x - 6)².",
+      "options": ["x² - 6x + 36", "x² + 12x + 36", "x² - 12x - 36", "x² - 12x + 36"],
+      "correctIndex": 3,
+      "explanation": "a = x, b = 6. (x - 6)² = x² - 2(x)(6) + 36 = x² - 12x + 36."
+    },
+    {
+      "question": "In the expansion of (5x + 2)², what is the middle term (2ab)?",
+      "options": ["10x", "14x", "7x", "20x"],
+      "correctIndex": 3,
+      "explanation": "a = 5x, b = 2. Middle term = 2ab = 2(5x)(2) = 20x."
+    },
+    {
+      "question": "Expand (2x + 3y)².",
+      "options": ["4x² + 6xy + 9y²", "4x² + 12xy + 9y²", "2x² + 12xy + 3y²", "4x² + 12xy + 6y²"],
+      "correctIndex": 1,
+      "explanation": "a = 2x, b = 3y. (2x + 3y)² = 4x² + 2(2x)(3y) + 9y² = 4x² + 12xy + 9y²."
+    },
+    {
+      "question": "Expand (3x - 2y)².",
+      "options": ["9x² - 6xy + 4y²", "9x² + 12xy + 4y²", "3x² - 12xy + 2y²", "9x² - 12xy + 4y²"],
+      "correctIndex": 3,
+      "explanation": "a = 3x, b = 2y. (3x - 2y)² = 9x² - 2(3x)(2y) + 4y² = 9x² - 12xy + 4y²."
+    },
+    {
+      "question": "Solve x² - 5x + 6 = 0 by factorisation.",
+      "options": ["x = 2 or x = 3", "x = -2 or x = -3", "x = 1 or x = 6", "x = -1 or x = -6"],
+      "correctIndex": 0,
+      "explanation": "Find two numbers that multiply to 6 and add to -5: -2 and -3. So (x - 2)(x - 3) = 0, giving x = 2 or x = 3."
+    },
+    {
+      "question": "Solve 2x² + 7x + 3 = 0 using the box method.",
+      "options": ["x = 1/2 or x = 3", "x = -1/2 or x = -3", "x = -1/2 or x = 3", "x = 1/2 or x = -3"],
+      "correctIndex": 1,
+      "explanation": "Using the box method: product = 2 × 3 = 6, sum = 7. Numbers are 1 and 6. Factor: (2x + 1)(x + 3) = 0. x = -1/2 or x = -3."
+    },
+    {
+      "question": "Solve x² - 9 = 0 by factorisation.",
+      "options": ["x = 9 or x = -9", "x = 3 only", "x = 3 or x = -3", "x = 81 or x = -81"],
+      "correctIndex": 2,
+      "explanation": "This is a difference of two squares: x² - 3² = (x - 3)(x + 3) = 0. So x = 3 or x = -3."
+    },
+    {
+      "question": "Solve 3x² - 12x = 0 by taking out a common factor.",
+      "options": ["x = 0 or x = 12", "x = 4 only", "x = 0 or x = 4", "x = 3 or x = 4"],
+      "correctIndex": 2,
+      "explanation": "Take out common factor 3x: 3x(x - 4) = 0. So 3x = 0 gives x = 0, or x - 4 = 0 gives x = 4."
+    },
+    {
+      "question": "Solve 2x² - 5x - 3 = 0 using the box method.",
+      "options": ["x = 3 or x = -1/2", "x = -3 or x = 1/2", "x = 3 or x = 1/2", "x = -3 or x = -1/2"],
+      "correctIndex": 0,
+      "explanation": "Product = 2 × (-3) = -6, sum = -5. Numbers are -6 and 1. Factor: (2x + 1)(x - 3) = 0. x = -1/2 or x = 3."
+    },
+    {
+      "question": "Solve x² + 4x - 21 = 0 by factorisation.",
+      "options": ["x = 7 or x = -3", "x = -7 or x = 3", "x = -7 or x = -3", "x = 7 or x = 3"],
+      "correctIndex": 1,
+      "explanation": "Find two numbers that multiply to -21 and add to 4: 7 and -3. So (x + 7)(x - 3) = 0, giving x = -7 or x = 3."
+    },
+    {
+      "question": "Solve 4x² - 25 = 0 by factorisation.",
+      "options": ["x = 5 or x = -5", "x = 25/4 or x = -25/4", "x = 5/2 or x = -5/2", "x = 5/4 or x = -5/4"],
+      "correctIndex": 2,
+      "explanation": "Difference of two squares: (2x)² - 5² = (2x - 5)(2x + 5) = 0. So x = 5/2 or x = -5/2."
+    },
+    {
+      "question": "Solve x² - 7x + 12 = 0 by factorisation.",
+      "options": ["x = 3 or x = 4", "x = -3 or x = -4", "x = 2 or x = 6", "x = 1 or x = 12"],
+      "correctIndex": 0,
+      "explanation": "Find two numbers that multiply to 12 and add to -7: -3 and -4. So (x - 3)(x - 4) = 0, giving x = 3 or x = 4."
+    }
+  ]
+}
