@@ -78,24 +78,24 @@
       "question": "What does the Group number (for main group elements) tell us about an atom?",
       "options": ["Number of electron shells", "Number of neutrons", "Number of empty shells", "Number of outer shell electrons"],
       "correctIndex": 3,
-      "explanation": "For main group elements, the Group number indicates the number of valence (outer shell) electrons."
+      "explanation": "For Groups 1, 2, and 13–18, the Group number indicates the number of valence (outer shell) electrons (e.g., Group 1 has 1, Group 17 has 7)."
     },
     {
       "question": "Which element is located in Period 3 and Group 2?",
-      "options": ["Beryllium", "Magnesium", "Calcium", "Sodium"],
-      "correctIndex": 1,
+      "options": ["Beryllium", "Calcium", "Sodium", "Magnesium"],
+      "correctIndex": 3,
       "explanation": "Period 3 means 3 electron shells. Group 2 means 2 valence electrons. The configuration is 2, 8, 2, which corresponds to Magnesium (proton number 12)."
     },
     {
-      "question": "Which element is located in Period 2 and Group 7?",
+      "question": "Which element is located in Period 2 and Group 17?",
       "options": ["Fluorine", "Chlorine", "Bromine", "Neon"],
       "correctIndex": 0,
-      "explanation": "Period 2 means 2 electron shells. Group 7 means 7 valence electrons. The configuration is 2, 7, which corresponds to Fluorine (proton number 9)."
+      "explanation": "Period 2 means 2 electron shells. Group 17 means 7 valence electrons. The configuration is 2, 7, which corresponds to Fluorine (proton number 9)."
     },
     {
       "question": "Which noble gas has the exact electronic configuration of 2, 8?",
-      "options": ["Helium", "Neon", "Argon", "Krypton"],
-      "correctIndex": 1,
+      "options": ["Helium", "Argon", "Krypton", "Neon"],
+      "correctIndex": 3,
       "explanation": "Neon has a proton number of 10, giving it an electronic configuration of 2, 8, which is a stable noble gas configuration."
     },
     {
@@ -117,10 +117,10 @@
       "explanation": "To form a +1 cation, a neutral sodium atom loses its single valence electron, resulting in a stable 2, 8 configuration."
     },
     {
-      "question": "What is the electronic configuration of a chloride ion (Cl⁻)? (Note: Neutral Chlorine is 2,8,7)",
+      "question": "What is the electronic configuration of a chloride ion (Cl⁻)? (Note: Neutral Chlorine is 2, 8, 7)",
       "options": ["2, 8, 7", "2, 8, 8, 1", "2, 8, 6", "2, 8, 8"],
       "correctIndex": 3,
-      "explanation": "A neutral chlorine atom (2, 8, 7) gains one electron to achieve a full outer shell, resulting in the chloride ion configuration of 2, 8, 8."
+      "explanation": "A neutral chlorine atom (Group 17, configuration 2, 8, 7) gains one electron to achieve a full outer shell, resulting in the chloride ion configuration of 2, 8, 8."
     },
     {
       "question": "Which statement correctly defines isotopes?",
