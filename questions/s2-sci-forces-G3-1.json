@@ -1,0 +1,162 @@
+{
+  "topic": "Science: Forces, Mass, Weight & Friction",
+  "level": "Secondary 2 Science",
+  "questions": [
+    {
+      "question": "Which of the following is an example of a non-contact force?",
+      "options": ["Frictional force", "Tension force", "Magnetic force", "Normal contact force"],
+      "correctIndex": 2,
+      "explanation": "Magnetic force can act over a distance without the objects physically touching, making it a non-contact force."
+    },
+    {
+      "question": "Which of the following pairs consists ONLY of contact forces?",
+      "options": ["Gravity and magnetic force", "Electrostatic force and tension", "Gravity and friction", "Friction and air resistance"],
+      "correctIndex": 3,
+      "explanation": "Friction and air resistance both require physical contact between surfaces or particles to act, making them contact forces."
+    },
+    {
+      "question": "What is the correct scientific definition of mass?",
+      "options": ["The amount of matter in an object", "The gravitational pull on an object", "The volume of an object", "The weight of an object divided by gravity"],
+      "correctIndex": 0,
+      "explanation": "Mass is defined as the amount of matter contained in an object. It is a scalar quantity measured in kilograms (kg)."
+    },
+    {
+      "question": "Which property of an object changes when it is moved from the Earth to the Moon?",
+      "options": ["Mass", "Weight", "Volume", "Density"],
+      "correctIndex": 1,
+      "explanation": "Weight depends on the gravitational field strength (g), which is weaker on the Moon. Mass, volume, and density remain unchanged."
+    },
+    {
+      "question": "What is the SI unit of weight?",
+      "options": ["Kilogram (kg)", "Gram (g)", "Joule (J)", "Newton (N)"],
+      "correctIndex": 3,
+      "explanation": "Weight is a force (the gravitational pull on an object), so its SI unit is the Newton (N)."
+    },
+    {
+      "question": "How does the gravitational field strength (g) change as an object moves further away from the Earth's surface?",
+      "options": ["It decreases", "It increases", "It remains constant", "It becomes zero immediately"],
+      "correctIndex": 0,
+      "explanation": "Gravitational field strength decreases as the distance from the centre of the Earth increases."
+    },
+    {
+      "question": "An astronaut travels to a planet with a weaker gravitational field strength than Earth. What happens to their mass and weight?",
+      "options": ["Both mass and weight decrease", "Mass decreases, weight stays the same", "Mass stays the same, weight decreases", "Both mass and weight stay the same"],
+      "correctIndex": 2,
+      "explanation": "Mass is the amount of matter and does not change with location. Weight (W = mg) decreases because g is weaker."
+    },
+    {
+      "question": "Calculate the weight of a 5 kg object on Earth. (Take g = 10 N/kg)",
+      "options": ["0.5 N", "50 N", "15 N", "500 N"],
+      "correctIndex": 1,
+      "explanation": "Using the formula W = mg, Weight = 5 kg × 10 N/kg = 50 N."
+    },
+    {
+      "question": "An object has a weight of 120 N on Earth. What is its mass? (Take g = 10 N/kg)",
+      "options": ["12 kg", "1200 kg", "10.8 kg", "130 kg"],
+      "correctIndex": 0,
+      "explanation": "Rearranging W = mg gives m = W / g. Mass = 120 N / 10 N/kg = 12 kg."
+    },
+    {
+      "question": "On the Moon, the gravitational field strength is about 1.6 N/kg. What is the weight of a 10 kg mass on the Moon?",
+      "options": ["6.25 N", "10 N", "11.6 N", "16 N"],
+      "correctIndex": 3,
+      "explanation": "Using W = mg, Weight = 10 kg × 1.6 N/kg = 16 N."
+    },
+    {
+      "question": "A rock has a mass of 2 kg. On a certain planet, its weight is 20 N. What is the gravitational field strength on that planet?",
+      "options": ["2.5 N/kg", "5 N/kg", "10 N/kg", "40 N/kg"],
+      "correctIndex": 2,
+      "explanation": "Rearranging W = mg gives g = W / m. Gravitational field strength = 20 N / 2 kg = 10 N/kg."
+    },
+    {
+      "question": "If an object's mass is doubled, what happens to its weight on the same planet?",
+      "options": ["It is halved", "It doubles", "It remains the same", "It becomes zero"],
+      "correctIndex": 1,
+      "explanation": "Weight is directly proportional to mass (W = mg). If mass doubles and g is constant, the weight also doubles."
+    },
+    {
+      "question": "In which direction does frictional force act relative to the motion of an object?",
+      "options": ["Opposite to the direction of motion", "In the same direction as motion", "Perpendicular to the direction of motion", "Downwards, towards the ground"],
+      "correctIndex": 0,
+      "explanation": "Friction always acts in the direction opposite to the relative motion (or intended motion) of the surfaces in contact."
+    },
+    {
+      "question": "Which of the following is a useful application of friction?",
+      "options": ["Overheating of car engines", "Wear and tear of shoe soles", "Slowing down of moving machinery", "Allowing car brakes to stop the vehicle"],
+      "correctIndex": 3,
+      "explanation": "Friction between the brake pads and the wheel is essential for slowing down and stopping a vehicle safely."
+    },
+    {
+      "question": "Which of the following is a harmful effect of friction?",
+      "options": ["Allowing us to walk without slipping", "Wear and tear of machine parts", "Holding nails in wood", "Lighting a matchstick"],
+      "correctIndex": 1,
+      "explanation": "Friction causes moving parts in machines to rub against each other, leading to wear and tear and a loss of efficiency."
+    },
+    {
+      "question": "How can friction between two moving metal surfaces be effectively reduced?",
+      "options": ["By making the surfaces rougher", "By increasing the weight of the objects", "By pressing the surfaces harder together", "By adding a lubricant like oil"],
+      "correctIndex": 3,
+      "explanation": "Lubricants like oil fill in the microscopic irregularities on surfaces, creating a smooth layer that reduces friction."
+    },
+    {
+      "question": "Why are ball bearings used in the wheels of a skateboard?",
+      "options": ["To increase the weight of the wheel", "To make the wheel look shiny", "To reduce friction by allowing the wheel to turn smoothly instead of dragging", "To increase the friction for better stopping"],
+      "correctIndex": 2,
+      "explanation": "Ball bearings allow the wheel to turn and rotate smoothly, which significantly reduces the friction compared to if the wheel were just dragging or scraping along the surface."
+    },
+    {
+      "question": "A student measures an object using a beam balance and gets a reading of 500 g. What quantity did the student measure?",
+      "options": ["Weight", "Volume", "Mass", "Density"],
+      "correctIndex": 2,
+      "explanation": "A beam balance compares masses, so the reading of 500 g represents the object's mass, not its weight."
+    },
+    {
+      "question": "Why does a satellite in high orbit experience less gravitational pull from Earth than an object on the surface?",
+      "options": ["Because it is moving very fast", "Because gravitational field strength decreases with distance", "Because it has less mass in space", "Because there is no air resistance in space"],
+      "correctIndex": 1,
+      "explanation": "Gravitational field strength (g) weakens as the distance from the centre of the Earth increases, resulting in a weaker gravitational pull."
+    },
+    {
+      "question": "An object weighs 80 N on a planet where g = 8 N/kg. What is its mass?",
+      "options": ["640 kg", "88 kg", "10 kg", "72 kg"],
+      "correctIndex": 2,
+      "explanation": "Using m = W / g, Mass = 80 N / 8 N/kg = 10 kg."
+    },
+    {
+      "question": "Why do car tyres have treads (grooves) on their surface?",
+      "options": ["To decrease friction and save fuel", "To increase friction and prevent skidding on wet roads", "To make the tyre lighter", "To reduce the weight of the car"],
+      "correctIndex": 1,
+      "explanation": "Treads channel water away, maintaining contact between the rubber and the road, which increases friction and prevents skidding."
+    },
+    {
+      "question": "How does friction affect the efficiency of a machine?",
+      "options": ["It increases efficiency by speeding up parts", "It converts useful kinetic energy into wasted heat energy, reducing efficiency", "It has no effect on efficiency", "It converts heat energy into useful kinetic energy"],
+      "correctIndex": 1,
+      "explanation": "Friction opposes motion and generates heat, which is wasted energy. This reduces the overall efficiency of the machine."
+    },
+    {
+      "question": "What is the weight of a 0.5 kg apple on Earth? (Take g = 10 N/kg)",
+      "options": ["5 N", "0.05 N", "20 N", "10.5 N"],
+      "correctIndex": 0,
+      "explanation": "Using W = mg, Weight = 0.5 kg × 10 N/kg = 5 N."
+    },
+    {
+      "question": "If a 10 kg object is taken to deep space where there is zero gravity, what are its mass and weight?",
+      "options": ["Mass = 0 kg, Weight = 0 N", "Mass = 10 kg, Weight = 100 N", "Mass = 0 kg, Weight = 10 N", "Mass = 10 kg, Weight = 0 N"],
+      "correctIndex": 3,
+      "explanation": "Mass is the amount of matter and remains 10 kg everywhere. Weight depends on gravity, so in zero gravity, weight is 0 N."
+    },
+    {
+      "question": "The force that keeps the Moon orbiting the Earth is an example of a...",
+      "options": ["Contact force", "Frictional force", "Tension force", "Non-contact force"],
+      "correctIndex": 3,
+      "explanation": "Gravity is a non-contact force because it acts over a distance without the Earth and Moon physically touching."
+    },
+    {
+      "question": "A box is pushed to the right across a rough floor at a constant speed. Which statement about the forces is true?",
+      "options": ["The pushing force is equal to the frictional force", "The pushing force is greater than friction", "The frictional force acts to the right", "There is no frictional force acting"],
+      "correctIndex": 0,
+      "explanation": "At a constant speed, the forces are balanced. The pushing force to the right must be exactly equal in magnitude to the frictional force acting to the left."
+    }
+  ]
+}

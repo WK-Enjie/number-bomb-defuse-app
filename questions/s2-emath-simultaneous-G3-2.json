@@ -1,0 +1,162 @@
+{
+  "topic": "Mathematics: Simultaneous Linear Equations",
+  "level": "Secondary 2 E-Maths",
+  "questions": [
+    {
+      "question": "Solve the simultaneous equations: y = 2x + 1 and 3x + y = 11.",
+      "options": ["x = 2, y = 5", "x = 3, y = 7", "x = 1, y = 3", "x = 4, y = 9"],
+      "correctIndex": 0,
+      "explanation": "Substitute y = 2x + 1 into the second equation: 3x + (2x + 1) = 11 → 5x + 1 = 11 → 5x = 10 → x = 2. Then y = 2(2) + 1 = 5."
+    },
+    {
+      "question": "Solve the simultaneous equations: y = 3x - 2 and 2x + y = 8.",
+      "options": ["x = 1, y = 1", "x = 2, y = 4", "x = 3, y = 7", "x = 4, y = 10"],
+      "correctIndex": 1,
+      "explanation": "Substitute y = 3x - 2 into the second equation: 2x + (3x - 2) = 8 → 5x - 2 = 8 → 5x = 10 → x = 2. Then y = 3(2) - 2 = 4."
+    },
+    {
+      "question": "Solve the simultaneous equations: x = 4y - 3 and 3x - 2y = 11.",
+      "options": ["x = 1, y = 1", "x = 9, y = 3", "x = 5, y = 2", "x = 3, y = 1"],
+      "correctIndex": 2,
+      "explanation": "Substitute x = 4y - 3 into the second equation: 3(4y - 3) - 2y = 11 → 12y - 9 - 2y = 11 → 10y = 20 → y = 2. Then x = 4(2) - 3 = 5."
+    },
+    {
+      "question": "Solve the simultaneous equations: y = 5 - x and 2x + 3y = 13.",
+      "options": ["x = 1, y = 4", "x = 3, y = 2", "x = 4, y = 1", "x = 2, y = 3"],
+      "correctIndex": 3,
+      "explanation": "Substitute y = 5 - x into the second equation: 2x + 3(5 - x) = 13 → 2x + 15 - 3x = 13 → -x = -2 → x = 2. Then y = 5 - 2 = 3."
+    },
+    {
+      "question": "Solve the simultaneous equations: x = 2y + 1 and 4x - 3y = 9.",
+      "options": ["x = 3, y = 1", "x = 5, y = 2", "x = 7, y = 3", "x = 1, y = 0"],
+      "correctIndex": 0,
+      "explanation": "Substitute x = 2y + 1 into the second equation: 4(2y + 1) - 3y = 9 → 8y + 4 - 3y = 9 → 5y = 5 → y = 1. Then x = 2(1) + 1 = 3."
+    },
+    {
+      "question": "Solve the simultaneous equations: 2x + 3y = 12 and 2x - y = 4.",
+      "options": ["x = 2, y = 3", "x = 3, y = 2", "x = 4, y = 1", "x = 1, y = 4"],
+      "correctIndex": 1,
+      "explanation": "Subtract the second equation from the first: (2x + 3y) - (2x - y) = 12 - 4 → 4y = 8 → y = 2. Substitute back: 2x - 2 = 4 → 2x = 6 → x = 3."
+    },
+    {
+      "question": "Solve the simultaneous equations: 3x + 2y = 16 and 3x - 2y = 8.",
+      "options": ["x = 2, y = 5", "x = 5, y = 0.5", "x = 4, y = 2", "x = 3, y = 3.5"],
+      "correctIndex": 2,
+      "explanation": "Add the two equations: 6x = 24 → x = 4. Substitute back: 3(4) + 2y = 16 → 12 + 2y = 16 → 2y = 4 → y = 2."
+    },
+    {
+      "question": "Solve the simultaneous equations: 5x + 2y = 19 and 3x + 2y = 13.",
+      "options": ["x = 1, y = 7", "x = 2, y = 4.5", "x = 4, y = -0.5", "x = 3, y = 2"],
+      "correctIndex": 3,
+      "explanation": "Subtract the second equation from the first: 2x = 6 → x = 3. Substitute back: 5(3) + 2y = 19 → 15 + 2y = 19 → 2y = 4 → y = 2."
+    },
+    {
+      "question": "Solve the simultaneous equations: 4x + 3y = 19 and 2x - 3y = 5.",
+      "options": ["x = 4, y = 1", "x = 2, y = 3", "x = 3, y = 2", "x = 5, y = 0"],
+      "correctIndex": 0,
+      "explanation": "Add the two equations: 6x = 24 → x = 4. Substitute back: 4(4) + 3y = 19 → 16 + 3y = 19 → 3y = 3 → y = 1."
+    },
+    {
+      "question": "Solve the simultaneous equations: 3x + 5y = 23 and 3x + 2y = 11.",
+      "options": ["x = 3, y = 2.8", "x = 1, y = 4", "x = 6, y = 1", "x = -1, y = 5.2"],
+      "correctIndex": 1,
+      "explanation": "Subtract the second equation from the first: 3y = 12 → y = 4. Substitute back: 3x + 5(4) = 23 → 3x + 20 = 23 → 3x = 3 → x = 1."
+    },
+    {
+      "question": "3 pens and 2 pencils cost $10. 1 pen and 4 pencils cost $8. If p represents the cost of one pen and q represents the cost of one pencil, which pair of equations correctly represents this situation?",
+      "options": ["3p + 2q = 10, p + 4q = 8", "2p + 3q = 10, 4p + q = 8", "3p + 2q = 8, p + 4q = 10", "p + q = 10, 3p + 4q = 8"],
+      "correctIndex": 0,
+      "explanation": "3 pens (3p) and 2 pencils (2q) cost $10 gives 3p + 2q = 10. 1 pen (p) and 4 pencils (4q) cost $8 gives p + 4q = 8."
+    },
+    {
+      "question": "The sum of two numbers is 25. One number is 3 more than the other. If x is the larger number and y is the smaller number, which pair of equations correctly represents this situation?",
+      "options": ["x + y = 25, x - y = 3", "x + y = 25, y - x = 3", "x - y = 25, x + y = 3", "xy = 25, x = y + 3"],
+      "correctIndex": 0,
+      "explanation": "The sum is 25 gives x + y = 25. One number (x) is 3 more than the other (y) gives x = y + 3, which rearranges to x - y = 3."
+    },
+    {
+      "question": "A rectangle has a perimeter of 30 cm. Its length is 3 cm more than twice its width. If L is the length and W is the width, which pair of equations correctly represents this situation?",
+      "options": ["L + W = 30, L = 2W + 3", "2L + 2W = 30, L = 2W + 3", "2L + 2W = 30, L = W + 3", "L + W = 15, W = 2L + 3"],
+      "correctIndex": 1,
+      "explanation": "Perimeter = 2L + 2W = 30. Length is 3 more than twice the width gives L = 2W + 3."
+    },
+    {
+      "question": "5 adult tickets and 2 child tickets cost $86. 3 adult tickets and 4 child tickets cost $84. If a is the price of an adult ticket and c is the price of a child ticket, which pair of equations is correct?",
+      "options": ["5a + 2c = 84, 3a + 4c = 86", "2a + 5c = 86, 4a + 3c = 84", "5a + 2c = 86, 3a + 4c = 84", "5a + 3c = 86, 2a + 4c = 84"],
+      "correctIndex": 2,
+      "explanation": "5 adults (5a) and 2 children (2c) cost $86 gives 5a + 2c = 86. 3 adults (3a) and 4 children (4c) cost $84 gives 3a + 4c = 84."
+    },
+    {
+      "question": "The sum of two numbers is 40. Three times the larger number minus the smaller number is 60. If x is the larger number and y is the smaller number, which pair of equations is correct?",
+      "options": ["x + y = 40, 3x + y = 60", "x + y = 40, 3x - y = 60", "x - y = 40, 3x - y = 60", "x + y = 60, 3x - y = 40"],
+      "correctIndex": 1,
+      "explanation": "Sum is 40 gives x + y = 40. Three times the larger (3x) minus the smaller (y) is 60 gives 3x - y = 60."
+    },
+    {
+      "question": "2 apples and 3 oranges cost $7. 4 apples and 1 orange cost $9. Find the cost of one apple.",
+      "options": ["$1.50", "$2", "$1", "$2.50"],
+      "correctIndex": 1,
+      "explanation": "Let a = apple cost, o = orange cost. 2a + 3o = 7 and 4a + o = 9. From the second: o = 9 - 4a. Substitute: 2a + 3(9 - 4a) = 7 → 2a + 27 - 12a = 7 → -10a = -20 → a = 2."
+    },
+    {
+      "question": "The sum of two numbers is 30. Twice the larger number minus the smaller number is 18. Find the larger number.",
+      "options": ["16", "12", "14", "10"],
+      "correctIndex": 0,
+      "explanation": "Let x be larger, y be smaller. x + y = 30 and 2x - y = 18. Adding: 3x = 48 → x = 16."
+    },
+    {
+      "question": "A rectangle has a perimeter of 44 cm. Its length is 6 cm more than its width. Find the length.",
+      "options": ["16 cm", "14 cm", "12 cm", "18 cm"],
+      "correctIndex": 1,
+      "explanation": "2L + 2W = 44 → L + W = 22. L = W + 6. Substituting: (W + 6) + W = 22 → 2W = 16 → W = 8. Then L = 8 + 6 = 14."
+    },
+    {
+      "question": "A father is currently 4 times as old as his son. In 20 years' time, the father will be twice as old as his son. Find the current age of the son.",
+      "options": ["9 years old", "12 years old", "10 years old", "11 years old"],
+      "correctIndex": 2,
+      "explanation": "Let F = father's age, S = son's age. F = 4S and F + 20 = 2(S + 20). Substituting: 4S + 20 = 2S + 40 → 2S = 20 → S = 10."
+    },
+    {
+      "question": "3 notebooks and 2 files cost $15. 2 notebooks and 3 files cost $12.50. Find the cost of one notebook.",
+      "options": ["$4", "$3", "$3.50", "$5"],
+      "correctIndex": 0,
+      "explanation": "Let n = notebook, f = file. 3n + 2f = 15 and 2n + 3f = 12.50. Multiply first by 3: 9n + 6f = 45. Multiply second by 2: 4n + 6f = 25. Subtract: 5n = 20 → n = 4."
+    },
+    {
+      "question": "The difference of two numbers is 8. Their sum is 24. Find the two numbers.",
+      "options": ["14 and 10", "18 and 6", "20 and 4", "16 and 8"],
+      "correctIndex": 3,
+      "explanation": "Let the numbers be x and y. x + y = 24 and x - y = 8. Adding: 2x = 32 → x = 16. Then y = 24 - 16 = 8."
+    },
+    {
+      "question": "5 times a number plus 3 times another number is 31. The sum of the two numbers is 7. Find the two numbers.",
+      "options": ["3 and 4", "6 and 1", "5 and 2", "4 and 3"],
+      "correctIndex": 2,
+      "explanation": "Let the numbers be x and y. 5x + 3y = 31 and x + y = 7. From the second: y = 7 - x. Substitute: 5x + 3(7 - x) = 31 → 5x + 21 - 3x = 31 → 2x = 10 → x = 5, y = 2."
+    },
+    {
+      "question": "A cinema charges $8 for adults and $5 for children. On a certain day, 150 tickets were sold and $960 was collected. How many adult tickets were sold?",
+      "options": ["60", "80", "90", "70"],
+      "correctIndex": 3,
+      "explanation": "Let a = adults, c = children. a + c = 150 and 8a + 5c = 960. From the first: c = 150 - a. Substitute: 8a + 5(150 - a) = 960 → 8a + 750 - 5a = 960 → 3a = 210 → a = 70."
+    },
+    {
+      "question": "The perimeter of a rectangle is 50 cm. The length is 7 cm more than the width. Find the area of the rectangle.",
+      "options": ["180 cm²", "150 cm²", "144 cm²", "120 cm²"],
+      "correctIndex": 2,
+      "explanation": "2L + 2W = 50 → L + W = 25. L = W + 7. So W + 7 + W = 25 → 2W = 18 → W = 9, L = 16. Area = 16 × 9 = 144 cm²."
+    },
+    {
+      "question": "2 burgers and 3 drinks cost $17. 4 burgers and 2 drinks cost $22. Find the cost of 1 burger.",
+      "options": ["$3", "$5", "$6", "$4"],
+      "correctIndex": 3,
+      "explanation": "Let b = burger, d = drink. 2b + 3d = 17 and 4b + 2d = 22. Multiply first by 2: 4b + 6d = 34. Subtract second: 4d = 12 → d = 3. Then 2b + 9 = 17 → 2b = 8 → b = 4."
+    },
+    {
+      "question": "In a class, there are 40 students. There are 8 more girls than boys. How many boys are there?",
+      "options": ["18", "20", "24", "16"],
+      "correctIndex": 3,
+      "explanation": "Let b = boys, g = girls. b + g = 40 and g = b + 8. Substituting: b + b + 8 = 40 → 2b = 32 → b = 16."
+    }
+  ]
+}
