@@ -147,7 +147,7 @@
       "explanation": "11 protons identifies it as sodium. Having 10 electrons (one fewer than protons) gives it a +1 charge, making it a sodium ion."
     },
     {
-      "question": "For main group elements, the group number indicates the number of...",
+      "question": "The group number indicates the number of...",
       "options": ["Valence electrons", "Electron shells", "Protons", "Neutrons"],
       "correctIndex": 0,
       "explanation": "The group number directly corresponds to the number of electrons in the outermost (valence) shell."
