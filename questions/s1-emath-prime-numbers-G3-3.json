@@ -1,0 +1,162 @@
+{
+  "topic": "Mathematics: LCM, HCF, Prime Factorisation & Cuboid Dimensions",
+  "level": "Secondary 1/2 E-Maths",
+  "questions": [
+    {
+      "question": "Given that N = 2^a × 3^2 × 5 = 180, find the value of a.",
+      "options": ["2", "1", "3", "4"],
+      "correctIndex": 0,
+      "explanation": "180 = 4 × 9 × 5 = 2^2 × 3^2 × 5. Comparing with 2^a × 3^2 × 5, we get a = 2."
+    },
+    {
+      "question": "Given that N = 2^3 × 3^b × 7 = 504, find the value of b.",
+      "options": ["1", "2", "3", "4"],
+      "correctIndex": 1,
+      "explanation": "504 = 8 × 63 = 8 × 9 × 7 = 2^3 × 3^2 × 7. Comparing, b = 2."
+    },
+    {
+      "question": "Given that N = 2^a × 5^b = 200, find the value of a + b.",
+      "options": ["4", "6", "5", "7"],
+      "correctIndex": 2,
+      "explanation": "200 = 8 × 25 = 2^3 × 5^2. So a = 3 and b = 2. Therefore a + b = 5."
+    },
+    {
+      "question": "Given that 1260 = 2^2 × 3^a × 5 × 7^b, find the value of a × b.",
+      "options": ["1", "3", "4", "2"],
+      "correctIndex": 3,
+      "explanation": "1260 = 4 × 315 = 4 × 9 × 35 = 2^2 × 3^2 × 5 × 7. So a = 2 and b = 1. Therefore a × b = 2."
+    },
+    {
+      "question": "Given that N = 2^4 × 3^a = 1296, find the value of a.",
+      "options": ["3", "5", "4", "2"],
+      "correctIndex": 2,
+      "explanation": "1296 = 16 × 81 = 2^4 × 3^4. Comparing, a = 4."
+    },
+    {
+      "question": "Given that 720 = 2^a × 3^b × 5^c, find the value of a + b + c.",
+      "options": ["5", "7", "6", "8"],
+      "correctIndex": 1,
+      "explanation": "720 = 16 × 45 = 16 × 9 × 5 = 2^4 × 3^2 × 5^1. So a = 4, b = 2, c = 1. Sum = 7."
+    },
+    {
+      "question": "Given that N = 3^a × 5^b = 675, find the value of a.",
+      "options": ["2", "4", "3", "1"],
+      "correctIndex": 2,
+      "explanation": "675 = 27 × 25 = 3^3 × 5^2. Comparing, a = 3."
+    },
+    {
+      "question": "Given that 1080 = 2^a × 3^b × 5^c, find the value of 2a + b - c.",
+      "options": ["6", "7", "9", "8"],
+      "correctIndex": 3,
+      "explanation": "1080 = 8 × 135 = 8 × 27 × 5 = 2^3 × 3^3 × 5^1. So a = 3, b = 3, c = 1. 2(3) + 3 - 1 = 8."
+    },
+    {
+      "question": "Given that N = 2^2 × 7^a × 11 = 2156, find the value of a.",
+      "options": ["2", "1", "3", "4"],
+      "correctIndex": 0,
+      "explanation": "2156 = 4 × 539 = 4 × 49 × 11 = 2^2 × 7^2 × 11. Comparing, a = 2."
+    },
+    {
+      "question": "Given that N = 2^a × 3^2 × 5^b = 900, find the value of a + b.",
+      "options": ["3", "4", "2", "5"],
+      "correctIndex": 1,
+      "explanation": "900 = 4 × 225 = 4 × 9 × 25 = 2^2 × 3^2 × 5^2. So a = 2 and b = 2. a + b = 4."
+    },
+    {
+      "question": "Find the Highest Common Factor (HCF) of 36 and 90.",
+      "options": ["6", "12", "18", "9"],
+      "correctIndex": 2,
+      "explanation": "36 = 2^2 × 3^2 and 90 = 2 × 3^2 × 5. HCF = 2 × 3^2 = 18."
+    },
+    {
+      "question": "Find the Lowest Common Multiple (LCM) of 12 and 18.",
+      "options": ["72", "36", "6", "108"],
+      "correctIndex": 1,
+      "explanation": "12 = 2^2 × 3 and 18 = 2 × 3^2. LCM = 2^2 × 3^2 = 36."
+    },
+    {
+      "question": "Find the HCF of 84 and 126.",
+      "options": ["42", "21", "63", "84"],
+      "correctIndex": 0,
+      "explanation": "84 = 2^2 × 3 × 7 and 126 = 2 × 3^2 × 7. HCF = 2 × 3 × 7 = 42."
+    },
+    {
+      "question": "Find the LCM of 15, 20 and 30.",
+      "options": ["30", "60", "120", "300"],
+      "correctIndex": 1,
+      "explanation": "15 = 3 × 5, 20 = 2^2 × 5, 30 = 2 × 3 × 5. LCM = 2^2 × 3 × 5 = 60."
+    },
+    {
+      "question": "The HCF of two numbers is 6 and their LCM is 180. If one number is 36, find the other number.",
+      "options": ["24", "45", "30", "60"],
+      "correctIndex": 2,
+      "explanation": "Product of two numbers = HCF × LCM. So 36 × other = 6 × 180 = 1080. Other = 1080 ÷ 36 = 30."
+    },
+    {
+      "question": "Find the LCM of 24, 36 and 48.",
+      "options": ["72", "96", "288", "144"],
+      "correctIndex": 3,
+      "explanation": "24 = 2^3 × 3, 36 = 2^2 × 3^2, 48 = 2^4 × 3. LCM = 2^4 × 3^2 = 144."
+    },
+    {
+      "question": "The LCM of two numbers is 60 and their HCF is 4. If one number is 12, find the other number.",
+      "options": ["20", "15", "24", "30"],
+      "correctIndex": 0,
+      "explanation": "Product of two numbers = HCF × LCM. So 12 × other = 4 × 60 = 240. Other = 240 ÷ 12 = 20."
+    },
+    {
+      "question": "Find the HCF of 48, 72 and 120.",
+      "options": ["12", "24", "36", "48"],
+      "correctIndex": 1,
+      "explanation": "48 = 2^4 × 3, 72 = 2^3 × 3^2, 120 = 2^3 × 3 × 5. HCF = 2^3 × 3 = 24."
+    },
+    {
+      "question": "A cuboid is formed using 24 identical cubes of edge 1 cm. If the base of the cuboid is 4 cm by 3 cm, find the height of the cuboid.",
+      "options": ["1 cm", "3 cm", "2 cm", "4 cm"],
+      "correctIndex": 2,
+      "explanation": "Volume of cuboid = 24 cm³. Base area = 4 × 3 = 12 cm². Height = 24 ÷ 12 = 2 cm."
+    },
+    {
+      "question": "60 identical cubes of edge 1 cm are packed into a cuboid of dimensions 5 cm by 4 cm by h cm. Find the value of h.",
+      "options": ["2 cm", "4 cm", "5 cm", "3 cm"],
+      "correctIndex": 3,
+      "explanation": "Volume of cuboid = 60 cm³. So 5 × 4 × h = 60. 20h = 60. h = 3 cm."
+    },
+    {
+      "question": "108 identical cubes of edge 1 cm are arranged to form a cuboid. The length is 3 times the width and the height is 4 cm. Find the length of the cuboid.",
+      "options": ["9 cm", "3 cm", "6 cm", "12 cm"],
+      "correctIndex": 0,
+      "explanation": "Let width = W. Length = 3W. Volume = 3W × W × 4 = 108. 12W² = 108. W² = 9. W = 3. Length = 3 × 3 = 9 cm."
+    },
+    {
+      "question": "A cuboid of dimensions 10 cm by 8 cm by 6 cm is completely filled with 1 cm cubes. How many cubes are needed?",
+      "options": ["240", "480", "720", "960"],
+      "correctIndex": 1,
+      "explanation": "Number of cubes = Volume of cuboid ÷ Volume of one cube = 10 × 8 × 6 = 480."
+    },
+    {
+      "question": "120 identical cubes of edge 2 cm are packed tightly to form a cuboid. What is the total volume of the cuboid?",
+      "options": ["240 cm³", "480 cm³", "960 cm³", "1920 cm³"],
+      "correctIndex": 2,
+      "explanation": "Volume of one cube = 2 × 2 × 2 = 8 cm³. Total volume = 120 × 8 = 960 cm³."
+    },
+    {
+      "question": "A box of dimensions 12 cm by 10 cm by 8 cm is to be filled with identical cubes of edge 2 cm. How many cubes can fit perfectly inside?",
+      "options": ["60", "240", "480", "120"],
+      "correctIndex": 3,
+      "explanation": "Along length: 12 ÷ 2 = 6. Along width: 10 ÷ 2 = 5. Along height: 8 ÷ 2 = 4. Total = 6 × 5 × 4 = 120."
+    },
+    {
+      "question": "36 identical unit cubes are used to form a cuboid. The length, width and height must all be different whole numbers. Which of the following CANNOT be the dimensions of such a cuboid?",
+      "options": ["2 cm by 2 cm by 9 cm", "1 cm by 2 cm by 18 cm", "1 cm by 4 cm by 9 cm", "2 cm by 3 cm by 6 cm"],
+      "correctIndex": 0,
+      "explanation": "2 × 2 × 9 = 36 but two dimensions are the same (2 and 2), violating the condition that all dimensions must be different."
+    },
+    {
+      "question": "A large cube of edge 6 cm is cut into smaller identical cubes of edge 2 cm. How many small cubes are obtained?",
+      "options": ["9", "27", "18", "36"],
+      "correctIndex": 1,
+      "explanation": "Along each edge: 6 ÷ 2 = 3 small cubes. Total = 3 × 3 × 3 = 27 small cubes."
+    }
+  ]
+}
