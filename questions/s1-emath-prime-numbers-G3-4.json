@@ -1,0 +1,162 @@
+{
+  "topic": "Mathematics: Perfect Squares, Perfect Cubes & LCM",
+  "level": "Secondary 1 E-Maths",
+  "questions": [
+    {
+      "question": "What is the least number that must be multiplied to 18 to make it a perfect square?",
+      "options": ["2", "3", "6", "9"],
+      "correctIndex": 0,
+      "explanation": "18 = 2 × 3². The prime factor 2 is not paired. Multiply by 2 to get 36 = 6²."
+    },
+    {
+      "question": "What is the least number that must be multiplied to 50 to make it a perfect square?",
+      "options": ["4", "2", "5", "10"],
+      "correctIndex": 1,
+      "explanation": "50 = 2 × 5². The prime factor 2 is not paired. Multiply by 2 to get 100 = 10²."
+    },
+    {
+      "question": "What is the least number that must be multiplied to 72 to make it a perfect square?",
+      "options": ["3", "4", "2", "6"],
+      "correctIndex": 2,
+      "explanation": "72 = 2³ × 3² = 2² × 3² × 2. The prime factor 2 is not paired. Multiply by 2 to get 144 = 12²."
+    },
+    {
+      "question": "What is the least number that must be multiplied to 45 to make it a perfect square?",
+      "options": ["3", "9", "15", "5"],
+      "correctIndex": 3,
+      "explanation": "45 = 3² × 5. The prime factor 5 is not paired. Multiply by 5 to get 225 = 15²."
+    },
+    {
+      "question": "What is the least number that must be multiplied to 108 to make it a perfect square?",
+      "options": ["3", "2", "6", "9"],
+      "correctIndex": 0,
+      "explanation": "108 = 2² × 3³ = 2² × 3² × 3. The prime factor 3 is not paired. Multiply by 3 to get 324 = 18²."
+    },
+    {
+      "question": "What is the least number that must be multiplied to 200 to make it a perfect square?",
+      "options": ["4", "2", "5", "8"],
+      "correctIndex": 1,
+      "explanation": "200 = 2³ × 5² = 2² × 5² × 2. The prime factor 2 is not paired. Multiply by 2 to get 400 = 20²."
+    },
+    {
+      "question": "What is the least number that must be multiplied to 288 to make it a perfect square?",
+      "options": ["3", "4", "2", "6"],
+      "correctIndex": 2,
+      "explanation": "288 = 2⁵ × 3² = 2⁴ × 3² × 2. The prime factor 2 is not paired. Multiply by 2 to get 576 = 24²."
+    },
+    {
+      "question": "By what fraction must 12 be multiplied to obtain the largest perfect square factor of 12?",
+      "options": ["1/2", "1/4", "1/6", "1/3"],
+      "correctIndex": 3,
+      "explanation": "12 = 2² × 3. The largest perfect square factor is 4 = 2². 12 × (1/3) = 4 = 2²."
+    },
+    {
+      "question": "By what fraction must 20 be multiplied to obtain the largest perfect square factor of 20?",
+      "options": ["1/5", "1/4", "1/2", "1/10"],
+      "correctIndex": 0,
+      "explanation": "20 = 2² × 5. The largest perfect square factor is 4 = 2². 20 × (1/5) = 4 = 2²."
+    },
+    {
+      "question": "By what fraction must 48 be multiplied to obtain the largest perfect square factor of 48?",
+      "options": ["1/4", "1/3", "1/2", "1/6"],
+      "correctIndex": 1,
+      "explanation": "48 = 2⁴ × 3. The largest perfect square factor is 16 = 2⁴. 48 × (1/3) = 16 = 4²."
+    },
+    {
+      "question": "By what fraction must 75 be multiplied to obtain the largest perfect square factor of 75?",
+      "options": ["1/5", "1/15", "1/3", "1/25"],
+      "correctIndex": 2,
+      "explanation": "75 = 3 × 5². The largest perfect square factor is 25 = 5². 75 × (1/3) = 25 = 5²."
+    },
+    {
+      "question": "By what fraction must 147 be multiplied to obtain the largest perfect square factor of 147?",
+      "options": ["1/7", "1/21", "1/49", "1/3"],
+      "correctIndex": 3,
+      "explanation": "147 = 3 × 7². The largest perfect square factor is 49 = 7². 147 × (1/3) = 49 = 7²."
+    },
+    {
+      "question": "What is the least number that must be multiplied to 12 to make it a perfect cube?",
+      "options": ["18", "6", "12", "36"],
+      "correctIndex": 0,
+      "explanation": "12 = 2² × 3. To make a perfect cube, each prime must appear in multiples of 3. Multiply by 2 × 3² = 18 to get 216 = 6³."
+    },
+    {
+      "question": "What is the least number that must be multiplied to 24 to make it a perfect cube?",
+      "options": ["3", "9", "12", "27"],
+      "correctIndex": 1,
+      "explanation": "24 = 2³ × 3. The prime factor 3 needs two more to form 3³. Multiply by 3² = 9 to get 216 = 6³."
+    },
+    {
+      "question": "What is the least number that must be multiplied to 54 to make it a perfect cube?",
+      "options": ["2", "3", "6", "4"],
+      "correctIndex": 3,
+      "explanation": "54 = 2 × 3³. The prime factor 2 needs two more to form 2³. Multiply by 2² = 4 to get 216 = 6³."
+    },
+    {
+      "question": "What is the least number that must be multiplied to 16 to make it a perfect cube?",
+      "options": ["8", "2", "16", "4"],
+      "correctIndex": 3,
+      "explanation": "16 = 2⁴. To make a perfect cube, we need 2⁶. Multiply by 2² = 4 to get 64 = 4³."
+    },
+    {
+      "question": "What is the least number that must be multiplied to 81 to make it a perfect cube?",
+      "options": ["3", "27", "9", "81"],
+      "correctIndex": 2,
+      "explanation": "81 = 3⁴. To make a perfect cube, we need 3⁶. Multiply by 3² = 9 to get 729 = 9³."
+    },
+    {
+      "question": "What is the least number that must be multiplied to 128 to make it a perfect cube?",
+      "options": ["2", "4", "8", "16"],
+      "correctIndex": 1,
+      "explanation": "128 = 2⁷. To make a perfect cube, we need 2⁹. Multiply by 2² = 4 to get 512 = 8³."
+    },
+    {
+      "question": "By what fraction must 16 be multiplied to obtain the largest perfect cube factor of 16?",
+      "options": ["1/4", "1/2", "1/8", "1/16"],
+      "correctIndex": 1,
+      "explanation": "16 = 2⁴. The largest perfect cube factor is 8 = 2³. 16 × (1/2) = 8 = 2³."
+    },
+    {
+      "question": "By what fraction must 54 be multiplied to obtain the largest perfect cube factor of 54?",
+      "options": ["1/3", "1/6", "1/2", "1/9"],
+      "correctIndex": 2,
+      "explanation": "54 = 2 × 3³. The largest perfect cube factor is 27 = 3³. 54 × (1/2) = 27 = 3³."
+    },
+    {
+      "question": "By what fraction must 108 be multiplied to obtain the largest perfect cube factor of 108?",
+      "options": ["1/2", "1/4", "1/6", "1/8"],
+      "correctIndex": 1,
+      "explanation": "108 = 2² × 3³. The largest perfect cube factor is 27 = 3³. 108 × (1/4) = 27 = 3³."
+    },
+    {
+      "question": "By what fraction must 250 be multiplied to obtain the largest perfect cube factor of 250?",
+      "options": ["1/5", "1/10", "1/25", "1/2"],
+      "correctIndex": 3,
+      "explanation": "250 = 2 × 5³. The largest perfect cube factor is 125 = 5³. 250 × (1/2) = 125 = 5³."
+    },
+    {
+      "question": "What is the least positive whole number that is a multiple of both 6 and 8?",
+      "options": ["24", "48", "12", "16"],
+      "correctIndex": 0,
+      "explanation": "6 = 2 × 3 and 8 = 2³. LCM = 2³ × 3 = 24."
+    },
+    {
+      "question": "What is the least positive whole number that is a multiple of 4, 6 and 9?",
+      "options": ["18", "72", "108", "36"],
+      "correctIndex": 3,
+      "explanation": "4 = 2², 6 = 2 × 3, 9 = 3². LCM = 2² × 3² = 36."
+    },
+    {
+      "question": "What is the least positive whole number that is a multiple of both 12 and 18?",
+      "options": ["36", "72", "24", "144"],
+      "correctIndex": 0,
+      "explanation": "12 = 2² × 3 and 18 = 2 × 3². LCM = 2² × 3² = 36."
+    },
+    {
+      "question": "What is the least positive whole number that is a multiple of 5, 10 and 15?",
+      "options": ["15", "60", "150", "30"],
+      "correctIndex": 3,
+      "explanation": "5 = 5, 10 = 2 × 5, 15 = 3 × 5. LCM = 2 × 3 × 5 = 30."
+    }
+  ]
+}

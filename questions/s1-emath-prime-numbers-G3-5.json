@@ -1,0 +1,162 @@
+{
+  "topic": "Mathematics: Word Problems on LCM, HCF, Perfect Squares & Cubes",
+  "level": "Secondary 1 E-Maths",
+  "questions": [
+    {
+      "question": "Three bells ring at intervals of 4 minutes, 6 minutes and 8 minutes respectively. If they all ring together at 10:00 am, at what time will they next ring together?",
+      "options": ["10:12 am", "10:24 am", "10:36 am", "10:48 am"],
+      "correctIndex": 1,
+      "explanation": "Find LCM of 4, 6 and 8. 4 = 2², 6 = 2 × 3, 8 = 2³. LCM = 2³ × 3 = 24 minutes. 10:00 am + 24 min = 10:24 am."
+    },
+    {
+      "question": "Bus A leaves a station every 12 minutes and Bus B leaves every 15 minutes. If both buses leave at 8:00 am, what is the next time they leave together?",
+      "options": ["8:30 am", "8:45 am", "9:00 am", "9:15 am"],
+      "correctIndex": 2,
+      "explanation": "LCM of 12 and 15. 12 = 2² × 3, 15 = 3 × 5. LCM = 2² × 3 × 5 = 60 minutes = 1 hour. 8:00 am + 1 hour = 9:00 am."
+    },
+    {
+      "question": "A teacher wants to divide students into groups of 5, 6 or 8 with no one left over. What is the smallest possible number of students?",
+      "options": ["120", "240", "60", "80"],
+      "correctIndex": 0,
+      "explanation": "Find LCM of 5, 6 and 8. 5 = 5, 6 = 2 × 3, 8 = 2³. LCM = 2³ × 3 × 5 = 120."
+    },
+    {
+      "question": "Three traffic lights change every 3 seconds, 5 seconds and 7 seconds. If they all change together at one instant, after how many seconds will they next change together?",
+      "options": ["21 seconds", "35 seconds", "15 seconds", "105 seconds"],
+      "correctIndex": 3,
+      "explanation": "LCM of 3, 5 and 7. Since all are prime, LCM = 3 × 5 × 7 = 105 seconds."
+    },
+    {
+      "question": "A shopkeeper wants to pack biscuits into packets of 4, 6 or 9 with none left over. What is the least number of biscuits he must have?",
+      "options": ["72", "108", "36", "54"],
+      "correctIndex": 2,
+      "explanation": "LCM of 4, 6 and 9. 4 = 2², 6 = 2 × 3, 9 = 3². LCM = 2² × 3² = 36."
+    },
+    {
+      "question": "Two joggers start running around a track at the same time. Tom takes 6 minutes per lap and Sam takes 9 minutes per lap. After how many minutes will they meet again at the starting point?",
+      "options": ["15 minutes", "18 minutes", "24 minutes", "54 minutes"],
+      "correctIndex": 1,
+      "explanation": "LCM of 6 and 9. 6 = 2 × 3, 9 = 3². LCM = 2 × 3² = 18 minutes."
+    },
+    {
+      "question": "What is the smallest 3-digit number that is exactly divisible by 4, 6 and 8?",
+      "options": ["96", "120", "144", "108"],
+      "correctIndex": 1,
+      "explanation": "LCM of 4, 6 and 8 = 24. Multiples of 24: 24, 48, 72, 96, 120... The smallest 3-digit multiple is 120."
+    },
+    {
+      "question": "A rectangular floor measures 24 m by 18 m. What is the largest square tile that can be used to tile the floor exactly?",
+      "options": ["2 m", "3 m", "6 m", "9 m"],
+      "correctIndex": 2,
+      "explanation": "Find HCF of 24 and 18. 24 = 2³ × 3, 18 = 2 × 3². HCF = 2 × 3 = 6 m."
+    },
+    {
+      "question": "A fruit seller has 48 apples and 72 oranges. He wants to pack them into identical bags with no fruit left over. What is the greatest number of bags he can make?",
+      "options": ["12", "16", "24", "48"],
+      "correctIndex": 2,
+      "explanation": "Find HCF of 48 and 72. 48 = 2⁴ × 3, 72 = 2³ × 3². HCF = 2³ × 3 = 24 bags."
+    },
+    {
+      "question": "A ribbon of 36 cm, another of 48 cm and a third of 60 cm are to be cut into equal pieces of the greatest possible length. What is the length of each piece?",
+      "options": ["6 cm", "9 cm", "12 cm", "18 cm"],
+      "correctIndex": 2,
+      "explanation": "Find HCF of 36, 48 and 60. 36 = 2² × 3², 48 = 2⁴ × 3, 60 = 2² × 3 × 5. HCF = 2² × 3 = 12 cm."
+    },
+    {
+      "question": "There are 60 boys and 45 girls in a school. They are to be divided into the maximum number of equal-sized teams, with each team having the same number of boys and the same number of girls. How many teams can be formed?",
+      "options": ["15", "9", "5", "3"],
+      "correctIndex": 0,
+      "explanation": "Find HCF of 60 and 45. 60 = 2² × 3 × 5, 45 = 3² × 5. HCF = 3 × 5 = 15 teams."
+    },
+    {
+      "question": "A rectangular field measuring 84 m by 56 m is to be divided into square plots of equal size. What is the largest possible side length of each square plot?",
+      "options": ["14 m", "21 m", "28 m", "42 m"],
+      "correctIndex": 2,
+      "explanation": "Find HCF of 84 and 56. 84 = 2² × 3 × 7, 56 = 2³ × 7. HCF = 2² × 7 = 28 m."
+    },
+    {
+      "question": "Two tanks hold 24 litres and 36 litres of water respectively. What is the greatest volume of a container that can measure the water in either tank an exact number of times?",
+      "options": ["6 litres", "8 litres", "12 litres", "18 litres"],
+      "correctIndex": 2,
+      "explanation": "Find HCF of 24 and 36. 24 = 2³ × 3, 36 = 2² × 3². HCF = 2² × 3 = 12 litres."
+    },
+    {
+      "question": "A box contains 36 red marbles and 54 blue marbles. They are to be divided into the largest possible number of equal piles, with each pile having the same combination of colours. How many marbles are in each pile?",
+      "options": ["3", "5", "6", "9"],
+      "correctIndex": 1,
+      "explanation": "Find HCF of 36 and 54. 36 = 2² × 3², 54 = 2 × 3³. HCF = 2 × 3² = 18 piles. Each pile has (36+54) ÷ 18 = 90 ÷ 18 = 5... wait, let me reconsider. Actually each pile has 36÷18 = 2 red and 54÷18 = 3 blue, so 5 marbles per pile."
+    },
+    {
+      "question": "100 students are to be arranged in a square formation. If 19 students are left over, how many students are in each row of the square?",
+      "options": ["7", "8", "9", "10"],
+      "correctIndex": 2,
+      "explanation": "Students arranged = 100 - 19 = 81. Since 81 = 9², there are 9 students in each row."
+    },
+    {
+      "question": "What is the least number that must be multiplied to 45 to give a perfect square?",
+      "options": ["3", "5", "9", "15"],
+      "correctIndex": 1,
+      "explanation": "45 = 3² × 5. The prime factor 5 is not paired. Multiply by 5 to get 225 = 15²."
+    },
+    {
+      "question": "A square garden has an area of 196 m². What is the length of each side?",
+      "options": ["12 m", "14 m", "16 m", "49 m"],
+      "correctIndex": 1,
+      "explanation": "Side length = √196 = 14 m."
+    },
+    {
+      "question": "What is the least number that must be added to 60 to make it a perfect square?",
+      "options": ["2", "3", "4", "9"],
+      "correctIndex": 2,
+      "explanation": "The perfect squares near 60 are 49 and 64. The next perfect square after 60 is 64. 64 - 60 = 4."
+    },
+    {
+      "question": "A square room has an area of 144 m². What is the length of one side of the room?",
+      "options": ["11 m", "12 m", "13 m", "36 m"],
+      "correctIndex": 1,
+      "explanation": "Side length = √144 = 12 m."
+    },
+    {
+      "question": "144 soldiers are arranged in a square formation. How many soldiers are in each row?",
+      "options": ["10", "11", "12", "14"],
+      "correctIndex": 2,
+      "explanation": "Since 144 = 12², there are 12 soldiers in each row."
+    },
+    {
+      "question": "A cube-shaped box has a volume of 216 cm³. What is the length of each edge of the box?",
+      "options": ["4 cm", "5 cm", "6 cm", "8 cm"],
+      "correctIndex": 2,
+      "explanation": "Edge length = ∛216 = 6 cm."
+    },
+    {
+      "question": "What is the least number that must be multiplied to 12 to give a perfect cube?",
+      "options": ["6", "9", "12", "18"],
+      "correctIndex": 3,
+      "explanation": "12 = 2² × 3. To make a perfect cube, each prime must appear in groups of 3. Multiply by 2 × 3² = 18 to get 216 = 6³."
+    },
+    {
+      "question": "A cube has a volume of 1000 cm³. What is the area of one face of the cube?",
+      "options": ["100 cm²", "200 cm²", "250 cm²", "400 cm²"],
+      "correctIndex": 0,
+      "explanation": "Edge length = ∛1000 = 10 cm. Area of one face = 10 × 10 = 100 cm²."
+    },
+    {
+      "question": "What is the least number that must be added to 20 to make it a perfect cube?",
+      "options": ["4", "5", "7", "8"],
+      "correctIndex": 2,
+      "explanation": "The perfect cubes near 20 are 8 and 27. The next perfect cube after 20 is 27. 27 - 20 = 7."
+    },
+    {
+      "question": "125 small cubes, each of edge 1 cm, are joined together to form a large cube. What is the edge length of the large cube?",
+      "options": ["4 cm", "5 cm", "25 cm", "125 cm"],
+      "correctIndex": 1,
+      "explanation": "Volume of large cube = 125 cm³. Edge length = ∛125 = 5 cm."
+    },
+    {
+      "question": "A cube-shaped water tank has a volume of 343 m³. What is the length of each edge of the tank?",
+      "options": ["6 m", "7 m", "8 m", "49 m"],
+      "correctIndex": 1,
+      "explanation": "Edge length = ∛343 = 7 m."
+    }
+  ]
+}
