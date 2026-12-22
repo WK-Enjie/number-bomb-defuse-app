@@ -1,0 +1,162 @@
+{
+  "topic": "Mathematics: Logical Thinking on Money",
+  "level": "Primary 2 Mathematics",
+  "questions": [
+    {
+      "question": "Tom has two 50-cent coins. How much money does he have in total?",
+      "options": ["$1", "50 cents", "$1.50", "$2"],
+      "correctIndex": 0,
+      "explanation": "Two 50-cent coins: 50 cents + 50 cents = 100 cents = $1."
+    },
+    {
+      "question": "Mary has three 20-cent coins. How much money does she have?",
+      "options": ["40 cents", "60 cents", "50 cents", "80 cents"],
+      "correctIndex": 1,
+      "explanation": "Three 20-cent coins: 20 + 20 + 20 = 60 cents."
+    },
+    {
+      "question": "John has one $2 note and two 50-cent coins. How much money does he have?",
+      "options": ["$2.50", "$3.50", "$3", "$4"],
+      "correctIndex": 2,
+      "explanation": "$2 + 50 cents + 50 cents = $2 + $1 = $3."
+    },
+    {
+      "question": "Ali has four 10-cent coins. How much money does he have?",
+      "options": ["20 cents", "30 cents", "50 cents", "40 cents"],
+      "correctIndex": 3,
+      "explanation": "Four 10-cent coins: 10 + 10 + 10 + 10 = 40 cents."
+    },
+    {
+      "question": "Sara has one $5 note, one $2 note and one 50-cent coin. How much money does she have?",
+      "options": ["$7.50", "$7", "$8", "$8.50"],
+      "correctIndex": 0,
+      "explanation": "$5 + $2 + 50 cents = $7 + 50 cents = $7.50."
+    },
+    {
+      "question": "Ben has five 20-cent coins. How much money does he have?",
+      "options": ["80 cents", "$1", "$1.20", "$1.50"],
+      "correctIndex": 1,
+      "explanation": "Five 20-cent coins: 20 + 20 + 20 + 20 + 20 = 100 cents = $1."
+    },
+    {
+      "question": "A pencil costs 80 cents. Tom pays with a $1 coin. How much change does he get?",
+      "options": ["10 cents", "30 cents", "20 cents", "50 cents"],
+      "correctIndex": 2,
+      "explanation": "$1 = 100 cents. Change = 100 cents - 80 cents = 20 cents."
+    },
+    {
+      "question": "A book costs $3.50. Mary pays with a $5 note. How much change does she get?",
+      "options": ["50 cents", "$1", "$2", "$1.50"],
+      "correctIndex": 3,
+      "explanation": "Change = $5 - $3.50 = $1.50."
+    },
+    {
+      "question": "An apple costs 60 cents. John buys 2 apples. How much does he pay in total?",
+      "options": ["$1.20", "60 cents", "$1", "$1.50"],
+      "correctIndex": 0,
+      "explanation": "2 apples at 60 cents each: 60 + 60 = 120 cents = $1.20."
+    },
+    {
+      "question": "A toy costs $4. Sara pays with two $2 notes. How much change does she get?",
+      "options": ["50 cents", "$0", "$1", "$2"],
+      "correctIndex": 1,
+      "explanation": "Two $2 notes = $4. The toy costs $4. Change = $4 - $4 = $0."
+    },
+    {
+      "question": "A pen costs $1.20. Ali pays with a $2 note. How much change does he get?",
+      "options": ["50 cents", "60 cents", "80 cents", "$1"],
+      "correctIndex": 2,
+      "explanation": "Change = $2 - $1.20 = 80 cents."
+    },
+    {
+      "question": "A sticker costs 30 cents. Ben buys 3 stickers. How much does he pay in total?",
+      "options": ["60 cents", "70 cents", "80 cents", "90 cents"],
+      "correctIndex": 3,
+      "explanation": "3 stickers at 30 cents each: 30 + 30 + 30 = 90 cents."
+    },
+    {
+      "question": "Tom buys a bag for $7. He pays with a $10 note. How much change does he get?",
+      "options": ["$3", "$2", "$5", "$7"],
+      "correctIndex": 0,
+      "explanation": "Change = $10 - $7 = $3."
+    },
+    {
+      "question": "Mary buys a drink for $1.50. She pays with a $2 note. How much change does she get?",
+      "options": ["20 cents", "50 cents", "$1", "$1.50"],
+      "correctIndex": 1,
+      "explanation": "Change = $2 - $1.50 = 50 cents."
+    },
+    {
+      "question": "John buys sweets for 45 cents. He pays with a 50-cent coin. How much change does he get?",
+      "options": ["10 cents", "15 cents", "5 cents", "25 cents"],
+      "correctIndex": 2,
+      "explanation": "Change = 50 cents - 45 cents = 5 cents."
+    },
+    {
+      "question": "Sara buys a toy for $8.50. She pays with a $10 note. How much change does she get?",
+      "options": ["50 cents", "$1", "$2.50", "$1.50"],
+      "correctIndex": 3,
+      "explanation": "Change = $10 - $8.50 = $1.50."
+    },
+    {
+      "question": "Ali buys a cake for $6. He pays with a $10 note. How much change does he get?",
+      "options": ["$4", "$2", "$3", "$6"],
+      "correctIndex": 0,
+      "explanation": "Change = $10 - $6 = $4."
+    },
+    {
+      "question": "Ben buys a pencil for 70 cents. He pays with a $1 coin. How much change does he get?",
+      "options": ["10 cents", "20 cents", "40 cents", "30 cents"],
+      "correctIndex": 3,
+      "explanation": "$1 = 100 cents. Change = 100 cents - 70 cents = 30 cents."
+    },
+    {
+      "question": "Tom has $5. Mary has $3. Who has more money?",
+      "options": ["Mary", "Both have the same", "Tom", "Cannot tell"],
+      "correctIndex": 2,
+      "explanation": "$5 is greater than $3, so Tom has more money."
+    },
+    {
+      "question": "Ali has 80 cents. Ben has $1. Who has less money?",
+      "options": ["Ben", "Both have the same", "Cannot tell", "Ali"],
+      "correctIndex": 3,
+      "explanation": "$1 = 100 cents. 80 cents is less than 100 cents, so Ali has less money."
+    },
+    {
+      "question": "Sara has two $5 notes. John has one $10 note. Who has more money?",
+      "options": ["Both have the same amount", "Sara", "John", "Cannot tell"],
+      "correctIndex": 0,
+      "explanation": "Two $5 notes = $10. John has one $10 note = $10. They both have the same amount."
+    },
+    {
+      "question": "Mary has 150 cents. Tom has $1. Who has more money?",
+      "options": ["Tom", "Mary", "Both have the same", "Cannot tell"],
+      "correctIndex": 1,
+      "explanation": "$1 = 100 cents. 150 cents is more than 100 cents, so Mary has more money."
+    },
+    {
+      "question": "Ali has $3.50. Ben has $3.75. Who has less money?",
+      "options": ["Ben", "Both have the same", "Ali", "Cannot tell"],
+      "correctIndex": 2,
+      "explanation": "$3.50 is less than $3.75, so Ali has less money."
+    },
+    {
+      "question": "Tom has three 50-cent coins. Mary has one $2 note. Who has more money?",
+      "options": ["Tom", "Both have the same amount", "Cannot tell", "Mary"],
+      "correctIndex": 3,
+      "explanation": "Three 50-cent coins = 150 cents = $1.50. Mary has $2. $2 is more than $1.50, so Mary has more money."
+    },
+    {
+      "question": "Tom has $2. He spends 50 cents on a sweet and 30 cents on a biscuit. How much money does he have left?",
+      "options": ["80 cents", "$1", "$1.20", "$1.50"],
+      "correctIndex": 2,
+      "explanation": "Total spent = 50 cents + 30 cents = 80 cents. Money left = $2 - 80 cents = 200 cents - 80 cents = 120 cents = $1.20."
+    },
+    {
+      "question": "Mary has $5. She buys 3 pencils at 50 cents each. How much change does she get?",
+      "options": ["$2", "$2.50", "$3", "$3.50"],
+      "correctIndex": 3,
+      "explanation": "Cost of 3 pencils = 3 × 50 cents = 150 cents = $1.50. Change = $5 - $1.50 = $3.50."
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "topic": "Mathematics: Money - Working Backwards, Coin Combinations & Comparisons",
+  "level": "Primary 2 Mathematics",
+  "questions": [
+    {
+      "question": "Tom had some money. He spent $2 on a book and had $3 left. How much money did he have at first?",
+      "options": ["$5", "$4", "$6", "$1"],
+      "correctIndex": 0,
+      "explanation": "Work backwards: money left ($3) + money spent ($2) = $5."
+    },
+    {
+      "question": "Mary spent 50 cents on a sweet and $1 on a biscuit. She had $2 left. How much money did she have at first?",
+      "options": ["$3", "$2.50", "$4", "$3.50"],
+      "correctIndex": 3,
+      "explanation": "Total spent = 50 cents + $1 = $1.50. Money at first = $1.50 + $2 = $3.50."
+    },
+    {
+      "question": "Ali bought a pen for 80 cents. He had $1.50 left. How much money did he have at first?",
+      "options": ["$2", "$2.30", "$1.80", "$2.50"],
+      "correctIndex": 1,
+      "explanation": "Money at first = 80 cents + $1.50 = $2.30."
+    },
+    {
+      "question": "Sara spent $3 on a toy and $2 on a bag. She had $5 left. How much money did she have at first?",
+      "options": ["$8", "$7", "$10", "$9"],
+      "correctIndex": 2,
+      "explanation": "Total spent = $3 + $2 = $5. Money at first = $5 + $5 = $10."
+    },
+    {
+      "question": "Ben had some money. His mother gave him $2. He now has $7. How much money did Ben have at first?",
+      "options": ["$9", "$4", "$6", "$5"],
+      "correctIndex": 3,
+      "explanation": "Work backwards: $7 - $2 = $5."
+    },
+    {
+      "question": "Which combination of coins can make exactly $1?",
+      "options": ["One 50-cent coin and one 20-cent coin", "Two 50-cent coins", "Five 20-cent coins and one 10-cent coin", "Ten 5-cent coins"],
+      "correctIndex": 1,
+      "explanation": "Two 50-cent coins: 50 + 50 = 100 cents = $1."
+    },
+    {
+      "question": "How many 10-cent coins are needed to make 50 cents?",
+      "options": ["4", "6", "5", "10"],
+      "correctIndex": 2,
+      "explanation": "10 + 10 + 10 + 10 + 10 = 50 cents. So 5 coins are needed."
+    },
+    {
+      "question": "Which combination of coins makes exactly 80 cents?",
+      "options": ["Three 20-cent coins", "One 50-cent coin and three 10-cent coins", "Eight 5-cent coins", "One 50-cent coin and two 20-cent coins"],
+      "correctIndex": 1,
+      "explanation": "One 50-cent + three 10-cent = 50 + 10 + 10 + 10 = 80 cents."
+    },
+    {
+      "question": "How many 20-cent coins are needed to make $1?",
+      "options": ["4", "5", "10", "2"],
+      "correctIndex": 1,
+      "explanation": "20 + 20 + 20 + 20 + 20 = 100 cents = $1. So 5 coins are needed."
+    },
+    {
+      "question": "Which combination of coins makes exactly $1.50?",
+      "options": ["One $1 coin and one 50-cent coin", "One $1 coin and one 20-cent coin", "Two 50-cent coins", "Ten 10-cent coins"],
+      "correctIndex": 0,
+      "explanation": "$1 + 50 cents = $1.50."
+    },
+    {
+      "question": "What is the fewest number of coins needed to make 50 cents?",
+      "options": ["1", "5", "2", "10"],
+      "correctIndex": 0,
+      "explanation": "One 50-cent coin makes 50 cents. That is just 1 coin, the fewest possible."
+    },
+    {
+      "question": "What is the fewest number of coins needed to make $1?",
+      "options": ["2", "5", "10", "1"],
+      "correctIndex": 3,
+      "explanation": "One $1 coin makes $1. That is just 1 coin, the fewest possible."
+    },
+    {
+      "question": "What is the fewest number of coins needed to make 80 cents?",
+      "options": ["3", "4", "8", "2"],
+      "correctIndex": 0,
+      "explanation": "80 cents = 50 + 20 + 10. That uses 3 coins, which is the fewest."
+    },
+    {
+      "question": "What is the fewest number of coins needed to make 70 cents?",
+      "options": ["7", "3", "4", "2"],
+      "correctIndex": 3,
+      "explanation": "70 cents = 50 + 20. That uses 2 coins, which is the fewest."
+    },
+    {
+      "question": "What is the fewest number of coins needed to make 90 cents?",
+      "options": ["9", "2", "4", "3"],
+      "correctIndex": 3,
+      "explanation": "90 cents = 50 + 20 + 20. That uses 3 coins, which is the fewest."
+    },
+    {
+      "question": "Which of the following has the same value as two 50-cent coins?",
+      "options": ["Five 10-cent coins", "Two 20-cent coins", "One $1 coin", "Four 20-cent coins"],
+      "correctIndex": 2,
+      "explanation": "Two 50-cent coins = 100 cents = $1. So one $1 coin has the same value."
+    },
+    {
+      "question": "Which of the following has the same value as five 20-cent coins?",
+      "options": ["One $1 coin", "Three 20-cent coins", "Ten 5-cent coins", "Five 10-cent coins"],
+      "correctIndex": 0,
+      "explanation": "Five 20-cent coins = 100 cents = $1. So one $1 coin has the same value."
+    },
+    {
+      "question": "Which of the following has the same value as ten 10-cent coins?",
+      "options": ["Four 20-cent coins", "One $1 coin", "One 50-cent coin", "Ten 5-cent coins"],
+      "correctIndex": 1,
+      "explanation": "Ten 10-cent coins = 100 cents = $1. So one $1 coin has the same value."
+    },
+    {
+      "question": "Which of the following has the same value as twenty 5-cent coins?",
+      "options": ["One 50-cent coin", "Four 20-cent coins", "One $1 coin", "Five 10-cent coins"],
+      "correctIndex": 2,
+      "explanation": "Twenty 5-cent coins = 100 cents = $1. So one $1 coin has the same value."
+    },
+    {
+      "question": "Which of the following has the same value as one $1 coin?",
+      "options": ["Five 10-cent coins", "Four 20-cent coins", "Ten 5-cent coins", "Two 50-cent coins"],
+      "correctIndex": 3,
+      "explanation": "Two 50-cent coins = 50 + 50 = 100 cents = $1."
+    },
+    {
+      "question": "Tom has $3. Ali has $2.50. How much more money does Tom have than Ali?",
+      "options": ["50 cents", "$1", "30 cents", "$1.50"],
+      "correctIndex": 0,
+      "explanation": "$3 - $2.50 = 50 cents. Tom has 50 cents more."
+    },
+    {
+      "question": "Mary has $5. Sara has $3.50. How much more money does Mary have than Sara?",
+      "options": ["$2", "$1", "$2.50", "$1.50"],
+      "correctIndex": 3,
+      "explanation": "$5 - $3.50 = $1.50. Mary has $1.50 more."
+    },
+    {
+      "question": "Ben has $4. He spends $1.50 on a pen. Ali has $3. Who has more money now?",
+      "options": ["Ben", "Ali", "Both have the same", "Cannot tell"],
+      "correctIndex": 1,
+      "explanation": "Ben now has $4 - $1.50 = $2.50. Ali has $3. Since $3 > $2.50, Ali has more."
+    },
+    {
+      "question": "Tom has 80 cents. Mary has $1. How much more money does Mary have than Tom?",
+      "options": ["80 cents", "$1", "20 cents", "10 cents"],
+      "correctIndex": 2,
+      "explanation": "$1 = 100 cents. 100 cents - 80 cents = 20 cents. Mary has 20 cents more."
+    },
+    {
+      "question": "Ali has $2. He buys a pen for 50 cents and a pencil for 30 cents. How much money does he have left?",
+      "options": ["$1.50", "$1.20", "80 cents", "$1"],
+      "correctIndex": 1,
+      "explanation": "Total spent = 50 + 30 = 80 cents. Money left = $2 - 80 cents = $1.20."
+    },
+    {
+      "question": "Sara has $5. She spends $1.50 on a book and $2 on a toy. How much money does she have left?",
+      "options": ["$2", "$1", "$1.50", "$2.50"],
+      "correctIndex": 2,
+      "explanation": "Total spent = $1.50 + $2 = $3.50. Money left = $5 - $3.50 = $1.50."
+    }
+  ]
+}
