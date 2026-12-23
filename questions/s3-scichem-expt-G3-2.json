@@ -1,0 +1,162 @@
+{
+  "topic": "Chemistry: Separation Techniques",
+  "level": "Secondary 3 Pure Chemistry",
+  "questions": [
+    {
+      "question": "Which separation technique is most appropriate for separating an insoluble solid from a liquid?",
+      "options": ["Crystallisation", "Filtration", "Simple distillation", "Paper chromatography"],
+      "correctIndex": 1,
+      "explanation": "Filtration is used to separate an insoluble solid (residue) from a liquid (filtrate) by passing the mixture through filter paper."
+    },
+    {
+      "question": "In a filtration setup, what is the name of the clear liquid that passes through the filter paper?",
+      "options": ["Residue", "Filtrate", "Distillate", "Solvent"],
+      "correctIndex": 1,
+      "explanation": "The liquid that successfully passes through the filter paper during filtration is called the filtrate."
+    },
+    {
+      "question": "A student is given a mixture of sand and salt water. What should be the first step to separate the components?",
+      "options": ["Evaporation to dryness", "Crystallisation", "Filtration", "Paper chromatography"],
+      "correctIndex": 2,
+      "explanation": "Filtration should be done first to separate the insoluble sand (residue) from the salt water (filtrate)."
+    },
+    {
+      "question": "Why does filter paper successfully separate an insoluble solid from a liquid?",
+      "options": ["It dissolves the solid", "Its microscopic pores are large enough for liquid molecules but too small for solid particles", "It reacts chemically with the liquid", "It heats the mixture"],
+      "correctIndex": 1,
+      "explanation": "Filter paper acts as a sieve; its pores allow liquid molecules to pass through while trapping the larger solid particles."
+    },
+    {
+      "question": "Which technique is best for obtaining pure copper(II) sulfate crystals from an aqueous copper(II) sulfate solution?",
+      "options": ["Simple distillation", "Filtration", "Crystallisation", "Fractional distillation"],
+      "correctIndex": 2,
+      "explanation": "Crystallisation involves heating the solution to the point of saturation and then cooling it, allowing pure crystals to form without decomposing the salt."
+    },
+    {
+      "question": "Why is crystallisation preferred over evaporation to dryness for obtaining hydrated salt crystals?",
+      "options": ["Evaporation takes too long", "Crystallisation produces a gas", "Hydrated salts are insoluble in water", "Strong heating can drive off water of crystallisation or decompose the salt"],
+      "correctIndex": 3,
+      "explanation": "Evaporation to dryness requires strong heating, which can decompose certain salts or drive off their water of crystallisation, yielding an impure or anhydrous product."
+    },
+    {
+      "question": "What happens when a hot, saturated solution is allowed to cool slowly during crystallisation?",
+      "options": ["The excess solute comes out of the solution as pure crystals", "The solubility of the solid increases", "The solvent evaporates completely", "The solution turns into a gas"],
+      "correctIndex": 0,
+      "explanation": "For most solids, solubility decreases as temperature drops. Cooling a saturated solution forces the excess solute to come out of the solution as crystals."
+    },
+    {
+      "question": "In a crystallisation experiment, why is the solution often filtered while it is still hot?",
+      "options": ["To make the solution boil faster", "To dissolve more of the desired substance", "To remove insoluble impurities before the desired substance crystallises upon cooling", "To cool the solution down quickly"],
+      "correctIndex": 2,
+      "explanation": "Hot filtration removes any insoluble impurities while ensuring the desired substance stays dissolved and does not prematurely crystallise in the filter paper."
+    },
+    {
+      "question": "What is the main purpose of simple distillation?",
+      "options": ["To obtain a pure liquid solvent from a solution containing a dissolved solid", "To separate two miscible liquids with close boiling points", "To separate an insoluble solid from a liquid", "To separate different coloured dyes"],
+      "correctIndex": 0,
+      "explanation": "Simple distillation is used to separate a volatile solvent (like water) from a non-volatile dissolved solid (like salt), or liquids with very different boiling points."
+    },
+    {
+      "question": "In a distillation setup, where should the bulb of the thermometer be placed?",
+      "options": ["Dipped into the boiling liquid", "At the bottom of the distillation flask", "At the sidearm of the distillation flask", "Outside the apparatus"],
+      "correctIndex": 2,
+      "explanation": "The thermometer bulb must be at the sidearm to accurately measure the boiling point of the vapour that is about to enter the condenser."
+    },
+    {
+      "question": "In a Liebig condenser, why does the cooling water enter from the bottom and exit from the top?",
+      "options": ["To prevent the glass from breaking", "To ensure the condenser jacket remains completely full of water for maximum cooling efficiency", "To increase the pressure of the vapour", "To allow the water to boil"],
+      "correctIndex": 1,
+      "explanation": "Entering from the bottom ensures the condenser jacket fills completely with cold water, providing the most efficient cooling of the hot vapour."
+    },
+    {
+      "question": "What is the name of the pure liquid collected in the receiving flask during distillation?",
+      "options": ["Residue", "Filtrate", "Solute", "Distillate"],
+      "correctIndex": 3,
+      "explanation": "The vapour that has been cooled and condensed back into a liquid in the receiving flask is called the distillate."
+    },
+    {
+      "question": "Which separation technique is most appropriate for separating a mixture of ethanol and water?",
+      "options": ["Filtration", "Crystallisation", "Paper chromatography", "Fractional distillation"],
+      "correctIndex": 3,
+      "explanation": "Ethanol and water are miscible liquids with different boiling points (78°C and 100°C), making fractional distillation the ideal method."
+    },
+    {
+      "question": "What is the function of the fractionating column in fractional distillation?",
+      "options": ["To provide multiple surfaces for repeated condensation and vaporisation", "To cool the vapour into a liquid", "To measure the temperature of the liquid", "To prevent the liquid from boiling too rapidly"],
+      "correctIndex": 0,
+      "explanation": "The fractionating column (often packed with glass beads) provides a large surface area for repeated condensation and vaporisation, allowing for better separation of liquids with close boiling points."
+    },
+    {
+      "question": "During the fractional distillation of an ethanol-water mixture, which liquid is collected first in the receiving flask?",
+      "options": ["Water, because it is denser", "Ethanol, because it has a lower boiling point", "Water, because it has a higher boiling point", "A 50/50 mixture of both"],
+      "correctIndex": 1,
+      "explanation": "Ethanol boils at 78°C, which is lower than water's boiling point of 100°C. Therefore, ethanol vaporises first, travels through the column, and is condensed and collected first."
+    },
+    {
+      "question": "Which industrial process relies on fractional distillation to separate its components?",
+      "options": ["Purifying seawater", "Extracting salt from seawater", "Purifying muddy water", "Separating liquid air into nitrogen and oxygen"],
+      "correctIndex": 3,
+      "explanation": "Liquid air is separated into its components (like nitrogen and oxygen) using fractional distillation based on their different boiling points."
+    },
+    {
+      "question": "In paper chromatography, why must the baseline be drawn in pencil and not ink?",
+      "options": ["Pencil graphite is insoluble in the solvent, while ink would dissolve and ruin the experiment", "Pencil is cheaper than ink", "Ink is too thick to travel up the paper", "Pencil makes the paper more absorbent"],
+      "correctIndex": 0,
+      "explanation": "Pencil graphite is insoluble in the chromatography solvent, ensuring the baseline stays in place. Ink would dissolve and travel up the paper, contaminating the results."
+    },
+    {
+      "question": "In a paper chromatography experiment, why must the solvent level be below the baseline where the sample is spotted?",
+      "options": ["To make the solvent travel faster", "To ensure the paper does not tear", "To prevent the sample from dissolving directly into the solvent pool at the bottom", "To keep the chromatography jar closed"],
+      "correctIndex": 2,
+      "explanation": "If the solvent level is above the baseline, the sample will simply dissolve into the solvent pool at the bottom instead of traveling up the paper."
+    },
+    {
+      "question": "What will be observed on a chromatography paper if a pure substance is tested?",
+      "options": ["Multiple spots at different heights", "A single spot", "A smeared line", "No spot at all"],
+      "correctIndex": 1,
+      "explanation": "A pure substance consists of only one type of molecule, so it will travel as a single spot up the chromatography paper."
+    },
+    {
+      "question": "In a chromatography experiment, Substance X travels further up the paper than Substance Y. What does this indicate?",
+      "options": ["Substance X is less soluble in the solvent", "Substance Y is a pure substance", "Substance X is insoluble", "Substance X is more soluble in the solvent"],
+      "correctIndex": 3,
+      "explanation": "A substance that travels further up the paper has a higher solubility in the mobile phase (the solvent) and less affinity for the stationary phase (the paper)."
+    },
+    {
+      "question": "A student is given a mixture of iron filings, sand, and salt. What is the correct sequence of steps to separate all three components?",
+      "options": ["Add water, filter, use a magnet on the residue, then crystallise", "Use a magnet, add water, crystallise, then filter", "Add water, use a magnet, filter, then evaporate to dryness", "Use a magnet, add water, filter, then crystallise the filtrate"],
+      "correctIndex": 3,
+      "explanation": "First, use a magnet to remove the iron filings. Then, add water to dissolve the salt. Filter to separate the sand (residue). Finally, crystallise the filtrate to obtain the salt."
+    },
+    {
+      "question": "Why is fractional distillation more effective than simple distillation for separating ethanol and water?",
+      "options": ["The fractionating column allows for repeated condensation and vaporisation, improving separation of liquids with close boiling points", "Ethanol and water are immiscible", "Simple distillation cannot heat the mixture to 100°C", "Fractional distillation does not require a condenser"],
+      "correctIndex": 0,
+      "explanation": "The fractionating column provides surfaces for repeated condensation and vaporisation, which is necessary to effectively separate miscible liquids with relatively close boiling points."
+    },
+    {
+      "question": "Which method is best for obtaining pure water from a sample of black ink?",
+      "options": ["Paper chromatography", "Simple distillation", "Filtration", "Crystallisation"],
+      "correctIndex": 1,
+      "explanation": "Simple distillation will vaporise the water and leave the non-volatile dye pigments behind, allowing pure water to be collected as the distillate."
+    },
+    {
+      "question": "A student wants to determine if a green food colouring is a single pure dye or a mixture of different dyes. Which technique should they use?",
+      "options": ["Filtration", "Crystallisation", "Simple distillation", "Paper chromatography"],
+      "correctIndex": 3,
+      "explanation": "Paper chromatography is specifically used to separate mixtures of dissolved substances, such as different coloured dyes, based on their solubility."
+    },
+    {
+      "question": "A mixture contains two miscible liquids, A (boiling point 75°C) and B (boiling point 78°C). Which apparatus is essential to separate them effectively?",
+      "options": ["Filter funnel", "Separating funnel", "Fractionating column", "Evaporating basin"],
+      "correctIndex": 2,
+      "explanation": "Because the boiling points are very close (only 3°C apart), a fractionating column is essential to provide the repeated condensation and vaporisation needed for effective separation."
+    },
+    {
+      "question": "After crystals have formed during crystallisation, what is the correct sequence of steps to obtain pure, dry crystals?",
+      "options": ["Filter, rinse with a small amount of cold distilled water, and dry between filter papers", "Evaporate the remaining solution to dryness", "Filter, rinse with hot distilled water, and dry in an oven", "Decant the liquid and leave the crystals in the sun"],
+      "correctIndex": 0,
+      "explanation": "Filtering separates the crystals. Rinsing with a small amount of cold distilled water removes soluble impurities without dissolving the crystals. Drying between filter papers removes residual moisture without decomposing the salt."
+    }
+  ]
+}
