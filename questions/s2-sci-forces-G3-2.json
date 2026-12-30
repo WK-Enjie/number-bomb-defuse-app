@@ -1,0 +1,162 @@
+{
+  "topic": "Science: Pressure, Mass, Weight & Gravitational Field Strength",
+  "level": "Secondary 2 Science",
+  "questions": [
+    {
+      "question": "What is the correct definition of pressure?",
+      "options": ["The total force acting on an object", "The force acting per unit area", "The mass of an object per unit volume", "The gravitational pull on an object"],
+      "correctIndex": 1,
+      "explanation": "Pressure is defined as the force acting perpendicularly per unit area on a surface. The formula is Pressure = Force ÷ Area."
+    },
+    {
+      "question": "What is the SI unit of pressure?",
+      "options": ["Newton (N)", "Kilogram (kg)", "Pascal (Pa) or N/m²", "Joule (J)"],
+      "correctIndex": 2,
+      "explanation": "The SI unit of pressure is the Pascal (Pa), which is equivalent to one Newton per square metre (N/m²)."
+    },
+    {
+      "question": "Which of the following would increase the pressure exerted on a surface?",
+      "options": ["Increasing the force and decreasing the area", "Decreasing the force and increasing the area", "Decreasing both the force and the area", "Increasing both the force and the area"],
+      "correctIndex": 0,
+      "explanation": "Since Pressure = Force ÷ Area, increasing the force or decreasing the area (or both) will increase the pressure."
+    },
+    {
+      "question": "Why does a sharp knife cut through food more easily than a blunt one?",
+      "options": ["It has more mass", "It is heavier", "It has greater force", "It has a smaller area, producing greater pressure"],
+      "correctIndex": 3,
+      "explanation": "A sharp knife has a very small cutting edge area. For the same force, a smaller area produces greater pressure, allowing it to cut through food more easily."
+    },
+    {
+      "question": "Why do snowshoes prevent a person from sinking into soft snow?",
+      "options": ["They make the person lighter", "They increase the area, reducing the pressure on the snow", "They reduce the gravitational pull", "They increase the mass of the person"],
+      "correctIndex": 1,
+      "explanation": "Snowshoes spread the person's weight over a larger area. Since Pressure = Force ÷ Area, a larger area reduces the pressure on the snow, preventing sinking."
+    },
+    {
+      "question": "A force of 100 N acts on an area of 2 m². What is the pressure?",
+      "options": ["200 Pa", "50 Pa", "102 Pa", "0.02 Pa"],
+      "correctIndex": 1,
+      "explanation": "Pressure = Force ÷ Area = 100 N ÷ 2 m² = 50 Pa."
+    },
+    {
+      "question": "A pressure of 200 Pa acts on an area of 0.5 m². What is the force?",
+      "options": ["100 N", "400 N", "200.5 N", "0.25 N"],
+      "correctIndex": 0,
+      "explanation": "Force = Pressure × Area = 200 Pa × 0.5 m² = 100 N."
+    },
+    {
+      "question": "A force of 600 N produces a pressure of 300 Pa. What is the area?",
+      "options": ["180000 m²", "0.5 m²", "900 m²", "2 m²"],
+      "correctIndex": 3,
+      "explanation": "Area = Force ÷ Pressure = 600 N ÷ 300 Pa = 2 m²."
+    },
+    {
+      "question": "A box weighing 50 N rests on a table. The base of the box has an area of 0.25 m². What is the pressure on the table?",
+      "options": ["12.5 Pa", "200 Pa", "50.25 Pa", "25 Pa"],
+      "correctIndex": 1,
+      "explanation": "Pressure = Force ÷ Area = 50 N ÷ 0.25 m² = 200 Pa."
+    },
+    {
+      "question": "A 100 N force acts on four different surfaces. On which surface is the pressure greatest?",
+      "options": ["0.1 m²", "1 m²", "0.5 m²", "2 m²"],
+      "correctIndex": 0,
+      "explanation": "Pressure = Force ÷ Area. With the same force, the smallest area (0.1 m²) produces the greatest pressure: 100 ÷ 0.1 = 1000 Pa."
+    },
+    {
+      "question": "What is the correct definition of mass?",
+      "options": ["The amount of matter in an object", "The gravitational pull on an object", "The force acting on an object", "The weight of an object"],
+      "correctIndex": 0,
+      "explanation": "Mass is defined as the amount of matter contained in an object. It is a scalar quantity measured in kilograms (kg)."
+    },
+    {
+      "question": "An astronaut travels from Earth to the Moon. What happens to his mass?",
+      "options": ["It becomes zero", "It decreases", "It increases", "It stays the same"],
+      "correctIndex": 3,
+      "explanation": "Mass is the amount of matter in an object and does not change with location. The astronaut's mass remains the same on the Moon."
+    },
+    {
+      "question": "What is the SI unit of mass?",
+      "options": ["Newton (N)", "Kilogram (kg)", "Gram per cubic centimetre (g/cm³)", "Pascal (Pa)"],
+      "correctIndex": 1,
+      "explanation": "The SI unit of mass is the kilogram (kg)."
+    },
+    {
+      "question": "What is the correct definition of weight?",
+      "options": ["The amount of matter in an object", "The gravitational force acting on an object", "The volume of an object", "The density of an object"],
+      "correctIndex": 1,
+      "explanation": "Weight is the gravitational force acting on an object. It is calculated using the formula W = mg, where m is mass and g is gravitational field strength."
+    },
+    {
+      "question": "Which of the following statements about weight is correct?",
+      "options": ["Weight is the same everywhere in the universe", "Weight is measured in kilograms", "Weight changes depending on the gravitational field strength", "Weight is a scalar quantity"],
+      "correctIndex": 2,
+      "explanation": "Weight depends on the gravitational field strength (W = mg). Since g varies with location, weight also varies with location."
+    },
+    {
+      "question": "What is the SI unit of weight?",
+      "options": ["Kilogram (kg)", "Gram (g)", "Pascal (Pa)", "Newton (N)"],
+      "correctIndex": 3,
+      "explanation": "Weight is a force (the gravitational pull on an object), so its SI unit is the Newton (N)."
+    },
+    {
+      "question": "Which of the following correctly describes the difference between mass and weight?",
+      "options": ["Mass is a force, weight is not", "Mass changes with location, weight does not", "Mass is measured in Newtons, weight is measured in kilograms", "Mass is constant everywhere, weight depends on gravitational field strength"],
+      "correctIndex": 3,
+      "explanation": "Mass is the amount of matter and is constant everywhere. Weight is the gravitational force and depends on the gravitational field strength at that location."
+    },
+    {
+      "question": "Calculate the weight of a 5 kg object on Earth. (Take g = 10 N/kg)",
+      "options": ["0.5 N", "50 N", "15 N", "500 N"],
+      "correctIndex": 1,
+      "explanation": "Using the formula W = mg: Weight = 5 kg × 10 N/kg = 50 N."
+    },
+    {
+      "question": "An object has a weight of 200 N on Earth. What is its mass? (Take g = 10 N/kg)",
+      "options": ["20 kg", "2000 kg", "2 kg", "190 kg"],
+      "correctIndex": 0,
+      "explanation": "Rearranging W = mg gives m = W ÷ g. Mass = 200 N ÷ 10 N/kg = 20 kg."
+    },
+    {
+      "question": "An object has a mass of 15 kg and a weight of 150 N on a certain planet. What is the gravitational field strength on that planet?",
+      "options": ["2250 N/kg", "0.1 N/kg", "135 N/kg", "10 N/kg"],
+      "correctIndex": 3,
+      "explanation": "Rearranging W = mg gives g = W ÷ m. Gravitational field strength = 150 N ÷ 15 kg = 10 N/kg."
+    },
+    {
+      "question": "On the Moon, the gravitational field strength is about 1.6 N/kg. What is the weight of a 10 kg mass on the Moon?",
+      "options": ["10 N", "16 N", "6.25 N", "11.6 N"],
+      "correctIndex": 1,
+      "explanation": "Using W = mg: Weight = 10 kg × 1.6 N/kg = 16 N."
+    },
+    {
+      "question": "What does gravitational field strength (g) represent?",
+      "options": ["The mass of an object", "The total weight of the Earth", "The gravitational force per unit mass on an object", "The distance from the centre of the Earth"],
+      "correctIndex": 2,
+      "explanation": "Gravitational field strength (g) represents the gravitational force acting per unit mass on an object at a particular location. Its unit is N/kg."
+    },
+    {
+      "question": "How does the gravitational field strength (g) change as an object moves further away from the Earth's surface?",
+      "options": ["It decreases", "It increases", "It remains constant", "It becomes zero immediately"],
+      "correctIndex": 0,
+      "explanation": "Gravitational field strength decreases as the distance from the centre of the Earth increases."
+    },
+    {
+      "question": "An astronaut travels to a planet where g = 4 N/kg. What happens to his mass and weight compared to Earth (g = 10 N/kg)?",
+      "options": ["Both mass and weight decrease", "Mass decreases, weight stays the same", "Mass stays the same, weight decreases", "Both mass and weight stay the same"],
+      "correctIndex": 2,
+      "explanation": "Mass is the amount of matter and does not change with location. Weight (W = mg) decreases because g is weaker on the new planet."
+    },
+    {
+      "question": "A 2 kg object is taken to a place where g = 5 N/kg. What is its weight there?",
+      "options": ["0.4 N", "2.5 N", "10 N", "7 N"],
+      "correctIndex": 2,
+      "explanation": "Using W = mg: Weight = 2 kg × 5 N/kg = 10 N."
+    },
+    {
+      "question": "A student stands on one foot. The contact area is 0.02 m² and the student's weight is 500 N. What is the pressure on the ground?",
+      "options": ["10 Pa", "2500 Pa", "25000 Pa", "10000 Pa"],
+      "correctIndex": 2,
+      "explanation": "Pressure = Force ÷ Area = 500 N ÷ 0.02 m² = 25000 Pa."
+    }
+  ]
+}
