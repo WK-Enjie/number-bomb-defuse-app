@@ -1,0 +1,162 @@
+{
+  "topic": "Mathematics: Fractions Word Problems",
+  "level": "Primary 5/6 Mathematics",
+  "questions": [
+    {
+      "question": "Tom ran 2/5 km in the morning and 1/3 km in the evening. How far did he run in total?",
+      "options": ["7/15 km", "3/8 km", "11/15 km", "1/2 km"],
+      "correctIndex": 2,
+      "explanation": "Find a common denominator (LCD = 15). 2/5 = 6/15 and 1/3 = 5/15. Total distance = 6/15 + 5/15 = 11/15 km."
+    },
+    {
+      "question": "A ribbon is 3/4 m long. Mary cuts off 1/6 m. How much ribbon is left?",
+      "options": ["7/12 m", "1/2 m", "2/10 m", "5/12 m"],
+      "correctIndex": 0,
+      "explanation": "Find a common denominator (LCD = 12). 3/4 = 9/12 and 1/6 = 2/12. Length left = 9/12 - 2/12 = 7/12 m."
+    },
+    {
+      "question": "Which of the following fractions is closest to 1 whole?",
+      "options": ["7/8", "9/10", "5/6", "11/12"],
+      "correctIndex": 3,
+      "explanation": "Find the difference from 1 for each: 1 - 7/8 = 1/8, 1 - 9/10 = 1/10, 1 - 5/6 = 1/6, 1 - 11/12 = 1/12. Since 1/12 is the smallest difference, 11/12 is closest to 1."
+    },
+    {
+      "question": "Which of the following fractions is closest to 0?",
+      "options": ["1/6", "1/8", "1/5", "1/4"],
+      "correctIndex": 1,
+      "explanation": "When numerators are the same, the fraction with the largest denominator is the smallest. Therefore, 1/8 is the smallest and closest to 0."
+    },
+    {
+      "question": "A baker used 1 2/3 kg of flour for bread and 2 3/4 kg for cakes. How much flour did he use in total?",
+      "options": ["3 1/2 kg", "4 1/4 kg", "4 5/12 kg", "4 1/2 kg"],
+      "correctIndex": 2,
+      "explanation": "Convert to improper fractions: 5/3 + 11/4. LCD = 12. 20/12 + 33/12 = 53/12 = 4 5/12 kg."
+    },
+    {
+      "question": "Tom spent 1/3 of his money on a book and then 1/4 of the remainder on a pen. What fraction of his money is left?",
+      "options": ["1/2", "3/4", "2/3", "1/3"],
+      "correctIndex": 0,
+      "explanation": "After spending 1/3, the remainder is 2/3. He spent 1/4 of the remainder, so the fraction left is 3/4 of the remainder. 3/4 × 2/3 = 1/2."
+    },
+    {
+      "question": "Mary ate 2/5 of a cake and then 1/3 of the remainder. What fraction of the whole cake did she eat in total?",
+      "options": ["1/3", "2/3", "7/15", "3/5"],
+      "correctIndex": 3,
+      "explanation": "After eating 2/5, the remainder is 3/5. She ate 1/3 of the remainder: 1/3 × 3/5 = 1/5. Total eaten = 2/5 + 1/5 = 3/5."
+    },
+    {
+      "question": "John gave 1/4 of his stamps to Ali and then 2/5 of the remainder to Ben. What fraction of his stamps is left?",
+      "options": ["3/20", "9/20", "1/4", "3/5"],
+      "correctIndex": 1,
+      "explanation": "After giving 1/4, the remainder is 3/4. He gave 2/5 of the remainder, so the fraction left is 3/5 of the remainder. 3/5 × 3/4 = 9/20."
+    },
+    {
+      "question": "Sara read 3/8 of a book on Monday and then 1/2 of the remainder on Tuesday. What fraction of the book is left?",
+      "options": ["1/8", "1/4", "5/16", "3/16"],
+      "correctIndex": 2,
+      "explanation": "After reading 3/8, the remainder is 5/8. She read 1/2 of the remainder, so the fraction left is 1/2 of the remainder. 1/2 × 5/8 = 5/16."
+    },
+    {
+      "question": "Ali spent 2/7 of his money on a toy and then 1/3 of the remainder on a game. What fraction of his money is left?",
+      "options": ["5/21", "1/3", "2/7", "10/21"],
+      "correctIndex": 3,
+      "explanation": "After spending 2/7, the remainder is 5/7. He spent 1/3 of the remainder, so the fraction left is 2/3 of the remainder. 2/3 × 5/7 = 10/21."
+    },
+    {
+      "question": "Tom had some stamps. He gave 1/5 to Ali and then 3/4 of the remainder to Ben. If he has 12 stamps left, how many stamps did he have at first?",
+      "options": ["60", "48", "80", "40"],
+      "correctIndex": 0,
+      "explanation": "After giving 1/5, the remainder is 4/5. He gave 3/4 of the remainder, so the fraction left is 1/4 of the remainder. 1/4 × 4/5 = 1/5. Since 1/5 = 12, total = 12 × 5 = 60."
+    },
+    {
+      "question": "Convert the fraction 3/8 to a decimal.",
+      "options": ["0.25", "0.375", "0.83", "0.625"],
+      "correctIndex": 1,
+      "explanation": "3 ÷ 8 = 0.375."
+    },
+    {
+      "question": "Convert the decimal 0.6 to a fraction in its simplest form.",
+      "options": ["6/10", "2/3", "3/5", "6/100"],
+      "correctIndex": 2,
+      "explanation": "0.6 = 6/10. Simplify by dividing both numerator and denominator by 2: 6/10 = 3/5."
+    },
+    {
+      "question": "Convert 45% to a fraction in its simplest form.",
+      "options": ["45/10", "45/100", "4/5", "9/20"],
+      "correctIndex": 3,
+      "explanation": "45% = 45/100. Simplify by dividing both by 5: 45/100 = 9/20."
+    },
+    {
+      "question": "Convert the fraction 7/20 to a percentage.",
+      "options": ["35%", "7%", "20%", "70%"],
+      "correctIndex": 0,
+      "explanation": "7/20 = (7 × 5) / (20 × 5) = 35/100 = 35%."
+    },
+    {
+      "question": "Which of the following is the largest: 3/5, 0.62, or 58%?",
+      "options": ["3/5", "0.62", "58%", "They are all equal"],
+      "correctIndex": 1,
+      "explanation": "Convert all to decimals: 3/5 = 0.6, 58% = 0.58, 0.62 = 0.62. The largest is 0.62."
+    },
+    {
+      "question": "What is 3/4 of 5/6 kg?",
+      "options": ["8/10 kg", "1/2 kg", "5/8 kg", "3/4 kg"],
+      "correctIndex": 2,
+      "explanation": "3/4 × 5/6 = 15/24. Simplify by dividing both by 3: 15/24 = 5/8 kg."
+    },
+    {
+      "question": "What is 2/3 of 4/5 m?",
+      "options": ["6/8 m", "2/5 m", "6/15 m", "8/15 m"],
+      "correctIndex": 3,
+      "explanation": "2/3 × 4/5 = 8/15 m."
+    },
+    {
+      "question": "What is 5/8 of 24 cm?",
+      "options": ["15 cm", "20 cm", "10 cm", "12 cm"],
+      "correctIndex": 0,
+      "explanation": "5/8 × 24 = 5 × 3 = 15 cm."
+    },
+    {
+      "question": "What is 3/5 of 2.5 litres?",
+      "options": ["2 litres", "1.5 litres", "0.75 litres", "1.25 litres"],
+      "correctIndex": 1,
+      "explanation": "3/5 × 2.5 = 3 × 0.5 = 1.5 litres."
+    },
+    {
+      "question": "A container holds 3/5 litres of juice. Mary drinks 2/3 of the juice. How much juice did Mary drink?",
+      "options": ["6/8 litres", "5/8 litres", "2/5 litres", "1/3 litres"],
+      "correctIndex": 2,
+      "explanation": "Amount of juice Mary drank = 2/3 × 3/5 = 6/15. Simplify by dividing both by 3: 6/15 = 2/5 litres."
+    },
+    {
+      "question": "A bus had 60 passengers. 1/4 of them got off at a stop, and then 15 new passengers got on. How many passengers are on the bus now?",
+      "options": ["45", "75", "55", "60"],
+      "correctIndex": 3,
+      "explanation": "1/4 of 60 = 15 got off. Remaining = 60 - 15 = 45. Then 15 got on: 45 + 15 = 60."
+    },
+    {
+      "question": "A tank had 40 litres of water. 1/5 of the water was drained out, and then 10 litres were added. How much water is in the tank now?",
+      "options": ["42 litres", "32 litres", "50 litres", "40 litres"],
+      "correctIndex": 0,
+      "explanation": "1/5 of 40 = 8 litres drained. Remaining = 40 - 8 = 32. Then 10 added: 32 + 10 = 42 litres."
+    },
+    {
+      "question": "A class had 48 students. 1/6 of them left the class, and then 8 new students joined. How many students are in the class now?",
+      "options": ["40", "48", "56", "44"],
+      "correctIndex": 1,
+      "explanation": "1/6 of 48 = 8 left. Remaining = 48 - 8 = 40. Then 8 joined: 40 + 8 = 48."
+    },
+    {
+      "question": "A bus had some passengers. 1/3 of them got off at a stop, and then 20 new passengers got on. There are now 60 passengers on the bus. How many passengers were on the bus at first?",
+      "options": ["40", "80", "60", "50"],
+      "correctIndex": 2,
+      "explanation": "Work backwards: Before 20 passengers got on, there were 60 - 20 = 40 passengers. These 40 passengers represent 2/3 of the original number (since 1/3 got off). 2 units = 40, so 1 unit = 20. The original number of passengers = 3 units = 3 × 20 = 60."
+    },
+    {
+      "question": "A tank had some water. 1/4 of the water was drained out, and then 15 litres were added. There are now 45 litres in the tank. How much water was in the tank at first?",
+      "options": ["30 litres", "60 litres", "45 litres", "40 litres"],
+      "correctIndex": 3,
+      "explanation": "Work backwards: Before 15 litres were added, there were 45 - 15 = 30 litres. These 30 litres represent 3/4 of the original amount (since 1/4 was drained). 3 units = 30, so 1 unit = 10. The original amount of water = 4 units = 4 × 10 = 40 litres."
+    }
+  ]
+}
