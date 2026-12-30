@@ -1,0 +1,162 @@
+{
+  "topic": "Mathematics: Primary 5 Word Problems (Cost Combinations & Equal Total Cost)",
+  "level": "Primary 5 Mathematics",
+  "questions": [
+    {
+      "question": "4 books and 3 files cost $45. 3 books and 3 files cost $39. Find the cost of 1 book.",
+      "options": ["$6", "$4", "$5", "$3"],
+      "correctIndex": 0,
+      "explanation": "Subtracting the second scenario from the first leaves 1 book. Cost of 1 book = $45 - $39 = $6."
+    },
+    {
+      "question": "5 pens and 2 erasers cost $16. 3 pens and 2 erasers cost $12. Find the cost of 1 pen.",
+      "options": ["$3", "$2", "$4", "$1"],
+      "correctIndex": 1,
+      "explanation": "Subtracting the second from the first leaves 2 pens. Cost of 2 pens = $16 - $12 = $4. Cost of 1 pen = $4 ÷ 2 = $2."
+    },
+    {
+      "question": "2 shirts and 1 pant cost $50. 2 shirts and 3 pants cost $90. Find the cost of 1 pant.",
+      "options": ["$15", "$25", "$20", "$30"],
+      "correctIndex": 2,
+      "explanation": "Subtracting the first from the second leaves 2 pants. Cost of 2 pants = $90 - $50 = $40. Cost of 1 pant = $40 ÷ 2 = $20."
+    },
+    {
+      "question": "6 notebooks and 4 rulers cost $38. 4 notebooks and 4 rulers cost $28. Find the cost of 1 notebook.",
+      "options": ["$4", "$6", "$3", "$5"],
+      "correctIndex": 3,
+      "explanation": "Subtracting the second from the first leaves 2 notebooks. Cost of 2 notebooks = $38 - $28 = $10. Cost of 1 notebook = $10 ÷ 2 = $5."
+    },
+    {
+      "question": "3 boxes of chocolates and 2 boxes of cookies cost $35. 3 boxes of chocolates and 4 boxes of cookies cost $45. Find the cost of 1 box of cookies.",
+      "options": ["$5", "$4", "$6", "$3"],
+      "correctIndex": 0,
+      "explanation": "Subtracting the first from the second leaves 2 boxes of cookies. Cost of 2 boxes = $45 - $35 = $10. Cost of 1 box = $10 ÷ 2 = $5."
+    },
+    {
+      "question": "5 apples and 3 oranges cost $17. 2 apples and 3 oranges cost $11. Find the cost of 1 apple.",
+      "options": ["$3", "$2", "$4", "$1"],
+      "correctIndex": 1,
+      "explanation": "Subtracting the second from the first leaves 3 apples. Cost of 3 apples = $17 - $11 = $6. Cost of 1 apple = $6 ÷ 3 = $2."
+    },
+    {
+      "question": "4 bags and 5 wallets cost $130. 4 bags and 2 wallets cost $76. Find the cost of 1 wallet.",
+      "options": ["$15", "$20", "$18", "$12"],
+      "correctIndex": 2,
+      "explanation": "Subtracting the second from the first leaves 3 wallets. Cost of 3 wallets = $130 - $76 = $54. Cost of 1 wallet = $54 ÷ 3 = $18."
+    },
+    {
+      "question": "7 adult tickets and 4 child tickets cost $150. 3 adult tickets and 4 child tickets cost $86. Find the cost of 1 adult ticket.",
+      "options": ["$12", "$14", "$18", "$16"],
+      "correctIndex": 3,
+      "explanation": "Subtracting the second from the first leaves 4 adult tickets. Cost of 4 adult tickets = $150 - $86 = $64. Cost of 1 adult ticket = $64 ÷ 4 = $16."
+    },
+    {
+      "question": "A mother can buy 20 identical buns or 16 identical tarts with the same amount of money. Each bun costs $0.50 less than a tart. Find the total cost of the tarts.",
+      "options": ["$40", "$32", "$36", "$50"],
+      "correctIndex": 0,
+      "explanation": "20 buns cost 20 × $0.50 = $10 less than 20 tarts. Since 20 buns cost the same as 16 tarts, the difference of 4 tarts is $10. Cost of 1 tart = $10 ÷ 4 = $2.50. Total cost of 16 tarts = 16 × $2.50 = $40."
+    },
+    {
+      "question": "Tom can buy 12 muffins or 8 cupcakes with the same amount of money. Each muffin costs $0.60 less than a cupcake. Find the total amount of money he had.",
+      "options": ["$12", "$14.40", "$16", "$18"],
+      "correctIndex": 1,
+      "explanation": "12 muffins cost 12 × $0.60 = $7.20 less than 12 cupcakes. Since 12 muffins cost the same as 8 cupcakes, the difference of 4 cupcakes is $7.20. Cost of 1 cupcake = $7.20 ÷ 4 = $1.80. Total money = 8 × $1.80 = $14.40."
+    },
+    {
+      "question": "John can buy 20 sweets or 16 chocolates with the same amount of money. Each sweet costs $0.25 less than a chocolate. Find the cost of a chocolate.",
+      "options": ["$1.00", "$1.50", "$1.25", "$1.75"],
+      "correctIndex": 2,
+      "explanation": "20 sweets cost 20 × $0.25 = $5 less than 20 chocolates. Since 20 sweets cost the same as 16 chocolates, the difference of 4 chocolates is $5. Cost of 1 chocolate = $5 ÷ 4 = $1.25."
+    },
+    {
+      "question": "Ali could buy 18 files or 12 folders with the same amount of money. Each file costs $1.20 less than a folder. Find the cost of a folder.",
+      "options": ["$2.40", "$3.00", "$4.20", "$3.60"],
+      "correctIndex": 3,
+      "explanation": "18 files cost 18 × $1.20 = $21.60 less than 18 folders. Since 18 files cost the same as 12 folders, the difference of 6 folders is $21.60. Cost of 1 folder = $21.60 ÷ 6 = $3.60."
+    },
+    {
+      "question": "Sara can buy 24 candies or 16 chocolates with the same amount of money. Each candy costs $0.30 less than a chocolate. Find the total amount of money she had.",
+      "options": ["$14.40", "$12", "$16", "$18"],
+      "correctIndex": 0,
+      "explanation": "24 candies cost 24 × $0.30 = $7.20 less than 24 chocolates. Since 24 candies cost the same as 16 chocolates, the difference of 8 chocolates is $7.20. Cost of 1 chocolate = $7.20 ÷ 8 = $0.90. Total money = 16 × $0.90 = $14.40."
+    },
+    {
+      "question": "Ben can buy 15 stickers or 10 badges with the same amount of money. Each sticker costs $0.80 less than a badge. Find the cost of a badge.",
+      "options": ["$2.00", "$2.40", "$3.20", "$2.80"],
+      "correctIndex": 1,
+      "explanation": "15 stickers cost 15 × $0.80 = $12 less than 15 badges. Since 15 stickers cost the same as 10 badges, the difference of 5 badges is $12. Cost of 1 badge = $12 ÷ 5 = $2.40."
+    },
+    {
+      "question": "Lisa can buy 30 marbles or 20 tops with the same amount of money. Each marble costs $0.15 less than a top. Find the total amount of money she had.",
+      "options": ["$7.50", "$8.00", "$9.00", "$10.00"],
+      "correctIndex": 2,
+      "explanation": "30 marbles cost 30 × $0.15 = $4.50 less than 30 tops. Since 30 marbles cost the same as 20 tops, the difference of 10 tops is $4.50. Cost of 1 top = $4.50 ÷ 10 = $0.45. Total money = 20 × $0.45 = $9.00."
+    },
+    {
+      "question": "Peter can buy 25 erasers or 15 rulers with the same amount of money. Each eraser costs $0.60 less than a ruler. Find the cost of a ruler.",
+      "options": ["$1.20", "$1.80", "$2.00", "$1.50"],
+      "correctIndex": 3,
+      "explanation": "25 erasers cost 25 × $0.60 = $15 less than 25 rulers. Since 25 erasers cost the same as 15 rulers, the difference of 10 rulers is $15. Cost of 1 ruler = $15 ÷ 10 = $1.50."
+    },
+    {
+      "question": "A shopkeeper can buy 30 boxes of apples or 24 boxes of oranges with the same amount of money. Each box of apples costs $1.20 less than a box of oranges. Find the total cost of the oranges.",
+      "options": ["$144", "$120", "$160", "$180"],
+      "correctIndex": 0,
+      "explanation": "30 boxes of apples cost 30 × $1.20 = $36 less than 30 boxes of oranges. Since 30 boxes of apples cost the same as 24 boxes of oranges, the difference of 6 boxes of oranges is $36. Cost of 1 box of oranges = $36 ÷ 6 = $6. Total cost of 24 boxes of oranges = 24 × $6 = $144."
+    },
+    {
+      "question": "Mary can buy 15 identical dresses or 20 identical skirts with the same amount of money. Each dress costs $4 more than a skirt. Find the total amount of money she has.",
+      "options": ["$160", "$240", "$200", "$180"],
+      "correctIndex": 1,
+      "explanation": "15 dresses cost 15 × $4 = $60 more than 15 skirts. Since 15 dresses cost the same as 20 skirts, the extra 5 skirts represent $60. Cost of 1 skirt = $60 ÷ 5 = $12. Total money = 20 × $12 = $240."
+    },
+    {
+      "question": "3 notebooks and 4 binders cost $21. 3 notebooks and 1 binder cost $12. Find the cost of 1 binder.",
+      "options": ["$4", "$2", "$3", "$5"],
+      "correctIndex": 2,
+      "explanation": "Subtracting the second from the first leaves 3 binders. Cost of 3 binders = $21 - $12 = $9. Cost of 1 binder = $9 ÷ 3 = $3."
+    },
+    {
+      "question": "2 jackets and 3 trousers cost $95. 4 jackets and 3 trousers cost $145. Find the cost of 1 jacket.",
+      "options": ["$20", "$15", "$30", "$25"],
+      "correctIndex": 3,
+      "explanation": "Subtracting the first from the second leaves 2 jackets. Cost of 2 jackets = $145 - $95 = $50. Cost of 1 jacket = $50 ÷ 2 = $25."
+    },
+    {
+      "question": "5 boxes of crayons and 2 boxes of markers cost $44. 5 boxes of crayons and 5 boxes of markers cost $59. Find the cost of 1 box of markers.",
+      "options": ["$5", "$4", "$6", "$3"],
+      "correctIndex": 0,
+      "explanation": "Subtracting the first from the second leaves 3 boxes of markers. Cost of 3 boxes = $59 - $44 = $15. Cost of 1 box = $15 ÷ 3 = $5."
+    },
+    {
+      "question": "6 toys and 4 games cost $88. 2 toys and 4 games cost $48. Find the cost of 1 toy.",
+      "options": ["$8", "$10", "$12", "$6"],
+      "correctIndex": 1,
+      "explanation": "Subtracting the second from the first leaves 4 toys. Cost of 4 toys = $88 - $48 = $40. Cost of 1 toy = $40 ÷ 4 = $10."
+    },
+    {
+      "question": "8 cakes and 3 pies cost $65. 4 cakes and 3 pies cost $41. Find the cost of 1 cake.",
+      "options": ["$5", "$7", "$6", "$8"],
+      "correctIndex": 2,
+      "explanation": "Subtracting the second from the first leaves 4 cakes. Cost of 4 cakes = $65 - $41 = $24. Cost of 1 cake = $24 ÷ 4 = $6."
+    },
+    {
+      "question": "3 bags of rice and 4 bags of flour cost $80. 3 bags of rice and 1 bag of flour cost $53. Find the cost of 1 bag of flour.",
+      "options": ["$8", "$10", "$7", "$9"],
+      "correctIndex": 3,
+      "explanation": "Subtracting the second from the first leaves 3 bags of flour. Cost of 3 bags = $80 - $53 = $27. Cost of 1 bag = $27 ÷ 3 = $9."
+    },
+    {
+      "question": "5 adult tickets and 3 child tickets cost $136. 2 adult tickets and 3 child tickets cost $76. Find the cost of 1 adult ticket.",
+      "options": ["$20", "$15", "$25", "$18"],
+      "correctIndex": 0,
+      "explanation": "Subtracting the second from the first leaves 3 adult tickets. Cost of 3 adult tickets = $136 - $76 = $60. Cost of 1 adult ticket = $60 ÷ 3 = $20."
+    },
+    {
+      "question": "4 hats and 3 scarves cost $52. 4 hats and 5 scarves cost $68. Find the cost of 1 scarf.",
+      "options": ["$6", "$8", "$10", "$4"],
+      "correctIndex": 1,
+      "explanation": "Subtracting the first from the second leaves 2 scarves. Cost of 2 scarves = $68 - $52 = $16. Cost of 1 scarf = $16 ÷ 2 = $8."
+    }
+  ]
+}
