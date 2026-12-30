@@ -1,0 +1,292 @@
+{
+  "topic": "Science: Pollination of Flowers (Methods, Characteristics, Advantages & Disadvantages)",
+  "level": "Primary 5 Science",
+  "questions": [
+    {
+      "question": "What is the definition of pollination?",
+      "options": [
+        "The fusion of the male and female reproductive cells",
+        "The growth of a seed into a new plant",
+        "The transfer of pollen grains from the anther to the stigma of a flower",
+        "The scattering of seeds away from the parent plant"
+      ],
+      "correctIndex": 2,
+      "explanation": "Pollination is specifically the transfer of pollen grains from the male part (anther) to the female part (stigma) of a flower."
+    },
+    {
+      "question": "Which part of the flower produces the male reproductive cells (pollen)?",
+      "options": [
+        "Anther",
+        "Stigma",
+        "Ovary",
+        "Petal"
+      ],
+      "correctIndex": 0,
+      "explanation": "The anther is the part of the flower that produces and contains the pollen grains."
+    },
+    {
+      "question": "Which part of the flower is designed to receive pollen grains?",
+      "options": [
+        "Filament",
+        "Stigma",
+        "Ovary",
+        "Sepal"
+      ],
+      "correctIndex": 1,
+      "explanation": "The stigma is the sticky or feathery top part of the female reproductive organ that receives pollen."
+    },
+    {
+      "question": "Which of the following is a characteristic of a wind-pollinated flower?",
+      "options": [
+        "Brightly coloured petals",
+        "Sweet-smelling nectar",
+        "Sticky and spiky pollen grains",
+        "Dull-coloured or no petals"
+      ],
+      "correctIndex": 3,
+      "explanation": "Wind-pollinated flowers do not need to attract animals, so they typically have dull-coloured or no petals to save energy."
+    },
+    {
+      "question": "Why do animal-pollinated flowers produce nectar?",
+      "options": [
+        "To provide a food reward to attract pollinators",
+        "To trap insects",
+        "To protect the flower from the wind",
+        "To help the pollen stick to the stigma"
+      ],
+      "correctIndex": 0,
+      "explanation": "Nectar is a sweet liquid that acts as a food reward, encouraging animals like bees and butterflies to visit the flower and carry pollen."
+    },
+    {
+      "question": "Which of the following describes the pollen of a wind-pollinated flower?",
+      "options": [
+        "Large, sticky, and produced in small amounts",
+        "Spiky and heavy",
+        "Small, smooth, light, and produced in large amounts",
+        "Sticky and scented"
+      ],
+      "correctIndex": 2,
+      "explanation": "Wind-pollinated flowers produce large amounts of light, smooth pollen so it can be easily carried by the wind over long distances."
+    },
+    {
+      "question": "Why do wind-pollinated flowers have anthers that hang outside the flower?",
+      "options": [
+        "To attract birds",
+        "To protect the pollen from rain",
+        "To store more nectar",
+        "So the pollen can be easily blown away by the wind"
+      ],
+      "correctIndex": 3,
+      "explanation": "Having the anthers hang outside the flower makes it easier for the wind to catch and carry the pollen away."
+    },
+    {
+      "question": "What is a key characteristic of the stigma of a wind-pollinated flower?",
+      "options": [
+        "It is sticky and located deep inside the flower",
+        "It is feathery and hangs outside the flower",
+        "It is brightly coloured",
+        "It produces sweet nectar"
+      ],
+      "correctIndex": 1,
+      "explanation": "A feathery stigma that hangs outside the flower increases the surface area to easily catch floating pollen grains from the wind."
+    },
+    {
+      "question": "What is a major advantage of animal pollination?",
+      "options": [
+        "It is highly targeted, so less pollen is wasted",
+        "It does not rely on the weather",
+        "The flower does not need to spend energy making nectar",
+        "It can pollinate flowers that are very far apart"
+      ],
+      "correctIndex": 0,
+      "explanation": "Because animals move directly from flower to flower of the same species, pollen is delivered precisely, meaning much less pollen is wasted compared to wind pollination."
+    },
+    {
+      "question": "What is a major disadvantage of wind pollination?",
+      "options": [
+        "It relies heavily on the presence of specific animals",
+        "It requires the flower to produce large amounts of energy-rich nectar",
+        "A large amount of pollen is wasted because it may not land on another flower",
+        "It only works at night"
+      ],
+      "correctIndex": 2,
+      "explanation": "Wind pollination is random and unpredictable. The plant must produce massive amounts of pollen because most of it will be lost and never reach another flower's stigma."
+    },
+    {
+      "question": "Which of the following is an example of an animal pollinator?",
+      "options": [
+        "Rain",
+        "Sunlight",
+        "Soil",
+        "Bee"
+      ],
+      "correctIndex": 3,
+      "explanation": "Bees are common insect pollinators that transfer pollen while collecting nectar from flowers."
+    },
+    {
+      "question": "If a flower has bright red petals, no scent, and produces a lot of nectar, which animal is it most likely adapted to attract?",
+      "options": [
+        "A bird",
+        "A bat",
+        "The wind",
+        "A beetle"
+      ],
+      "correctIndex": 0,
+      "explanation": "Birds have excellent colour vision (especially for red) but a poor sense of smell, so bird-pollinated flowers are often bright red, unscented, and rich in nectar."
+    },
+    {
+      "question": "What happens immediately after a pollen grain lands on a compatible stigma?",
+      "options": [
+        "The flower petals fall off immediately",
+        "A pollen tube grows down towards the ovary",
+        "The anther produces more pollen",
+        "The seed begins to grow"
+      ],
+      "correctIndex": 1,
+      "explanation": "After pollination, the pollen grain germinates and grows a pollen tube down towards the ovary to deliver the male reproductive cell for fertilisation."
+    },
+    {
+      "question": "Which of the following is NOT a characteristic of an insect-pollinated flower?",
+      "options": [
+        "Sticky pollen grains",
+        "Brightly coloured petals",
+        "Large amounts of light, smooth pollen",
+        "Sweet scent"
+      ],
+      "correctIndex": 2,
+      "explanation": "Large amounts of light, smooth pollen are characteristics of wind-pollinated flowers. Insect-pollinated flowers have sticky or spiky pollen to attach to the insect's body."
+    },
+    {
+      "question": "Why do some flowers only open at night and have a strong, sweet smell?",
+      "options": [
+        "To avoid the hot sun",
+        "To prevent wind from blowing the pollen away",
+        "To save water",
+        "To attract nocturnal pollinators like moths or bats"
+      ],
+      "correctIndex": 3,
+      "explanation": "Nocturnal pollinators like moths and bats rely on strong scents to find flowers in the dark, so these flowers adapt by opening at night and emitting strong smells."
+    },
+    {
+      "question": "A student observes a flower with green, leaf-like petals, no scent, and long, dangling anthers. How is this flower most likely pollinated?",
+      "options": [
+        "By insects",
+        "By birds",
+        "By wind",
+        "By water"
+      ],
+      "correctIndex": 2,
+      "explanation": "The absence of bright petals and scent, combined with long, dangling anthers, are classic adaptations for wind pollination."
+    },
+    {
+      "question": "Why do wind-pollinated flowers have feathery stigmas?",
+      "options": [
+        "To catch pollen from the air",
+        "To attract insects",
+        "To produce nectar",
+        "To protect the ovary"
+      ],
+      "correctIndex": 0,
+      "explanation": "A feathery stigma provides a large, rough surface area that easily traps light pollen grains floating in the wind."
+    },
+    {
+      "question": "What is a disadvantage of relying on animal pollination?",
+      "options": [
+        "The plant must produce huge amounts of pollen",
+        "The plant's survival depends on the population of specific pollinating animals",
+        "The pollen is too heavy to be carried",
+        "It only works on windy days"
+      ],
+      "correctIndex": 1,
+      "explanation": "If the population of the specific pollinating animal decreases (e.g., due to disease or habitat loss), the plant may not be able to reproduce."
+    },
+    {
+      "question": "Which part of the flower contains the female reproductive cells (ovules) that develop into seeds?",
+      "options": [
+        "Stigma",
+        "Petal",
+        "Sepal",
+        "Ovary"
+      ],
+      "correctIndex": 3,
+      "explanation": "The ovary is the female reproductive part that contains the ovules, which develop into seeds after fertilisation."
+    },
+    {
+      "question": "If a flower has no petals and no scent, how is it most likely pollinated?",
+      "options": [
+        "By wind",
+        "By bees",
+        "By butterflies",
+        "By birds"
+      ],
+      "correctIndex": 0,
+      "explanation": "The absence of petals and scent indicates the flower does not need to attract animals, pointing to wind pollination."
+    },
+    {
+      "question": "Why is wind pollination considered less efficient than animal pollination?",
+      "options": [
+        "Wind cannot carry pollen very far",
+        "Animals eat all the pollen",
+        "Most of the pollen produced does not reach the stigma of another flower of the same species",
+        "Wind-pollinated flowers produce too little pollen"
+      ],
+      "correctIndex": 2,
+      "explanation": "Wind pollination is a random process. The plant must produce massive amounts of pollen because the vast majority of it will land on the ground or other objects, not on a compatible stigma."
+    },
+    {
+      "question": "What is the main difference between pollination and fertilisation?",
+      "options": [
+        "Pollination is the fusion of gametes, fertilisation is pollen transfer",
+        "They are the exact same process",
+        "Fertilisation happens before pollination",
+        "Pollination is the transfer of pollen to the stigma, fertilisation is the fusion of male and female reproductive cells"
+      ],
+      "correctIndex": 3,
+      "explanation": "Pollination is just the transfer of pollen. Fertilisation is the subsequent process where the male and female reproductive cells fuse inside the ovary."
+    },
+    {
+      "question": "What happens to the petals of a flower after successful pollination and fertilisation?",
+      "options": [
+        "They become brighter to attract more insects",
+        "They wither and fall off",
+        "They turn into seeds",
+        "They grow larger to protect the fruit"
+      ],
+      "correctIndex": 1,
+      "explanation": "After fertilisation, the petals are no longer needed to attract pollinators, so they wither and fall off to allow the fruit to develop."
+    },
+    {
+      "question": "Why is it beneficial for a plant to have its pollen carried to a flower on a different plant of the same species?",
+      "options": [
+        "It produces offspring with more genetic variation, making them stronger",
+        "It requires less energy from the plant",
+        "It wastes less pollen",
+        "It happens much faster"
+      ],
+      "correctIndex": 0,
+      "explanation": "Transferring pollen to a different plant (cross-pollination) mixes genetic material, producing offspring with more genetic variation, which helps the species survive diseases and environmental changes."
+    },
+    {
+      "question": "Why do insect-pollinated flowers often have sticky or spiky pollen grains?",
+      "options": [
+        "To prevent the pollen from blowing away in the wind",
+        "To help the pollen stick to the bodies of visiting insects",
+        "To make the pollen heavier so it falls to the ground",
+        "To protect the pollen from being eaten by birds"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sticky or spiky pollen grains easily attach to the hairy bodies of insects, ensuring the pollen is carried to the next flower they visit."
+    },
+    {
+      "question": "After successful pollination and fertilisation, which part of the flower develops into the fruit?",
+      "options": [
+        "The ovule",
+        "The stigma",
+        "The ovary",
+        "The anther"
+      ],
+      "correctIndex": 2,
+      "explanation": "After fertilisation, the ovary swells and develops into the fruit, while the ovules inside develop into seeds."
+    }
+  ]
+}
